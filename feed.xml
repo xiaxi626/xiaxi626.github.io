@@ -6,13 +6,39 @@
     <description>Welcome to Gridea Pro</description>
     <language>zh-cn</language>
     <generator>Gridea Pro</generator>
-    <lastBuildDate>Wed, 23 Sep 2026 21:00:21 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 29 Oct 2026 21:32:25 +0800</lastBuildDate>
     <atom:link href="https://xiaxi626.github.io/feed.xml" rel="self" type="application/rss+xml"></atom:link>
+    <item>
+      <title>CST STUDIO SUITE操作备忘录（其一）</title>
+      <link>https://xiaxi626.github.io/post/cst-studio-suitecao-zuo-bei-wang-luqi-yi/</link>
+      <guid isPermaLink="true">https://xiaxi626.github.io/post/cst-studio-suitecao-zuo-bei-wang-luqi-yi/</guid>
+      <pubDate>Fri, 30 Oct 2026 05:29:34 +0800</pubDate>
+      <description><![CDATA[<p>关于CST STUDIO SUITE中bend操作的参数方程的备忘。<br />
+前些天试着把宏代码丢给网页版AI去研究参数方程，结果可能是变量少了加上不够智能，生成的曲线总是不跟相切曲面一起移动。今天闲下来单独建模，把所有数据全部参数化，用Qoder分析了一番，给出的曲线完美同步移动，不再错位。</p>
+<p>新代码只把三个量参数化了，公式结构完全不动：</p>
+<table>
+<thead>
+<tr>
+<th>原来</th>
+<th>现在</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&hellip;</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+]]></description>
+      <category>Technology</category>
+      <category>Study</category>
+    </item>
     <item>
       <title>从零到一：dsh-skills-nexus 首次发布 npm 包完整实录</title>
       <link>https://xiaxi626.github.io/post/cong-ling-dao-yidsh-skills-nexus-shou-ci-fa-bu-npm-bao-wan-zheng-shi-lu/</link>
       <guid isPermaLink="true">https://xiaxi626.github.io/post/cong-ling-dao-yidsh-skills-nexus-shou-ci-fa-bu-npm-bao-wan-zheng-shi-lu/</guid>
-      <pubDate>Wed, 23 Sep 2026 21:00:21 +0000</pubDate>
+      <pubDate>Wed, 23 Sep 2026 21:00:21 +0800</pubDate>
       <description><![CDATA[<p>故事的起点是一条简单的命令：</p>
 <pre><code class="language-bash">dsh plugin --profile web add dsh-skills-nexus
 </code></pre>
@@ -132,19 +158,6 @@ cd &lt;仓库目录&gt;
       <pubDate>Thu, 13 Aug 2026 04:58:09 +0800</pubDate>
       <description><![CDATA[<p>最近几个月就博客主题模板从一个平台迁移到另一个平台做了深入研究，并在以往的经验基础上使用AI大模型辅助分析、创建和修改主题。<br />
 一开始，我并不熟悉很多技术栈，只了解过node.js、html、js、css、JavaScript的一点皮毛。得益于之前为了学习epub电子书编写方法，自己制作与他人合作翻译的轻小说的epub书籍，以及搜集资料创建GitHub上的epub-study仓库，我能够看懂别人写&hellip;</p>
-]]></description>
-      <category>Gridea Pro</category>
-      <category>AI</category>
-    </item>
-    <item>
-      <title>Hexo‐to‐Gridea‐Migration：面向 AI 辅助编程的跨平台静态博客主题迁移方法论（以Pug为例）</title>
-      <link>https://xiaxi626.github.io/post/hexo-to-gridea-migrationmian-xiang-ai-fu-zhu-bian-cheng-de-kua-ping-tai-jing-tai-bo-ke-zhu-ti-qian-yi-fang-fa-lunyi-pugwei-li/</link>
-      <guid isPermaLink="true">https://xiaxi626.github.io/post/hexo-to-gridea-migrationmian-xiang-ai-fu-zhu-bian-cheng-de-kua-ping-tai-jing-tai-bo-ke-zhu-ti-qian-yi-fang-fa-lunyi-pugwei-li/</guid>
-      <pubDate>Tue, 14 Jul 2026 18:17:54 +0800</pubDate>
-      <description><![CDATA[<h2 id="heading">摘要</h2>
-<blockquote>
-<p>静态网站生成器（SSG）主题迁移是一项需要同时掌握源平台模板语法、目标平台模板引擎差异、数据模型映射和CSS设计规范的复杂任务。其中，Hexo的Pug模板引擎与Gridea Pro的Pongo2（Jinja2的Go实现）之间存在根本性的语法范式差异，使得跨平台迁移成为一项手动语法翻译的繁重工作。本文提出Hexo-to-Gridea-Migration，一个面向AI编程助手的结&hellip;</p>
-</blockquote>
 ]]></description>
       <category>Gridea Pro</category>
       <category>AI</category>

@@ -159,6 +159,63 @@
                         
                         <div class="post-container">
                             <p class="post-title">
+                                <a href="/post/windows-xi-tong-shui-mian-gu-zhang-jie-jue/">Windows系统睡眠故障解决</a>
+                            </p>
+                            <p class="post-meta">
+                                <span class="date meta-item">Posted at&nbsp;2021-11-09</span>
+                                
+                                
+                                <span class="meta-item">
+                                    <i class="fa fa-comment-o"></i>
+                                    <span>&nbsp;</span>
+                                    <a href="/post/windows-xi-tong-shui-mian-gu-zhang-jie-jue/#comments">Comments</a>
+                                </span>
+                                
+                                
+                                
+                                
+                                
+                                <span class="meta-item">
+                                    <i class="fa fa-tag"></i>
+                                    <span>&nbsp;</span>
+                                    
+                                    <a class="a-tag" href="/tag/technology/" title="Technology">Technology</a>
+                                    <span>&nbsp;</span>
+                                    
+                                </span>
+                                
+                            </p>
+                            
+                            
+
+                            <div class="post-abstract" v-pre><span class="post-summary-fallback" data-truncate="160" style="visibility: hidden;" v-pre><p>针对win7系统</p>
+<p>这篇文章是解决win7无法进入睡眠状态的问题，请看好是睡眠而不是休眠。</p>
+<p>本文摘自 链接</p>
+<p><u><font color=red>做了一点修改和补充。</font></u></p>
+<p>首先要说明的是无论睡眠、休眠、关机这都和你的电源管理有关，因此如果无法睡眠第一个先要查看电源管理，开始→运行→输入CMD回车→<code>powercfg –a</code>回车，来查看硬件或者软件是否支持，一般情况下会有S1 S2 S3 三个睡眠状态，而且会提示你此系统固件支持哪几个睡眠，例如：</p>
+<p>此系统上有以下睡眠状态: 待机 ( S3 ) 休眠 混合睡眠<br />
+此系统上没有以下睡眠状态:<br />
+待机 (S1)<br />
+系统固件不支持此待机状态。<br />
+待机 (S2)<br />
+系统固件不支持此待机状态。</p>
+<p>如果输入命令后出现三个睡眠状态系统固件均不支持，那很可能是因为你的主板没有开启睡眠功能，这样你就要重新启动电脑，进入你的BIOS进行设置启用？开机后主板自检时，台式机尤其是组装的多是摁下DEL键，很多品牌机有自己的BIOS，会显示摁哪个键进入SET UP，有的是F10 有的是ESC等等，这个你要自己看了，要眼急手快，因为时间非常短。笔记本也是如此会有不同的按键来进入BIOS，进入之后找到POWER（电源）项，在里边查找S1 S2 S3项，并开启，多是开启S3就可以，然后保存，重启。<br />
+<img src="/post-images/1676461003071.jpg" alt="" /><br />
+如果你是惠普电脑，而进入BIOS后又找不到电源项，不用担心，系统一般还是能进的，用别的办法解决问题。</p>
+<p>如果输入命令后显示VGA.EXE 或者DISPLAY.EXE抑或XXXXX.EXE就说明你的硬件影响到了电源而导致无法睡眠，这种情况下多是驱动问题，VGA 、display的就是显卡驱动，所需要做的就是更新相对的驱动，这种情况还有一个表现就是睡眠选项为灰色。</p>
+<p>如果显示下列XXXXXX阻止进入睡眠状态，那就可能是软件问题，你安装的某个软件导致无法睡眠，这样的话你就俩者取其一吧，或者是要睡眠而卸掉软件，或者要软件而不管睡眠。</p>
+<p>接下来就是比较诡异的了，输入命令后显示此系统固件支持睡眠S1 S3，不支持S2（这是正常的，大家的基本都是这样），而没有显示其他，电源正常。好吧看看其他。</p>
+<p>首先在你的设备管理器里找到网络适配器，下拉，会出现你的网卡，台式机多只有一个，笔记本还多一个无线网卡，要做的是双击你的网卡，找到电源管理选项将允许此设备唤醒计算机，前边的对号勾掉，确定，这往往还可以解决笔记本点击关机后而重启的问题。以防万一，再找到鼠标和其他指针设备，同样也是电源管理，勾掉允许此设备唤醒计算机，至于这么做的原因我认为很可能是因为驱动问题。</p>
+<p>如果上述方法还不能解决的话，将解决的办法集中到了控制面板硬件和声音电源选项里，在你当前的电源计划上，选择更改计划设置，弹出的对话框后，再选择更改高级电源设置，弹出的对话框中找到睡眠，然后点击下拉，再点击允许混合睡眠，默认的设置是开启，你只需要更改成关闭，然后应用 确定，再试试你的系统能否睡眠了。</p>
+<p>电源计划中还有一个“节能”，也进行相同的设置，方法同上。</p>
+<p>如果输入上面的命令后显示此系统固件支持睡眠S3，不支持S1、S2。我们打开设备管理器，双击网卡和鼠标，如果电源管理选项“允许计算机关闭此设备以节约电源”默认勾选而“允许此设备唤醒计算机”是灰的，那我们什么都不要动。如果反过来，取消勾选“允许此设备唤醒计算机”。右击桌面右下角电源打开电源选项，这时候允许混合睡眠选项一般是关闭的，我们打开它。<br />
+<img src="/post-images/1676461118693.jpg" alt="" /><br />
+<img src="/post-images/1676461131209.jpg" alt="" /></p>
+</span></div>
+                        </div>
+                        
+                        <div class="post-container">
+                            <p class="post-title">
                                 <a href="/post/jie-jue-steam-chuang-yi-gong-fang-wu-fa-deng-lu-de-fang-fa/">解决Steam创意工坊无法登陆的方法</a>
                             </p>
                             <p class="post-meta">
@@ -1720,70 +1777,6 @@ ffmpeg -i image_source -ss 0:0:29 -t 0:0:8 -r 16 -f image2 ./test/0_%05d.jpg
 <p>真正重要的东西,永远都是非常简单的。</p>
 <p>世界上没有一成不变的事物,所以只要以其他方式找到自己的快乐就行了。<p>
 <p>人生在外一定会遭遇到各种各样的事物,但等到恰当的时机,又会像潮汐一样承载着各种各样的收获回到我们身边,像大海一样有着宽广的温柔。</p></span></div>
-                        </div>
-                        
-                        <div class="post-container">
-                            <p class="post-title">
-                                <a href="/post/altium-xue-xi-ri-zhi/">Altium学习日志</a>
-                            </p>
-                            <p class="post-meta">
-                                <span class="date meta-item">Posted at&nbsp;2020-08-11</span>
-                                
-                                
-                                <span class="meta-item">
-                                    <i class="fa fa-comment-o"></i>
-                                    <span>&nbsp;</span>
-                                    <a href="/post/altium-xue-xi-ri-zhi/#comments">Comments</a>
-                                </span>
-                                
-                                
-                                
-                                
-                                
-                                <span class="meta-item">
-                                    <i class="fa fa-tag"></i>
-                                    <span>&nbsp;</span>
-                                    
-                                    <a class="a-tag" href="/tag/technology/" title="Technology">Technology</a>
-                                    <span>&nbsp;</span>
-                                    
-                                </span>
-                                
-                            </p>
-                            
-                            
-                            <div class="post-feature-image">
-                                <a href="/post/altium-xue-xi-ri-zhi/">
-                                    <img src="/post-images/altium-xue-xi-ri-zhi.jpg" alt="Altium学习日志" loading="lazy" style="max-width: 100%; height: auto; margin: 15px 0;">
-                                </a>
-                            </div>
-                            
-
-                            <div class="post-abstract" v-pre><span class="post-summary-fallback" data-truncate="160" style="visibility: hidden;" v-pre><p>因为各种原因在Altium里多搞了几天，索性稍微总结点东西出来。</p>
-<h3 id="01altiumproject">01：当我们打开Altium发现Project等菜单不显示怎么办？</h3>
-<p>查看——桌面布局——Default。</p>
-<h3 id="02projectfree-documents">02：Project文档全挤到free documents下怎么办？</h3>
-<p>右键free documents关闭工程文档，文件——打开，重新导入。</p>
-<h3 id="03">03：元器件移动距离过大怎么办？</h3>
-<p>查看——栅格——设置跳转栅格，调小就可以了，这样可以避免元件连接不得不加个45°线的情况。</p>
-<p>放大了看，错位也可能是节点处也多了个45°线造成的。</p>
-<h3 id="04">04：关于如何绘制电容器封装（圆的）？</h3>
-<p>打开元器件向导——capacitors，单位看封装要求而定——选择穿孔（或贴片）——设置焊盘尺寸，一般改个外圈直径就行了——设置两焊盘之间距离——选择极性电容还是非极性（默认非极性）——选择Radial（radial才是圆形的）——最后设置外框高度和宽度（划掉）右上角标的应该是边框宽度，左下角表焊盘中心到边上的距离那个在这里其实是圆的半径-边框宽度的一半。（就不能多配个图吗？）</p>
-<p>学会了使用元器件向导能节省不少麻烦，实在没法了再手绘吧。向导这东西了解了挺好用的。</p>
-<h3 id="05">05：关于放置圆弧?</h3>
-<p>边沿和任意角度太好了.jpg，中心的话栅格小了应该好弄点，还是边沿做的快。</p>
-<h3 id="06">06：画元器件</h3>
-<p>单位最好选mil，如果之前改成mm记得改回来，mm的默认引脚太短了。如果不知道当前单位，切换到pcblib看一下工作界面左上角。</p>
-<h3 id="07">07：关于字体的一些小问题？（自制元器件）</h3>
-<p>Altium默认字体大小是10，在原理图界面我们可以看到第二行菜单栏右侧有个10标号，元件的字体大小可以在那里更改。</p>
-<p>那如果我们只想改引脚外侧文字的字体大小怎么办呢？</p>
-<p>双击元器件打开编辑面板，找到右下角Designator Position and Font,勾选Customize Position，Margin调整文字到引脚的距离，Orientation选择旋转角度；勾选Use local font setting，可以设置引脚外侧文字。</p>
-<p>那么问题又来了，如果我们想输入非x，非y怎么办？</p>
-<p>最简单的办法输入反、非。</p>
-<p>麻烦一点的：打开word文档，输入文字，将字体设置和altium内一致，选中文字，找到上方菜单wen文图标，点击，（如果有拼音点击全部删除）点击组合键，输入————若干，将文字上方全部覆盖，点击居中按钮，再点击确定就可以了。</p>
-<p>但，altium不支持上下划线，这个办法就当涨知识了。</p>
-<p>最后……其实那个非是用画线代替的额，把跳转栅格设置成1画上去就天衣无缝了。人家元器件库估计都是这么搞的。</p>
-</span></div>
                         </div>
                         
                         

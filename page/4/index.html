@@ -159,6 +159,1107 @@
                         
                         <div class="post-container">
                             <p class="post-title">
+                                <a href="/post/shi-yong-sublime-text-4-xie-markdown/">使用Sublime Text 4写Markdown</a>
+                            </p>
+                            <p class="post-meta">
+                                <span class="date meta-item">Posted at&nbsp;2023-04-29</span>
+                                
+                                
+                                <span class="meta-item">
+                                    <i class="fa fa-comment-o"></i>
+                                    <span>&nbsp;</span>
+                                    <a href="/post/shi-yong-sublime-text-4-xie-markdown/#comments">Comments</a>
+                                </span>
+                                
+                                
+                                
+                                
+                                
+                                <span class="meta-item">
+                                    <i class="fa fa-tag"></i>
+                                    <span>&nbsp;</span>
+                                    
+                                    <a class="a-tag" href="/tag/technology/" title="Technology">Technology</a>
+                                    <span>&nbsp;</span>
+                                    
+                                </span>
+                                
+                            </p>
+                            
+                            
+                            <div class="post-feature-image">
+                                <a href="/post/shi-yong-sublime-text-4-xie-markdown/">
+                                    <img src="/post-images/shi-yong-sublime-text-4-xie-markdown.png" alt="使用Sublime Text 4写Markdown" loading="lazy" style="max-width: 100%; height: auto; margin: 15px 0;">
+                                </a>
+                            </div>
+                            
+
+                            <div class="post-abstract" v-pre><span class="post-summary-fallback" data-truncate="160" style="visibility: hidden;" v-pre><h2 id="heading">编辑插件</h2>
+<p>推荐安装Markdown Editing， <a href="https://github.com/SublimeText-Markdown/MarkdownEditing">github主页</a>。<br />
+Ctrl+Shift+P，输入<code>install</code>打开 Package Control: Install Package，搜索选中MarkdownEditing，回车安装。<br />
+菜单栏打开首选项-配色方案，输入 MarkdownEditing，有MarkdownEditor、MarkdownEditor-Dark、MarkdownEditor-Focus、MarkdownEditor-Yellow、MarkdownEditor-Arcdark四种配色方案。<br />
+接下来看一下插件设置，打开首选项-Package-Settings-Markdown Editing，打开了一个<code>Preference.sublime-settings</code>文件，有些朋友打开以后可能跟我一样，默认是这样的——</p>
+<pre><code class="language-bash">{
+	&quot;ignored_packages&quot;:
+	[
+		&quot;Vintage&quot;,
+	],
+}
+</code></pre>
+<h3 id="vintage">我们查一下什么是Vintage？</h3>
+<h4 id="heading-1"><strong>启用复古</strong></h4>
+<p>Vintage是一个用于Sublime Text的vi模式编辑包。它允许您将vi的命令模式与Sublime Text的功能（包括多个选择）组合。<br />
+复古默认情况下禁用，通过ignored_pa​​ckages设置。如果您删除“复古”从忽略的软件包列表，你就可以用vi键编辑：</p>
+<ol>
+<li>选择▸设置首选项菜单项</li>
+<li>编辑ignored_pa​​ckages设置，对其进行更改：</li>
+</ol>
+<pre><code class="language-bash">&quot;ignored_packages&quot;: [&quot;Vintage&quot;]
+</code></pre>
+<p>至：</p>
+<pre><code class="language-bash">&quot;ignored_packages&quot;: []
+</code></pre>
+<p>现在保存文件。<br />
+3. 复制模式现已启用 - 您将在状态栏中看到“INSERT MODE”<br />
+默认情况下，复古以插入模式启动。可以通过向用户设置添加以下设置来更改此设置：</p>
+<pre><code class="language-bash">&quot;vintage_start_in_command_mode&quot;: true
+</code></pre>
+<p><a href="https://www.sublimetextcn.com/docs/3/vintage.html">Vintage Mode – Sublime Text 3 Documentation</a></p>
+<h4 id="heading-2"><strong>包含什么</strong></h4>
+<p>复古包括最基本的动作：d（删除），y（复制），c（更改），gu（小写），gU（大写），g〜（rot13），&lt;（unindent）和&gt;（indent）。</p>
+<p>它还包括许多运动，包括<code>l，h，j，k，w，w，e，E，b，B，alt + w</code>（通过子词移动），<code>alt + W</code>（通过子词向后移动） <code>$，^，％，0，G，gg，f，F，t，T，^ f，^ b，H，M</code>和<code>L</code>.</p>
+<p>支持文本对象，包括单词，引号，括号和标签。</p>
+<p>重复（&rsquo;。&rsquo;）在那里，指定命令和动作的计数。支持寄存器，宏和书签。还支持许多其他杂项命令，例如<code>*，/，n，N，s，S</code>等。</p>
+<h4 id="heading-3"><strong>什么不是</strong></h4>
+<p>插入模式是常规的Sublime Text编辑，与通常的Sublime Text键绑定：vi插入模式键绑定不会被模拟。<br />
+Ex命令不实现，除了：w和：e，它们通过命令选项板工作。</p>
+<p>当你打开首选项-配色方案和主题，不作修改，插件设置会多出这两行。</p>
+<pre><code class="language-bash">	&quot;color_scheme&quot;: &quot;Mariana.sublime-color-scheme&quot;,
+	&quot;theme&quot;: &quot;auto&quot;,
+</code></pre>
+<p>这里介绍几个推荐的配置。</p>
+<pre><code class="language-bash">&quot;highlight_line&quot;: true, // 高亮正在编辑的行
+&quot;line_numbers&quot;: true,   // 显示行号
+&quot;tab_size&quot;: 4,          // tab宽度
+&quot;translate_tabs_to_spaces&quot;: true,   // tab转换为空格
+&quot;trim_trailing_white_space_on_save&quot;: true,  // 保存时去掉行尾空格
+&quot;word_wrap&quot;: true,      // 自动换行
+&quot;wrap_width&quot;: &quot;auto&quot;,    // 换行的宽度,默认80会造成左侧大量留白
+&quot;mde.keep_centered&quot;: true,  // 可以保持你正在编辑的行始终处于屏幕的中间
+</code></pre>
+<h2 id="heading-4">预览插件</h2>
+<h3 id="markdownlivepreview">MarkdownLivePreview</h3>
+<p>MarkdownLivePreview可以实现实时预览,在首选项-&gt;Package Setting里修改MarkdownLivePreview的user配置文件,设置在打开时同步预览。</p>
+<pre><code class="language-bash">&quot;markdown_live_preview_on_open&quot;: true
+</code></pre>
+<p>如果安装后在 Package Setting 中未找到该插件，Ctrl+Shift+P，输入<code>MarkdownLivePreview: Open Settings</code>。<br />
+官网：<a href="https://math2001.github.io/MarkdownLivePreview/">MarkdownLivePreview 3</a><br />
+要打开预览，只需打开一个markdown文件，并在命令 调色板，您应该找到MarkdownLivePreview: Open Preview。<br />
+如果你想使用一个键绑定，只需要将这个添加到你的 keybinding 文件中。</p>
+<pre><code class="language-bash">{
+    &quot;keys&quot;: [&quot;alt+m&quot;],
+    &quot;command&quot;: &quot;open_markdown_preview&quot;
+}
+</code></pre>
+<p>这个插件的预览效果并不理想，很难加载网络图片链接，比如github仓库图片。<br />
+<img src="/post-images/1682734627894.png" alt="" /><br />
+而且不能横向滚动，调整编辑区和预览区中间的界限可以预览完整内容，实在不方便。而且装上它后虽然可以实时预览，但不知道因为什么原因输入的时候会有些卡。<br />
+<img src="/post-images/1682734581587.png" alt="" /></p>
+<h3 id="markdownpreview--livereload">实时自动刷新预览：MarkdownPreview + LiveReload</h3>
+<h4 id="markdownpreview">MarkdownPreview</h4>
+<p><strong>功能</strong></p>
+<ol>
+<li>支持在浏览器中预览markdown文件</li>
+<li>将md文件导出为html代码</li>
+</ol>
+<p><strong>将md文件用浏览器预览——1.常规方法</strong></p>
+<ol>
+<li>组合键 Ctrl+Shift+P 调出命令面板</li>
+<li>输入mdp找到并选中<code>Markdown Preview： Preview in Browser</code></li>
+<li>出现两个选项：github和markdown。任选其一即可，github是利用GitHub的在线API来解析.md文件，支持在线资源的预览，如在线图片它的解析速度取决于你的联网速度。该方式据说一天只能打开60次。markdown就是传统的本地打开，不支持在线资源的预览。</li>
+<li>默认浏览器中显示预览结果</li>
+</ol>
+<p><strong>将md文件用浏览器预览——2.用快捷键打开</strong><br />
+在Preferences -&gt;  Package Settings -&gt; Markdown Editing -&gt; Key Bindings打开的文件的右侧栏的中括号中添加一行代码：</p>
+<pre><code class="language-bash">{ 
+&quot;keys&quot;: [&quot;alt+m&quot;],
+&quot;command&quot;: &quot;markdown_preview&quot;,
+&quot;args&quot;: {&quot;target&quot;: &quot;browser&quot;, &quot;parser&quot;:&quot;markdown&quot;}
+}
+</code></pre>
+<blockquote>
+<p>&ldquo;alt+m&rdquo; 可设置为自己喜欢的按键。<br />
+&ldquo;parser&rdquo;: &ldquo;markdown&quot;也可设置为&quot;parser&rdquo;:&ldquo;github&rdquo;，改为使用Github在线API解析markdown。</p>
+</blockquote>
+<p><strong>配置Markdown Preview</strong><br />
+打开配置文件 Preferences -&gt; Package Settings -&gt; Markdown Preview -&gt; Settings，检查左侧enable_autoreload条目是否为true，若是，跳过。若不是，右侧栏加一条下面这个后重启Sublime:</p>
+<pre><code class="language-bash">{
+    &quot;enable_autoreload&quot;: true
+}
+</code></pre>
+<h4 id="livereload">LiveReload</h4>
+<p>Ctrl+Shift+p, 输入 Install Package，输入<code>LiveReload</code>，回车安装<br />
+安装成功后，再次Ctrl+shift+p，输入<code>LiveReload: Enable/disable plug-ins</code>，回车，选择 <code>Simple Reload with delay (400ms)</code>或者<code>Simple Reload</code>，两者的区别仅仅在于后者没有延迟。<br />
+<strong>Package Control下载报错</strong><br />
+<img src="/post-images/1683030479312.png" alt="" /><br />
+打开控制台查看<code>Ctrl + 反引号</code></p>
+<pre><code class="language-bash">DPI mode: system
+DPI scale: 1
+startup, version: 4143 windows x64 channel: stable
+executable: /C/Program Files/Sublime Text/sublime_text.exe
+application: /C/Program Files/Sublime Text
+working dir: /C/Program Files/Sublime Text
+packages path: /C/Users/Administrator/AppData/Roaming/Sublime Text/Packages
+state path: /C/Users/Administrator/AppData/Roaming/Sublime Text/Local
+zip path: /C/Program Files/Sublime Text/Packages
+zip path: /C/Users/Administrator/AppData/Roaming/Sublime Text/Installed Packages
+ignored_packages: [&quot;Vintage&quot;]
+pre session restore time: 0.120201
+startup time: 0.146201
+first paint time: 0.209201
+git: using configuration from C:\Program Files\Git\cmd\git.exe
+git: tracking working dir E:\xiaxi626.github.io
+reloading plugin Default.arithmetic
+reloading plugin Default.auto_indent_tag
+reloading plugin Default.block
+reloading plugin Default.colors
+reloading plugin Default.comment
+reloading plugin Default.convert_color_scheme
+reloading plugin Default.convert_syntax
+reloading plugin Default.copy_path
+reloading plugin Default.echo
+reloading plugin Default.exec
+reloading plugin Default.fold
+reloading plugin Default.font
+reloading plugin Default.goto_line
+reloading plugin Default.history_list
+reloading plugin Default.html_print
+reloading plugin Default.indentation
+reloading plugin Default.install_package_control
+reloading plugin Default.keymap
+reloading plugin Default.kill_ring
+reloading plugin Default.mark
+reloading plugin Default.new_templates
+reloading plugin Default.open_context_url
+reloading plugin Default.open_in_browser
+reloading plugin Default.pane
+reloading plugin Default.paragraph
+reloading plugin Default.paste_from_history
+reloading plugin Default.profile
+reloading plugin Default.quick_panel
+reloading plugin Default.rename
+reloading plugin Default.run_syntax_tests
+reloading plugin Default.save_on_focus_lost
+reloading plugin Default.scroll
+reloading plugin Default.set_unsaved_view_name
+reloading plugin Default.settings
+reloading plugin Default.show_scope_name
+reloading plugin Default.side_bar
+reloading plugin Default.sort
+reloading plugin Default.switch_file
+reloading python 3.3 plugin 0_package_control_loader.00-package_control
+reloading plugin Default.symbol
+reloading python 3.3 plugin 0_package_control_loader.01-pygments
+reloading plugin Default.transform
+reloading plugin Default.transpose
+reloading python 3.3 plugin 0_package_control_loader.50-backrefs
+reloading python 3.3 plugin 0_package_control_loader.50-markupsafe
+reloading plugin Default.ui
+reloading python 3.3 plugin 0_package_control_loader.50-pymdownx
+reloading python 3.3 plugin 0_package_control_loader.50-python-markdown
+reloading python 3.3 plugin 0_package_control_loader.50-pyyaml
+reloading python 3.3 plugin 0_package_control_loader.51-python-jinja2
+reloading python 3.3 plugin 0_package_control_loader.55-mdpopups
+reloading python 3.3 plugin Alignment.Alignment
+reloading plugin CSS.css_completions
+reloading python 3.3 plugin AutoFileName.autofilename
+reloading python 3.3 plugin AutoFileName.getimageinfo
+reloading python 3.3 plugin BracketHighlighter.bh_core
+reloading plugin Diff.diff
+reloading plugin HTML.encode_html_entities
+reloading plugin HTML.html_completions
+reloading plugin ShellScript.ShellScript
+reloading plugin Emmet.main
+reloading plugin MarkdownEditing.plugin
+reloading python 3.3 plugin BracketHighlighter.bh_logging
+reloading python 3.3 plugin BracketHighlighter.bh_plugin
+reloading python 3.3 plugin BracketHighlighter.bh_popup
+reloading python 3.3 plugin BracketHighlighter.bh_regions
+reloading python 3.3 plugin BracketHighlighter.bh_remove
+reloading python 3.3 plugin BracketHighlighter.bh_rules
+reloading python 3.3 plugin BracketHighlighter.bh_search
+reloading python 3.3 plugin BracketHighlighter.bh_swapping
+reloading python 3.3 plugin BracketHighlighter.bh_wrapping
+reloading python 3.3 plugin BracketHighlighter.support
+reloading python 3.3 plugin ChineseLocalizations.Localization
+reloading python 3.3 plugin DocBlockr.jsdocs
+reloading python 3.3 plugin FileDiffs.file_diffs
+reloading python 3.3 plugin Markdown Preview.helper
+reloading python 3.3 plugin Markdown Preview.markdown_settings
+reloading python 3.3 plugin Markdown Preview.markdown_wrapper
+reloading python 3.3 plugin Markdown Preview.MarkdownPreview
+reloading python 3.3 plugin Package Control.1_reloader
+reloading python 3.3 plugin Package Control.2_bootstrap
+reloading python 3.3 plugin Package Control.Package Control
+plugins loaded
+Package Control: Skipping automatic upgrade, last run at 2023-05-02 20:12:26, next run at 2023-05-02 21:12:26 or after
+</code></pre>
+<p>没找到所谓</p>
+<blockquote>
+<p>由于github采用https协议,sublime使用urllib就会报错</p>
+</blockquote>
+<p>解决方法1：<br />
+Preference -&gt; Package Setting -&gt; Package Control -&gt; User Setting<br />
+增加如下内容：</p>
+<pre><code class="language-bash">&quot;debug&quot;: true,
+&quot;downloader_precedence&quot;:
+{
+    &quot;linux&quot;: [ &quot;curl&quot;, &quot;urllib&quot;, &quot;wget&quot; ],
+    &quot;osx&quot;: [ &quot;curl&quot;, &quot;urllib&quot; ],
+    &quot;windows&quot;: [ &quot;wininet&quot; ]
+},
+</code></pre>
+<p>最终内容如下：</p>
+<pre><code class="language-bash">{
+    &quot;bootstrapped&quot;: true,
+    &quot;debug&quot;: true,
+    &quot;installed_packages&quot;:
+    [
+        &quot;Package Control&quot;
+    ],
+    &quot;downloader_precedence&quot;:
+    {
+        &quot;linux&quot;: [ &quot;curl&quot;, &quot;urllib&quot;,    &quot;wget&quot; ],
+        &quot;osx&quot;: [ &quot;curl&quot;, &quot;urllib&quot; ],
+        &quot;windows&quot;: [ &quot;wininet&quot; ]
+    },
+}
+</code></pre>
+<p>再次安装插件就没问题了。</p>
+<p>解决方法2：<br />
+大家安装时会注意到该插件已经是2013年的插件了<br />
+<img src="/post-images/1683031180497.png" alt="" /><br />
+直接打开<a href="https://github.com/dz0ny/LiveReload-sublimetext2">网址</a>发现已经404，搜索同名插件会发现一个<a href="https://github.com/sgricci/LiveReload-sublimetext2">sgricci/LiveReload-sublimetext2</a><br />
+仓库让我们</p>
+<blockquote>
+<p>Install with [Sublime Package Control](<a href="http://wbond.net/sublime_packages/package_control">http://wbond.net/sublime_packages/package_control</a> &ldquo;Sublime Package Control), search for LiveReload and install.</p>
+</blockquote>
+<p>但这样安装不了它，我们可以<strong>从指定github仓库安装插件</strong></p>
+<ol>
+<li>Crtl + Shift + p 调出 package control，输入 add repository，确定</li>
+<li>输入 github 仓库地址，例如 <a href="https://github.com/sgricci/LiveReload-sublimetext2">https://github.com/sgricci/LiveReload-sublimetext2</a> （Notice：结尾的.git要去掉）</li>
+<li>Crtl + Shift + p 调出 package control，输入 install package，确定，然后再输入 github 仓库的名称，比如 LiveReload，确定安装。</li>
+</ol>
+<p>解决方法3：<br />
+安装另一款更新的LiveReload，如<a href="https://github.com/NickWoodhams/LiveReload">NickWoodhams/LiveReload</a>，方法同上。</p>
+<p>Installation</p>
+<p>Open package control and choose Package Control: Add Repository Add this git repository <a href="https://github.com/NickWoodhams/LiveReload.git">https://github.com/NickWoodhams/LiveReload.git</a> Open package control again and choose Package Control: Install Package Search for LiveReload and you&rsquo;ll see the Git url under the title. Choose the LiveReload we just added.</p>
+<p>To Use</p>
+<p>Open package control and search LiveReload and you&rsquo;ll see several options including Disable/enable plugins.</p>
+<h4 id="heading-5">开始使用</h4>
+<p>如前面提到的手动或者快捷键打开预览网页，之后便再也不用管它，只要你的sublime保存一次，网页那边就会自动刷新预览。</p>
+<h3 id="omnimarkuppreviewer">OmniMarkupPreviewer</h3>
+<p>OmniMarkupPreviewer是Sublime Text 2和Sublime Text 3的一个插件，用于在Web浏览器中预览markups。OmniMarkupPreviewer将Markup呈现为htmls并将其发送到后台的Web浏览器，从而实现实时预览。此外，OmniMarkupPreviewer还支持将结果导出到html文件。</p>
+<ol>
+<li>调出命令面板（Windows和Linux上的<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>。OS X上的<kbd>⌘</kbd>+<kbd>⇧</kbd>+<kbd>P</kbd>）。</li>
+<li>键入“Install”并选择“Package Control: Install Package”。</li>
+<li>从列表中选择“OmniMarkupPreviewer”。</li>
+</ol>
+<p><strong>Key Bindings</strong><br />
+默认 key bindings:</p>
+<p>Windows, Linux:</p>
+<ul>
+<li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>O</kbd>: 在浏览器中预览Markup。</li>
+<li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>X</kbd>: 将Markup导出为HTML。</li>
+<li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd>: 将Markup复制为HTML。</li>
+</ul>
+<p>OSX:</p>
+<ul>
+<li><kbd>⌘</kbd>+<kbd>⌥</kbd>+<kbd>O</kbd>: 在浏览器中预览Markup。</li>
+<li><kbd>⌘</kbd>+<kbd>⌥</kbd>+<kbd>X</kbd>: 将Markup导出为HTML。</li>
+<li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd>: 将Markup复制为HTML。</li>
+</ul>
+<p><strong>Command Palette</strong></p>
+<p>命令选项板中可用的OmniMarkupPreviewer命令：</p>
+<ul>
+<li><code>OmniMarkupPreviewer: Preview Current Markup in Browser</code></li>
+<li><code>OmniMarkupPreviewer: Export Current Markup as HTML</code></li>
+<li><code>OmniMarkupPreviewer: Empty Cache</code></li>
+</ul>
+<p><strong>注意</strong> 如果当前文件语法（或文件名）与任何OmniMarkupPreviewer渲染器都不匹配，则命令将不可用（灰显）。</p>
+<p><strong>Error: 404 Not Found</strong></p>
+<pre><code class="language-bash">Sorry, the requested URL 'http://127.0.0.1:50000/view/68' caused an error:
+
+'buffer_id(68) is not valid (closed or unsupported file format)'
+
+**NOTE:** If you run multiple instances of Sublime Text, you may want to adjust
+the `server_port` option in order to get this plugin work again.
+</code></pre>
+<p>请修改OmniMarkupPreviewer的Settings-Default，调整“server_port”选项，默认为</p>
+<pre><code class="language-bash">&quot;server_port&quot;: 51004,
+</code></pre>
+<p><strong>1、127.0.0.1拒绝了我们的连接请求</strong><br />
+在控制面板中，打开程序与功能。<br />
+<img src="/post-images/1682903867775.png" alt="" /><br />
+重新安装llS，记得展开全部勾选。安装完毕后，进入127.0.0.1出现以下画面就是成功了。<br />
+<img src="/post-images/1682903996149.png" alt="" /><br />
+<strong>2、&lsquo;buffer_id(68) is not valid (closed or unsupported file format)&rsquo;</strong><br />
+修改“server_port”为80得，<br />
+<img src="/post-images/1682944821896.png" alt="" /></p>
+<p>于是我上网查了一下，有这么几种方法——</p>
+<h4 id="heading-6"><strong>更改服务器或端口</strong></h4>
+<p>404错误有可能是服务器更改服务器地址或者端口出错，这两样可以在Preferences &gt; Package Settings &gt; OmniMarkupPreviewer &gt; Settings - Default里面更改：</p>
+<pre><code class="language-bash">// 原配置
+&quot;server_host&quot;: &quot;127.0.0.1&quot;,
+&quot;server_port&quot;: 51004,
+
+// 更改后的配置
+&quot;server_host&quot;: &quot;0.0.0.0&quot;,
+&quot;server_port&quot;: 52000,
+</code></pre>
+<p>并不确定是端口还是服务器地址的问题，所以可以一项项更改后看效果。</p>
+<h4 id="strikethrough"><strong>删除Strikethrough扩展</strong></h4>
+<p>进入Preferences &gt; Package Settings &gt; OmniMarkupPreviewer &gt; Settings - User 粘贴以下内容，然后保存。\</p>
+<pre><code class="language-bash">{
+    &quot;renderer_options-MarkdownRenderer&quot;: {
+        &quot;extensions&quot;: [&quot;tables&quot;, &quot;fenced_code&quot;, &quot;codehilite&quot;]
+    }
+}
+</code></pre>
+<h4 id="strikethrough-1"><strong>修复Strikethrough扩展</strong></h4>
+<p>要修复这个扩展需要先找到扩展的存放位置：</p>
+<p>Mac</p>
+<blockquote>
+<p>subl “/Users//Library/Application Support/Sublime Text 3/Packages/OmniMarkupPreviewer/OmniMarkupLib/Renderers/libs/mdx_strikeout.py”</p>
+</blockquote>
+<p>Linux</p>
+<blockquote>
+<p>~/.config/sublime-text-3/Packages/OmniMarkupPreviewer/OmniMarkupLib/Renderers/libs/mdx_strikeout.py</p>
+</blockquote>
+<p>Windows平台就自己找了，文件是OmniMarkupPreviewer目录下的mdx_strikeout.py即可。</p>
+<p>然后直接更改配置文件，将最后的</p>
+<pre><code class="language-bash">def makeExtension(configs=None):
+    return StrikeoutExtension(configs=configs)
+</code></pre>
+<p>更改完后是这样的：</p>
+<pre><code class="language-bash">import markdown
+from markdown.inlinepatterns import SimpleTagPattern
+
+
+STRIKEOUT_RE = r'(\~\~)([^\s](?:.*))(\~\~)'
+
+
+class StrikeoutExtension(markdown.Extension):
+    &quot;&quot;&quot; Strikeout extension for Python-Markdown. &quot;&quot;&quot;
+
+    def extendMarkdown(self, md, md_globals):
+        &quot;&quot;&quot; Modifies inline patterns. &quot;&quot;&quot;
+        md.inlinePatterns.add('del', SimpleTagPattern(STRIKEOUT_RE, 'del'), '&lt;not_strong')
+
+
+#def makeExtension(configs=None):
+#    return StrikeoutExtension(configs=configs)
+def makeExtension(*args, **kwargs):
+    return StrikeoutExtension(*args, **kwargs)
+</code></pre>
+<h2 id="heading-7">表格格式化+自动完成</h2>
+<p>Table Editor 可以帮助你自动完成表格并格式化,快捷键<code>tab</code><br />
+Ctrl+Shift+P，选择 Table Editor: Enable for current syntax or Table Editor: Enable for current view 或 &ldquo;Table Editor: Set table syntax &hellip; for current view&rdquo;<br />
+然后在 Table Editor 启用时键入</p>
+<pre><code class="language-bash">| Name | Phone |
+|-
+</code></pre>
+<p>然后按Tab键，你会得到漂亮的打印表</p>
+<pre><code class="language-bash">| Name | Phone |
+|------|-------|
+| _    |       |
+</code></pre>
+<p>然后填写数据并按Tab键导航到下一个字段或添加新行（如有必要）</p>
+<pre><code class="language-bash">|    Name   |   Phone   |
+|-----------|-----------|
+| Anna      | 123456789 |
+| Alexander | 987654321 |
+| _         |           |
+</code></pre>
+<p>要让更快一点键入表格，只需</p>
+<pre><code class="language-bash">|Name|Phone
+</code></pre>
+<p>然后点击Ctrl+K，回车。</p>
+<pre><code class="language-bash">| Name | Phone |
+|------|-------|
+| _    |       |
+</code></pre>
+<p>Table Editor 支持带有字符‘=’的双插边线。在下面键入</p>
+<pre><code class="language-bash">| Name | Phone |
+|=
+</code></pre>
+<p>并单击Tab键</p>
+<pre><code class="language-bash">| Name | Phone |
+|======|=======|
+| _    |       |
+</code></pre>
+<p>然后填充行并点击ctrl+k，每次光标在 Phone 位置时输入</p>
+<pre><code class="language-bash">|    Name   |   Phone   |
+|===========|===========|
+| Anna      | 123456789 |
+|-----------|-----------|
+| Alexander | 987654321 |
+|-----------|-----------|
+| _         |           |
+</code></pre>
+<p>除了tab和shift+tab之外，如果需要，还可以使用enter来向下移动光标并插入新行。<br />
+详细教程请见<a href="https://github.com/hzhu212/SublimeTableEditor">项目的github主页</a></p>
+<h2 id="heading-8">生成目录</h2>
+<p>推荐使用 MarkdownTOC，MarkdownTOC插件具有丰富的功能和自定义功能，对于在单个 Markdown 文件或如果您有多个 Markdown需要特殊TOC生成的文档。</p>
+<h3 id="heading-9">快速启动</h3>
+<ol>
+<li>安装 MarkdownTOC插件</li>
+<li>打开 Markdown文件</li>
+<li>将光标放在要插入目录的位置</li>
+<li>从菜单中选择：工具&gt;Markdown TOC&gt;插入TOC</li>
+<li>目录插入到 Markdown文件</li>
+<li>保存文档，就完成了</li>
+</ol>
+<p>现在你可以继续编辑你的文档，或者你可以自定义你的目录，详细介绍原文请<a href="https://github.com/naokazuterada/MarkdownTOC">查阅github仓库</a>。本人全文翻译如下。</p>
+<h3 id="markdowntoc">根据Markdown文档中的标题插入TOC</h3>
+<p>示例markdown文档：</p>
+<pre><code class="language-bash">
+# Heading 0
+
+Headings before MarkdownTOC tags will be ignored.
+
+◀ place the cursor here and generate the TOC
+
+# Heading 1
+Lorem ipsum...
+
+## Heading 2
+Lorem ipsum...
+</code></pre>
+<p>MarkdownTOC插件将开箱即用生成：</p>
+<pre><code class="language-bash"># Heading 0
+
+Headings before MarkdownTOC tags will be ignored.
+
+&lt;!-- MarkdownTOC --&gt;
+
+- Heading 1
+  - Heading 2
+
+&lt;!-- /MarkdownTOC --&gt;
+
+# Heading 1
+Lorem ipsum...
+
+## Heading 2
+Lorem ipsum...
+</code></pre>
+<p>由此可见，在MarkdownTOC标签部分之上的标题被忽略，只有文档的其余部分被考虑在范围内。</p>
+<h3 id="markdown">保存Markdown文档时自动刷新目录</h3>
+<p>如果我们再编辑Markdown文档并添加一个额外的标题：</p>
+<pre><code class="language-bash">## Heading 3
+</code></pre>
+<p>当我们保存文档时，TOC会自动更新。</p>
+<pre><code class="language-bash">&lt;!-- MarkdownTOC --&gt;
+
+- Heading 1
+  - Heading 2
+  - Heading 3
+
+&lt;!-- /MarkdownTOC --&gt;
+
+# Heading 1
+Lorem ipsum...
+
+## Heading 2
+Lorem ipsum...
+
+## Heading 3
+Lorem ipsum... (the added text)
+</code></pre>
+<p>删除的标题也是如此，这些都被清除了。<br />
+通过从菜单中选择，也可以在不保存的情况下完成TOC的更新：工具&gt;Markdown TOC&gt;更新TOC</p>
+<h4 id="heading-10">支持的文件扩展名</h4>
+<p>确保文件的扩展名在以下列表中。<br />
+<code>.md</code> <code>.markdown</code> <code>.mdown</code> <code>.mdwn</code> <code>.mkdn</code> <code>.mkd</code> <code>.mark</code></p>
+<h3 id="toc">使用属性自定义TOC的生成</h3>
+<pre><code class="language-bash">&lt;!-- MarkdownTOC autolink=&quot;true&quot; --&gt;
+
+- [Heading 1](#heading-1)
+  - [Heading 2](#heading-2)
+  - [Heading 3](#heading-3)
+
+&lt;!-- /MarkdownTOC --&gt;
+
+# Heading 1
+Lorem ipsum...
+
+## Heading 2
+Lorem ipsum...
+
+## Heading 3
+Lorem ipsum... (the added text)
+</code></pre>
+<ol>
+<li>TOC标记可以覆盖默认值 <a href="https://github.com/naokazuterada/MarkdownTOC#Attributes">属性</a> 使用本地设置并影响TOC的呈现。参见： <a href="https://github.com/naokazuterada/MarkdownTOC#configuration">配置</a> 关于如何为插件设置自己的默认值</li>
+<li>标题可以自动链接（请参阅：自动<a href="https://github.com/naokazuterada/MarkdownTOC#auto-link">链接</a>）</li>
+<li>标题可以自动链接锚点（请参阅：<a href="https://github.com/naokazuterada/MarkdownTOC#auto-anchoring-when-heading-has-anchor-defined">当标题已定义锚点时自动锚定</a>）</li>
+</ol>
+<p>默认行为也可以描述为：</p>
+<pre><code class="language-bash">&lt;!-- MarkdownTOC levels=&quot;1,2,3,4,5,6&quot; autolink=&quot;false&quot; bracket=&quot;round&quot; autoanchor=&quot;false&quot; style=&quot;unordered&quot; indent=&quot;\t&quot; --&gt;
+</code></pre>
+<p>请看： <a href="https://github.com/naokazuterada/MarkdownTOC#github-configuration">Github配置</a> 以获取配置MarkdownTOC的指南 GitHub使用。</p>
+<h3 id="heading-11">当标题已定义锚点时自动锚点</h3>
+<p>您可以在标题前自动添加HTML锚（<code>&lt;a name=&quot;xxx&quot;&gt;&lt;/a&gt;</code>）。</p>
+<pre><code class="language-bash"># Heading with anchor [with-anchor]
+</code></pre>
+<p>TOC生成可以被指定为尊重这一点，并且生成以下格式的TOC元素：</p>
+<pre><code class="language-bash">- [Heading with anchor](#with-anchor)
+</code></pre>
+<p>请注意，该属性的默认值为：<a href="https://github.com/naokazuterada/MarkdownTOC#autoanchor">autoanchor</a>是 <code>false</code>。您可以在标题前自动添加HTML锚点（<code>&lt;a name=&quot;xxx&quot;&gt;&lt;/a&gt;</code>）。</p>
+<pre><code class="language-bash">&lt;!-- MarkdownTOC autolink=&quot;true&quot; autoanchor=&quot;true&quot; --&gt;
+
+- [Changelog](#changelog)
+- [Glossary](#glossary)
+- [API Specification](#api-specification)
+
+&lt;!-- /MarkdownTOC --&gt;
+
+&lt;a name=&quot;changelog&quot;&gt;&lt;/a&gt;
+# Changelog
+Lorem ipsum...
+
+&lt;a name=&quot;glossary&quot;&gt;&lt;/a&gt;
+# Glossary
+Lorem ipsum...
+
+&lt;a name=&quot;api-specification&quot;&gt;&lt;/a&gt;
+# API Specification
+Lorem ipsum...
+</code></pre>
+<p>请注意，自动链接的默认值是由<a href="https://github.com/naokazuterada/MarkdownTOC#attributes">属性</a><code>false</code>定义的<code>defaults.autoanchor</code>。另请参阅：<a href="https://github.com/naokazuterada/MarkdownTOC#how-to-remove-anchors-added-by-markdowntoc">如何删除MarkdownTOC添加的锚点</a>。</p>
+<h3 id="heading-12">可点击目录的自动链接</h3>
+<p>该插件可以被指定为自动链接标题，这样你就可以得到一个带有可点击超链接元素的目录。<br />
+以下示例文档：</p>
+<pre><code class="language-bash"># Heading 1
+Lorem ipsum...
+
+## Heading 2
+Lorem ipsum...
+
+## Heading 3
+Lorem ipsum...
+</code></pre>
+<p>将<code>autolink</code>设置为<code>true</code>将呈现以下内容：</p>
+<pre><code class="language-bash">&lt;!-- MarkdownTOC autolink=&quot;true&quot; --&gt;
+
+- [Heading 1](#heading-1)
+  - [Heading 2](#heading-2)
+  - [Heading 3](#heading-3)
+  - [Heading 4](#heading-4)
+- [Heading with anchor](#with-anchor)
+
+&lt;!-- /MarkdownTOC --&gt;
+</code></pre>
+<p>自动链接标记样式可以是以下样式之一：</p>
+<ul>
+<li><code>round</code>，默认，支持的样式 <a href="https://github.com/extdomains/help.github.com/articles/basic-writing-and-formatting-syntax/">GitHub</a></li>
+<li><code>square</code>，<a href="http://daringfireball.net/projects/markdown/syntax#link">“Markdown标准参考样式链接”</a>样式。</li>
+</ul>
+<p>请注意，自动链接的默认值是由<a href="https://github.com/naokazuterada/MarkdownTOC#attributes">属性</a><code>false</code>定义的<code>defaults.autolink</code>。</p>
+<pre><code class="language-bash">&lt;!-- MarkdownTOC autolink=&quot;false&quot; --&gt;
+
+- MarkdownTOC Plugin for Sublime Text
+  - Feature
+  - Feature
+  - Feature
+
+&lt;!-- /MarkdownTOC --&gt;
+</code></pre>
+<pre><code class="language-bash">&lt;!-- MarkdownTOC autolink=&quot;true&quot; --&gt;
+
+- [MarkdownTOC Plugin for Sublime Text](#markdowntoc-plugin-for-sublime-text)
+  - [Feature](#feature)
+  - [Feature](#feature-1)
+  - [Feature](#feature-2)
+
+&lt;!-- /MarkdownTOC --&gt;
+</code></pre>
+<p><strong>round:</strong> 根据 <a href="https://github.com/extdomains/help.github.com/articles/basic-writing-and-formatting-syntax/">Github</a> 风格。</p>
+<pre><code class="language-bash">&lt;!-- MarkdownTOC bracket=&quot;round&quot; --&gt;
+
+- [Heading](#heading)
+
+&lt;!-- /MarkdownTOC --&gt;
+</code></pre>
+<p><strong>square:</strong> 根据 <a href="http://daringfireball.net/projects/markdown/syntax#link">&ldquo;Markdown standard reference-style links&rdquo;</a>。</p>
+<pre><code class="language-bash">&lt;!-- MarkdownTOC bracket=&quot;square&quot; --&gt;
+
+- [Heading][heading]
+
+&lt;!-- /MarkdownTOC --&gt;
+</code></pre>
+<h4 id="lowercasing-in-idsids">Lowercasing in ids（在ids中小写）</h4>
+<p>默认情况下，插件小写ASCII基于字母（<code>a</code>到<code>z</code>）的自动链接。</p>
+<pre><code class="language-bash">&lt;!-- MarkdownTOC autolink=&quot;true&quot; --&gt;
+
+- [ПРИМЕР EXAMPLE][ПРИМЕР-example]
+
+&lt;!-- /MarkdownTOC --&gt;
+
+# ПРИМЕР EXAMPLE
+</code></pre>
+<p>这与将<code>lowercase</code>属性设置为<code>only_ascii</code>相同。</p>
+<pre><code class="language-bash">&lt;!-- MarkdownTOC autolink=&quot;true&quot; lowercase=&quot;only_ascii&quot; --&gt;
+
+- [ПРИМЕР EXAMPLE][ПРИМЕР-example]
+
+&lt;!-- /MarkdownTOC --&gt;
+
+# ПРИМЕР EXAMPLE
+</code></pre>
+<h5 id="heading-13">保存案例</h5>
+<p>您可以通过将<code>lowecase</code>属性设置为<code>false</code>来禁用小写功能。</p>
+<pre><code class="language-bash">&lt;!-- MarkdownTOC autolink=&quot;true&quot; lowercase=&quot;false&quot; --&gt;
+
+- [One Two Three][One-Two-Three]
+
+&lt;!-- /MarkdownTOC --&gt;
+
+# One Two Three
+</code></pre>
+<h5 id="heading-14">小写所有字符</h5>
+<p>此外，您还可以通过将<code>lowercase</code>属性设置为<code>all</code>（或除<code>false</code>和<code>only_ascii</code>之外的任何值）来扩展小写功能。</p>
+<pre><code class="language-bash">&lt;!-- MarkdownTOC autolink=&quot;true&quot; lowercase=&quot;all&quot; --&gt;
+
+- [ПРИМЕР EXAMPLE][пример-example]
+
+&lt;!-- /MarkdownTOC --&gt;
+
+# ПРИМЕР EXAMPLE
+</code></pre>
+<p>您也可以在<a href="https://github.com/naokazuterada/MarkdownTOC#configuration">配置</a>中使用密钥 <code>defaults.lowercase</code> 来指定这一点。</p>
+<h4 id="id">自动链接ID的操作</h4>
+<p>您可以使用密钥 <code>id_replacements</code> 在<a href="https://github.com/naokazuterada/MarkdownTOC#configuration">配置</a>中操作链接ID。</p>
+<pre><code class="language-bash">{
+  &quot;id_replacements&quot;: [
+    {
+      &quot;pattern&quot;: &quot;\\s+&quot;,
+      &quot;replacement&quot;: &quot;-&quot;
+    },
+    {
+      &quot;pattern&quot;: &quot;!|#|$|&amp;|'|\\(|\\)|\\*|\\+|,|/|:|;|=|_|\\?|@|\\[|\\]|`|\&quot;|\\.|&lt;|&gt;|{|}|™|®|©|&amp;lt;|&amp;gt;|&amp;amp;|&amp;apos;|&amp;quot;|&amp;#60;|&amp;#62;|&amp;#38;|&amp;#39;|&amp;#34;&quot;,
+      &quot;replacement&quot;: &quot;&quot;
+    }
+  ]
+}
+</code></pre>
+<ol>
+<li>每个集合都允许使用正则表达式
+<ul>
+<li>它将被简单地扩展为python的re。sub（pattern，replacement，id）</li>
+</ul>
+</li>
+<li>替换序列从上到下执行</li>
+</ol>
+<p>举个例子：</p>
+<pre><code class="language-bash"># Super Product™
+</code></pre>
+<p>此标题的此标题链接更改为以下id</p>
+<pre><code class="language-bash">#super-product
+</code></pre>
+<ul>
+<li>由于&rsquo; &lsquo;包含在第一组中，因此将-（空格）替换为&rsquo; &lsquo;（破折号）</li>
+<li>由于“™”包含在第二个集合中，因此“™”被替换为空</li>
+</ul>
+<h4 id="uri">URI编码</h4>
+<p>默认情况下，链接ID中的非ASCII字符是<a href="https://en.wikipedia.org/wiki/Percent-encoding">URL编码</a>的。</p>
+<pre><code class="language-bash">&lt;!-- MarkdownTOC autolink=&quot;true&quot; --&gt;
+
+- [Ejemplos de español](#ejemplos-de-espa%C3%B1ol)
+- [日本語の例](#%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E4%BE%8B)
+- [Примеры русского](#%D0%9F%D1%80%D0%B8%D0%BC%D0%B5%D1%80%D1%8B-%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%BE%D0%B3%D0%BE)
+- [中国的例子](#%E4%B8%AD%E5%9B%BD%E7%9A%84%E4%BE%8B%E5%AD%90)
+
+&lt;!-- /MarkdownTOC --&gt;
+
+# Ejemplos de español
+# 日本語の例
+# Примеры русского
+# 中国的例子
+</code></pre>
+<p>如前所述，您可以通过将<code>uri_encoding</code>属性设置为<code>false</code>来禁用此选项，如下所示：<code>uri_encoding=&quot;false&quot;</code>.</p>
+<pre><code class="language-bash">&lt;!-- MarkdownTOC autolink=&quot;true&quot; uri_encoding=&quot;false&quot; --&gt;
+
+- [Ejemplos de español](#ejemplos-de-español)
+- [日本語の例](#日本語の例)
+- [Примеры русского](#Примеры-русского)
+- [中国的例子](#中国的例子)
+
+&lt;!-- /MarkdownTOC --&gt;
+
+# Ejemplos de español
+# 日本語の例
+# Примеры русского
+# 中国的例子
+</code></pre>
+<h4 id="markdown-preview">Markdown Preview兼容</h4>
+<p>如果你想在 <a href="https://packagecontrol.io/packages/Markdown%20Preview">Markdown Preview</a> 中使用MarkdownTOC，您应该使用<code>markdown_preview</code>属性。 您可以将此属性设置为<code>markdown</code>或<code>github</code>。<br />
+当你将它设置为<code>markdown</code>时，你可以得到MarkdownPreview的markdown解析器呈现的相同链接。</p>
+<pre><code class="language-bash">&lt;!-- MarkdownTOC autolink=&quot;true&quot; markdown_preview=&quot;markdown&quot; --&gt;
+
+- [Hello 世界 World](#hello-world)
+- [ESPAÑA](#espana)
+- [ПРИМЕР RUSSIAN](#russian)
+
+&lt;!-- /MarkdownTOC --&gt;
+
+# Hello 世界 World
+# ESPAÑA
+# ПРИМЕР RUSSIAN
+</code></pre>
+<p>当你将它设置为<code>github</code>时，你可以得到MarkdownPreview的github解析器呈现的相同链接。</p>
+<pre><code class="language-bash">&lt;!-- MarkdownTOC autolink=&quot;true&quot; markdown_preview=&quot;github&quot; --&gt;
+
+- [Hello 世界 World](#hello-%25E4%25B8%2596%25E7%2595%258C-world)
+- [ESPAÑA](#espa%25C3%25B1a)
+- [ПРИМЕР RUSSIAN](#%25D0%25BF%25D1%2580%25D0%25B8%25D0%25BC%25D0%25B5%25D1%2580-russian)
+
+&lt;!-- /MarkdownTOC --&gt;
+
+# Hello 世界 World
+# ESPAÑA
+# ПРИМЕР RUSSIAN
+</code></pre>
+<p>目前不支持其他解析器。<br />
+如果要禁用此功能，请将其设置为<code>false</code>。</p>
+<h4 id="heading-15">链接前缀</h4>
+<p>也可以设置链接的前缀。</p>
+<pre><code class="language-bash">&lt;!-- MarkdownTOC autolink=true link_prefix=&quot;user-content-&quot; --&gt;
+
+- [My Heading](#user-content-my-heading)
+
+&lt;!-- /MarkdownTOC --&gt;
+
+# My Heading
+</code></pre>
+<p>您可以在您的<a href="https://github.com/naokazuterada/MarkdownTOC#configuration">配置</a>中使用密钥 <code>defaults.link_prefix</code> 进行操作。</p>
+<h3 id="toc-1">控制TOC中列出的等级</h3>
+<pre><code class="language-bash"># Heading 1
+Lorem ipsum...
+
+## Heading 2
+Lorem ipsum...
+
+### Heading 3
+Lorem ipsum...
+
+#### Heading 4
+Lorem ipsum...
+</code></pre>
+<p>使用默认级别：</p>
+<pre><code class="language-bash">&lt;!-- MarkdownTOC --&gt;
+
+- Heading 1
+  - Heading 2
+    - Heading 3
+      - Heading 4
+
+&lt;!-- /MarkdownTOC --&gt;
+</code></pre>
+<p>将级别设置为1，2时：</p>
+<pre><code class="language-bash">&lt;!-- MarkdownTOC levels=&quot;1,2&quot; --&gt;
+
+- Heading 1
+  - Heading 2
+
+&lt;!-- /MarkdownTOC --&gt;
+</code></pre>
+<p>请注意， <a href="https://github.com/naokazuterada/MarkdownTOC#attributes">属性</a>levels是<code>&quot;1,2,3,4,5,6&quot;</code>，这意味着将包括所有标题大小。<br />
+您也可以在配置中使用密钥 <code>defaults.levels</code> 来指定这一点。<br />
+标题的最大大小为6，根据 <a href="http://daringfireball.net/projects/markdown/syntax">Markdown规范</a></p>
+<h3 id="toc-2">TOC元素的有序或无序样式</h3>
+<p>该插件支持两种样式的TOC元素列表：</p>
+<ul>
+<li>unordered</li>
+<li>ordered</li>
+</ul>
+<p>一个<a href="http://daringfireball.net/projects/markdown/syntax">Markdown</a>文档，包含以下内容：</p>
+<pre><code class="language-bash"># Heading 1
+Lorem ipsum...
+
+## Heading 2
+Lorem ipsum...
+
+### Heading 3
+Lorem ipsum...
+
+### Heading 4
+Lorem ipsum...
+
+## Heading 5
+Lorem ipsum...
+
+# Heading 6
+Lorem ipsum...
+</code></pre>
+<p>将使用 <code>unordered</code> 样式：</p>
+<pre><code class="language-bash">&lt;!-- MarkdownTOC style=&quot;unordered&quot; --&gt;
+
+- Heading 1
+  - Heading 2
+    - Heading 3
+    - Heading 4
+  - Heading 5
+- Heading 6
+
+&lt;!-- /MarkdownTOC --&gt;
+</code></pre>
+<p>用 <code>ordered</code> 样式：</p>
+<pre><code class="language-bash">&lt;!-- MarkdownTOC style=&quot;ordered&quot; --&gt;
+
+1. Heading 1
+  1. Heading 2
+    1. Heading 3
+    1. Heading 4
+  1. Heading 5
+1. Heading 6
+
+&lt;!-- /MarkdownTOC --&gt;
+</code></pre>
+<p>请注意，该<a href="https://github.com/naokazuterada/MarkdownTOC#attributes">属性</a>的默认值为：<code>unordered</code>。<br />
+您可以在<a href="https://github.com/naokazuterada/MarkdownTOC#configuration">配置</a>中使用密钥 <code>defaults.style</code> 设置默认样式。</p>
+<h3 id="toc-3">TOC中可自定义列表项目符号</h3>
+<p>您可以定义用于每个级别的TOC的列表项。第一个项目用于第一级，第二个项目用于第二级，依此类推，直到列表的最后一个项目，然后从头开始。</p>
+<pre><code class="language-bash">&lt;!-- MarkdownTOC bullets=&quot;-,+,*&quot; --&gt;
+
+- foo
+  + bar
+    * baz
+      - foo
+        + bar
+          * baz
+
+&lt;!-- /MarkdownTOC --&gt;
+</code></pre>
+<p>您可以在<a href="https://github.com/naokazuterada/MarkdownTOC#configuration">配置</a>中使用密钥 <code>defaults.bullets</code> 设置默认列表项目符号。<br />
+上面的例子也可以描述为：</p>
+<pre><code class="language-bash">{
+  &quot;defaults&quot;: {
+    &quot;bullets&quot;: [&quot;-&quot;,&quot;+&quot;,&quot;*&quot;]
+  }
+}
+</code></pre>
+<p>也可以在属性中设置。在这种情况下，值类型是**&lsquo;conmma separated string&rsquo;**。</p>
+<pre><code class="language-bash">&lt;!-- MarkdownTOC bullets=&quot;-,+,*&quot; --&gt;
+</code></pre>
+<h3 id="heading-16">指定自定义缩进前缀</h3>
+<p>缩进前缀是用于缩进TOC元素的字符串的规范。<br />
+一个_丑陋_但具有示范性的例子可能是使用<a href="http://www.emoji-cheat-sheet.com/">表情符号</a>。</p>
+<pre><code class="language-bash">&lt;!-- MarkdownTOC autolink=&quot;true&quot; indent=&quot;:point_right: &quot; --&gt;
+
+- [Heading 1](#heading-1)
+:point_right: - [Heading 2](#heading-2)
+:point_right: :point_right: - [Heading 3](#heading-3)
+:point_right: :point_right: - [Heading 4](#heading-4)
+:point_right: - [Heading 5](#heading-5)
+- [Heading 6](#heading-6)
+
+&lt;!-- /MarkdownTOC --&gt;
+</code></pre>
+<p>请注意，该属性的默认值为：<code>'\t'</code>。<br />
+您可以使用密钥 <code>defaults.indent</code> 在<a href="https://github.com/naokazuterada/MarkdownTOC#configuration">配置</a>中设置默认缩进。</p>
+<h3 id="heading-17">保留标题中的图像</h3>
+<p>如果要保留标题中的图像，请将<code>remove_image</code>设置为<code>false</code>。</p>
+<pre><code class="language-bash">&lt;!-- MarkdownTOC remove_image=&quot;false&quot; --&gt;
+
+- ![check](check.png) Everything is OK
+
+&lt;!-- /MarkdownTOC --&gt;
+
+# ![check](check.png) Everything is OK
+</code></pre>
+<p>请注意，该属性的默认值为：<code>false</code>。</p>
+<pre><code class="language-bash">&lt;!-- MarkdownTOC --&gt;
+
+- Everything is OK
+
+&lt;!-- /MarkdownTOC --&gt;
+
+# ![check](check.png) Everything is OK
+</code></pre>
+<p>您可以使用密钥 <code>remove_image</code> 默认值更改<a href="https://github.com/naokazuterada/MarkdownTOC#configuration">配置</a>中的默认设置。</p>
+<h3 id="heading-18">排除标题</h3>
+<p>您可以通过在包含标题的行上方的行添加特殊注释来排除TOC中的某些标题，如下所示。</p>
+<pre><code class="language-bash">&lt;!-- MarkdownTOC:excluded --&gt;
+## This heading will be excluded
+</code></pre>
+<h3 id="usage">Usage用途</h3>
+<ol>
+<li>打开 Markdown文件</li>
+<li>将光标设置为要插入TOC的位置</li>
+<li>从菜单中选择：工具&gt;Markdown TOC&gt;插入TOC</li>
+<li>TOC插入文档中</li>
+<li>评估TOC并使用 attributes（属性） 或 configuration（配置）</li>
+<li>更新内容并保存…</li>
+<li>TOC已更新</li>
+</ol>
+<p><strong>如果你想每次保存时都更新，不要删除评论标签（comment tags）。</strong></p>
+<h3 id="tips">Tips</h3>
+<h3 id="heading-19">局限性</h3>
+<h3 id="attributes">Attributes属性</h3>
+<p>以下属性可用于控制TOC的生成。</p>
+<table>
+<thead>
+<tr>
+<th>attribute</th>
+<th>values</th>
+<th>default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>autoanchor</td>
+<td>trueorfalse</td>
+<td>false</td>
+</tr>
+<tr>
+<td>autolink</td>
+<td>trueorfalse</td>
+<td>false</td>
+</tr>
+<tr>
+<td>bracket</td>
+<td>&ldquo;round&quot;or&quot;square&rdquo;</td>
+<td>&ldquo;round&rdquo;</td>
+</tr>
+<tr>
+<td>indent</td>
+<td>string</td>
+<td>&ldquo;\t&rdquo;</td>
+</tr>
+<tr>
+<td>levels</td>
+<td>string (decimal list separated with ,)</td>
+<td>&ldquo;1,2,3,4,5,6&rdquo;</td>
+</tr>
+<tr>
+<td>link_prefix</td>
+<td>string</td>
+<td>&quot;&rdquo;</td>
+</tr>
+<tr>
+<td>bullets</td>
+<td>string</td>
+<td>&ldquo;-&rdquo;</td>
+</tr>
+<tr>
+<td>lowercase</td>
+<td>&ldquo;all&quot;or&quot;only_ascii&quot;or&quot;false&rdquo;</td>
+<td>&ldquo;only_ascii&rdquo;</td>
+</tr>
+<tr>
+<td>remove_image</td>
+<td>trueorfalse</td>
+<td>true</td>
+</tr>
+<tr>
+<td>style</td>
+<td>&ldquo;ordered&rdquo; or &ldquo;unordered&rdquo;</td>
+<td>&ldquo;unordered&rdquo;</td>
+</tr>
+<tr>
+<td>uri_encoding</td>
+<td>trueorfalse</td>
+<td>true</td>
+</tr>
+<tr>
+<td>markdown_preview</td>
+<td>&ldquo;&ldquo;or&quot;github&quot;or&quot;markdown&rdquo;</td>
+<td>&quot;&rdquo;</td>
+</tr>
+</tbody>
+</table>
+<p>你可以通过软件包首选项来定义自己的默认值，这是<a href="http://www.sublimetext.com/">Sublime Text</a>允许用户自定义软件<a href="https://docs.sublimetext.info/en/latest/customization/settings.html">包设置</a>的方式。有关MarkdownTOC的更多详细信息，请参阅<a href="https://github.com/naokazuterada/MarkdownTOC#Configuration">配置部分</a>。</p>
+<h3 id="installation-">Installation 安装</h3>
+<h3 id="configuration-">Configuration 配置</h3>
+<p>你可以用<a href="https://github.com/naokazuterada/MarkdownTOC#attributes">属性</a>在单个目录中自定义目录 <a href="http://daringfireball.net/projects/markdown/syntax">Markdown</a> 文档，但如果您希望跨多个目录保持相同的目录配置 <a href="http://daringfireball.net/projects/markdown/syntax">Markdown</a> 文档，您可以配置自己的默认值。</p>
+<p>选择：Sublime Text &gt; Preferences &gt; Package Settings &gt; MarkdownTOC &gt; Settings - User</p>
+<p>或者，您可以手动创建文件 ~/Library/Application Support/Sublime Text 3/Packages/User/MarkdownTOC.sublime-settings。</p>
+<p>示例：MarkdownTOC.sublime-settings</p>
+<pre><code class="language-bash">{
+ &quot;defaults&quot;: {
+   &quot;autolink&quot;: true,
+   &quot;bracket&quot;: &quot;square&quot;,
+   &quot;levels&quot;: &quot;1,2&quot;,
+   &quot;indent&quot;: &quot;    &quot;,
+   &quot;remove_image&quot;: false,
+   &quot;bullets&quot;: &quot;*&quot;,
+   &quot;style&quot;: &quot;ordered&quot;
+ },
+ &quot;id_replacements&quot;: [
+   {
+     &quot;pattern&quot;: &quot;\\s+&quot;,
+     &quot;replacement&quot;: &quot;-&quot;
+   },
+   {
+     &quot;pattern&quot;: &quot;&amp;lt;|&amp;gt;|&amp;amp;|&amp;apos;|&amp;quot;|&amp;#60;|&amp;#62;|&amp;#38;|&amp;#39;|&amp;#34;|!|#|$|&amp;|'|\\(|\\)|\\*|\\+|,|/|:|;|=|_|\\?|@|\\[|\\]|`|\&quot;|\\.|&lt;|&gt;|{|}|™|®|©&quot;,
+     &quot;replacement&quot;: &quot;&quot;
+   }
+ ]
+}
+</code></pre>
+<p>请参阅<a href="https://github.com/naokazuterada/MarkdownTOC#attributes">属性</a>以获得值和<a href="https://github.com/naokazuterada/MarkdownTOC#customizing-generation-of-toc-using-attributes">自定义部分</a>。<br />
+配置优先级如下：</p>
+<ol>
+<li>MarkdownTOC开始标记中指定的属性（请参见：使用<a href="https://github.com/naokazuterada/MarkdownTOC#customizing-generation-of-toc-using-attributes">属性自定义TOC的生成</a>）</li>
+<li>MarkdownTOC设置-用户（本节）</li>
+<li>MarkdownTOC设置-默认（请参见：<a href="https://kgithub.com/naokazuterada/MarkdownTOC#attributes">属性</a>）</li>
+</ol>
+<p>有关属性背后的特定行为的概述，请参阅以下列表。</p>
+<ul>
+<li>defaults.autolink, (see: Auto linking for clickable TOC)</li>
+<li>defaults.autoanchor, (see: Auto anchoring when heading has anchor defined)</li>
+<li>defaults.bracket, (see: Auto linking for clickable TOC)</li>
+<li>defaults.indent, (see: Specify custom indentation prefix)</li>
+<li>defaults.link_prefix, (see: Link Prefix)</li>
+<li>defaults.levels, (see: Control of levels listed in TOC)</li>
+<li>defaults.bullets, (see: Customizable list bullets in TOC)</li>
+<li>defaults.lowercase, (see: Lowercasing in ids)</li>
+<li>defaults.remove_image, (see: Preserve images in headings)</li>
+<li>defaults.style, (see: Ordered or unordered style for TOC elements)</li>
+<li>defaults.uri_encoding, (see: URI encoding)</li>
+<li>defaults.markdown_preview, (see: Markdown Preview compatible)</li>
+<li>id_replacements, (see: Manipulation of auto link ids)</li>
+</ul>
+<h4 id="github">Github配置</h4>
+<p>一种用于编写Markdown的配置，主要用于 <a href="https://github.com/extdomains/help.github.com/articles/basic-writing-and-formatting-syntax/">GitHub</a> 可以看起来像下面这样：</p>
+<pre><code class="language-bash">{
+  &quot;defaults&quot;: {
+    &quot;autolink&quot;: true,
+    &quot;bracket&quot;: &quot;round&quot;,
+    &quot;lowercase&quot;: &quot;only_ascii&quot;
+  }
+}
+</code></pre>
+<h4 id="heading-20">配置和协作</h4>
+<p>你应该知道，如果你与其他<a href="http://daringfireball.net/projects/markdown/syntax">Markdown</a>编写者和MarkdownTOC的用户合作，你可能会因为不同的配置而来回更改。</p>
+<p>如果是这种情况，并且您无法就配置达成一致，请选择使用文档中指定的属性进行配置。</p>
+<p>文件中上述配置设置的属性配置示例：</p>
+<pre><code class="language-bash">&lt;!-- MarkdownTOC autolink=&quot;true&quot; bracket=&quot;round&quot; autoanchor=&quot;true&quot; --&gt;
+</code></pre>
+<h2 id="heading-21">参考</h2>
+<p><a href="https://cloud.tencent.com/developer/article/1747387">使用Sublime Text 3写Markdown</a><br />
+<a href="https://www.jianshu.com/p/7cbd50058ea3">sublime-text3打造markdown编辑器</a><br />
+<a href="https://www.sublimetextcn.com/docs/3/vintage.html">Vintage Mode – Sublime Text 3 Documentation</a><br />
+<a href="https://www.cnblogs.com/exmyth/p/11343830.html">Sublime Text 解决 Unable to download XXX 问题</a><br />
+<a href="https://www.jianshu.com/p/445eb4fba08a">Package Control下载报错</a><br />
+<a href="https://blog.csdn.net/w6611415/article/details/28247119">Sublime - 从指定github仓库安装插件_sumlime4 add repository</a></p>
+</span></div>
+                        </div>
+                        
+                        <div class="post-container">
+                            <p class="post-title">
                                 <a href="/post/sublime-text3-an-zhuang-ji-cha-jian-de-an-zhuang-xie-zai/">Sublime Text4安装及插件的安装卸载</a>
                             </p>
                             <p class="post-meta">
@@ -2061,784 +3162,6 @@ RuntimeError: espeak not installed on your system
 <a href="https://kgithub.com/CjangCjengh/vits">CjangCjengh/vits</a><br />
 <a href="https://www.bilibili.com/video/BV1i24y1i7JY/">下江小春也能看懂的语音模型训练教程</a><br />
 <a href="https://www.bilibili.com/video/BV1yj411N7rt">【VITS/语音合成】使用『预训练模型』快速拟合你的语音模型</a></p>
-</span></div>
-                        </div>
-                        
-                        <div class="post-container">
-                            <p class="post-title">
-                                <a href="/post/ge-ren-vits-cai-keng-ji-lu/">在本地（Windows）从零开始训练VITS踩坑记录（一）</a>
-                            </p>
-                            <p class="post-meta">
-                                <span class="date meta-item">Posted at&nbsp;2023-03-06</span>
-                                
-                                
-                                <span class="meta-item">
-                                    <i class="fa fa-comment-o"></i>
-                                    <span>&nbsp;</span>
-                                    <a href="/post/ge-ren-vits-cai-keng-ji-lu/#comments">Comments</a>
-                                </span>
-                                
-                                
-                                
-                                
-                                
-                                <span class="meta-item">
-                                    <i class="fa fa-tag"></i>
-                                    <span>&nbsp;</span>
-                                    
-                                    <a class="a-tag" href="/tag/technology/" title="Technology">Technology</a>
-                                    <span>&nbsp;</span>
-                                    
-                                </span>
-                                
-                            </p>
-                            
-                            
-                            <div class="post-feature-image">
-                                <a href="/post/ge-ren-vits-cai-keng-ji-lu/">
-                                    <img src="/post-images/ge-ren-vits-cai-keng-ji-lu.png" alt="在本地（Windows）从零开始训练VITS踩坑记录（一）" loading="lazy" style="max-width: 100%; height: auto; margin: 15px 0;">
-                                </a>
-                            </div>
-                            
-
-                            <div class="post-abstract" v-pre><span class="post-summary-fallback" data-truncate="160" style="visibility: hidden;" v-pre><p>VITS（Variational Inference with adversarial learning for end-to-end Text-to-Speech）是一种结合变分推理（variational inference）、标准化流（normalizing flows）和对抗训练的高表现力语音合成模型。</p>
-<p><strong>论文地址</strong>：<a href="http://proceedings.mlr.press/v139/kim21f/kim21f.pdf">Conditional Variational Autoencoder with Adversarial Learning for End-to-End Text-to-Speech</a></p>
-<p><strong>细读论文</strong>：<a href="https://zhuanlan.zhihu.com/p/419883319">细读经典：VITS，用于语音合成带有对抗学习的条件变分自编码器</a></p>
-<p><strong>VITS Github 仓库</strong>：<a href="https://github.com/jaywalnut310/vits">jaywalnut310/vits</a></p>
-<h1 id="heading">前期准备</h1>
-<p><strong>硬件要求</strong>：<br />
-内存最好在16G以上。<br />
-显存最好在12G以上，最低也得6G，而且必须是支持CUDA的N卡。A卡目前理论上也有办法跑torch，但是非常复杂且麻烦。<br />
-中文互联网上没找到小白能用的VITS本地训练教程（注：特指jaywalnut310/vits）。目前我的电脑无法完成本地训练，又无法长时间科学上网（学习jaywalnut310/vits仓库对应的云端训练），只能尝试一下是否可以完成模型训练前的所有操作。</p>
-<h2 id="vitsreadme">VITS仓库README原文</h2>
-<ol>
-<li>
-<p>Python &gt;= 3.6</p>
-</li>
-<li>
-<p>Clone this repository</p>
-</li>
-<li>
-<p>Install python requirements. Please refer <a href="https://github.com/jaywalnut310/vits/blob/main/requirements.txt">requirements.txt</a></p>
-<p>i. You may need to install espeak first: apt-get install espeak</p>
-</li>
-<li>
-<p>Download datasets</p>
-<p>i. Download and extract the LJ Speech dataset, then rename or create a link to the dataset folder: <code>ln -s /path/to/LJSpeech-1.1/wavs DUMMY1</code><br />
-ii. For mult-speaker setting, download and extract the VCTK dataset, and downsample wav files to 22050 Hz. Then rename or create a link to the dataset folder: <code>ln -s /path/to/VCTK-Corpus/downsampled_wavs DUMMY2</code></p>
-</li>
-<li>
-<p>Build Monotonic Alignment Search and run preprocessing if you use your own datasets.</p>
-</li>
-</ol>
-<pre><code class="language-bash"># Cython-version Monotonoic Alignment Search
-cd monotonic_align
-python setup.py build_ext --inplace
-
-# Preprocessing (g2p) for your own datasets. Preprocessed phonemes for LJ Speech and VCTK have been already provided.
-# python preprocess.py --text_index 1 --filelists filelists/ljs_audio_text_train_filelist.txt filelists/ljs_audio_text_val_filelist.txt filelists/ljs_audio_text_test_filelist.txt 
-# python preprocess.py --text_index 2 --filelists filelists/vctk_audio_sid_text_train_filelist.txt filelists/vctk_audio_sid_text_val_filelist.txt filelists/vctk_audio_sid_text_test_filelist.txt
-</code></pre>
-<h2 id="heading-1">准备过程</h2>
-<ol start="0">
-<li>Windows 7 用户选择 Python 3.8</li>
-<li>克隆仓库</li>
-</ol>
-<pre><code class="language-bash">git clone git@github.com:jaywalnut310/vits.git
-</code></pre>
-<ol start="2">
-<li>安装 Python 环境，参阅 <a href="https://github.com/jaywalnut310/vits/blob/main/requirements.txt">requirements.txt</a>，如下：</li>
-</ol>
-<pre><code class="language-bash">Cython==0.29.21
-librosa==0.8.0
-matplotlib==3.3.1
-numpy==1.18.5
-phonemizer==2.2.1
-scipy==1.5.2
-tensorboard==2.3.0
-torch==1.6.0
-torchvision==0.7.0
-Unidecode==1.1.1
-</code></pre>
-<p>您可能需要先安装espeak：<code>apt-get install espeak</code></p>
-<h3 id="espeak">安装espeak</h3>
-<p>Windows下的 apt-get 官网地址如下:https://chocolatey.org/<br />
-在Win7中尝试装chocolatey时挺折腾人的，可以看这两篇文章——<br />
-<a href="https://blog.csdn.net/u013253924/article/details/83149821">Windows7下的包管理器Chocolatey的安装</a><br />
-<a href="https://blog.csdn.net/weixin_45255662/article/details/105800008">如何在Win 7中安装chocolatey</a></p>
-<p>不想用Chocolatey有没有办法安装呢？<br />
-去 Espeak 官网下载Windows安装包（.exe文件)<br />
-<img src="/post-images/1678066581931.png" alt="" /><br />
-网页跳转打不开，搜索Github出来一个espeak-NG<br />
-安装espeak-NG看看<br />
-<img src="/post-images/1678066648579.PNG" alt="" /><br />
-自动添加了系统环境变量<br />
-<img src="/post-images/1678066740444.PNG" alt="" /><br />
-<strong>教程</strong>：<a href="https://www.bilibili.com/read/cv9970630">eSpeak NG Windows 版中文发音简易教程 </a></p>
-<p>上面暂时下载不了，下载这个看看——<br />
-<img src="/post-images/1678066863324.png" alt="" /></p>
-<p>打开软件，提示——<br />
-<img src="/post-images/1678073486285.PNG" alt="" /><br />
-这是一个编辑器，需要读取<code>C:\Program Files\eSpeak\espeak-data</code>。</p>
-<p>重启电脑后可以 eSpeak 下载页面打开了。<br />
-参阅<a href="https://blog.csdn.net/potato_uncle/article/details/113016432">Espeak最详细安装过程！</a>安装 eSpeak 。</p>
-<p>i. 安装过程修改安装路径为 <code>C:\Program Files\eSpeak</code>。</p>
-<p>ii. 选择要安装的语言包，添加en-us、it、fr。</p>
-<p>各种语言的缩写请参见下表，更多信息请点我：</p>
-<pre><code class="language-bash">af is an Africaans voice.
-bs is a Bosnian voice.
-ca is a Catalan voice.
-cs is a Czech voice.
-cy is a Welsh voice.
-da is a Danish voice.
-de is a German voice.
-el is a Greek voice.
-en is an English voice.
-en-us is an American English voice.
-eo is a Esperanto voice.
-es is a Spanish voice.
-es-la is a Spanish Latin American voice.
-fi is a Finnish voice.
-fr is a French voice.
-fr-be is a French Belgian voice.
-hi is a Hindi voice.
-hr is a Croatian voice.
-hu is a Hungarian voice.
-hy is an Armenian voice.
-hy-west is an Armenian-west voice.
-id is an Indonesian voice.
-is is an experimental Icelandic voice.
-it is an Italian voice.
-ka is a Georgian voice.
-kn is a Kannada voice.
-ku is a Kurdish voice.
-la is a Latin voice.
-lv is a Lativian voice.
-mk is an experimental Macedonian voice.
-ml is a Malayam voice.
-nl is an experimental Dutch voice.
-no is a Norwegian Bokmal voice.
-pl is a Polish voice.
-pt is a Brazilian Portuguese voice.
-pt-pt is Portuguese voice.
-ro is a Romanian voice.
-ru is an experimental Russian voice.
-sk is a Slovak voice.
-sq is an Albanian voice.
-sr is a Serbian voice.
-sv is a Swedish voice.
-sw is an experimental Swahili voice.
-ta is a Tamil voice.
-tr is a Turkish voice.
-vi is a Vietnam voice.
-zh is a Mandarin Chinese voice.
-zh-yue is a Cantonese voice.
-</code></pre>
-<p>iii. 输入jp，安装后无法正常朗读，查阅<a href="https://kgithub.com/espeak-ng/espeak-ng/issues/864">Can&rsquo;t find Japanese language code.</a><br />
-反复提到</p>
-<blockquote>
-<p>“Can you check that ja_dict is really missing from C:\Program Files\eSpeak NG/espeak-ng-data”</p>
-</blockquote>
-<p>尝试把 C:\Program Files\eSpeak NG\espeak-ng-data 部分除 <code>lang</code> 以外移动到 C:\Program Files\eSpeak\espeak-data ，安装时添加语言<code>ja</code>。<br />
-很好，程序寄了。</p>
-<p><strong>eSpeak的其他数据</strong>：在<a href="https://espeak.sourceforge.net/data/index.html">该网站</a>下载文件后，解压缩到eSpeak的dictsource目录中。 在dictsource目录中，执行</p>
-<pre><code class="language-bash">espeak --compile=zh
-espeak --compile=zh-yue
-espeak --compile=ru
-</code></pre>
-<p>iV. 将 espeak/command_line 加入环境变量</p>
-<p>另外，不知安装 eSpeak 后是否需要安装 <code> python-espeak</code>  。如果需要，打开这个网站——<a href="https://pypi.org/project/python-espeak/">Text-To-Speech with Python Espeak</a>。</p>
-<pre><code class="language-bash，">Requires espeak and its libraries to be installed espeak/speak_lib.h should be in your include path somewhere. Install with
-
-`python setup.py install`
-
-or python setup.py build to get the library in the build without installation.
-</code></pre>
-<p>至此，eSpeak安装完成，没有按照官方建议 <code>apt-get install espeak</code> 可能会出错。</p>
-<h3 id="-requirementstxt-">安装 requirements.txt 中相关包</h3>
-<p>首先命令行输入 <code>pip list</code> 查看已安装的库或第三方包信息。</p>
-<pre><code class="language-bash">C:\Users\Administrator&gt;pip list
-Package            Version
------------------- ----------
-certifi            2022.12.7
-charset-normalizer 3.0.1
-colorama           0.4.6
-ffmpeg-python      0.2.0
-filelock           3.9.0
-future             0.18.3
-huggingface-hub    0.12.1
-idna               3.4
-more-itertools     9.0.0
-numpy              1.24.2
-openai-whisper     20230124
-packaging          23.0
-Pillow             9.4.0
-pip                23.0.1
-PyYAML             6.0
-regex              2022.10.31
-requests           2.28.2
-setuptools         56.0.0
-tokenizers         0.13.2
-torch              1.13.1
-torchaudio         0.13.1
-torchvision        0.14.1
-tqdm               4.64.1
-transformers       4.26.1
-typing_extensions  4.5.0
-urllib3            1.26.14
-</code></pre>
-<p>看来现在需要安装</p>
-<pre><code class="language-bash">Cython==0.29.21
-librosa==0.8.0
-matplotlib==3.3.1
-numpy==1.18.5
-phonemizer==2.2.1
-scipy==1.5.2
-tensorboard==2.3.0
-Unidecode==1.1.1
-</code></pre>
-<h4 id="cython"><strong>安装Cython</strong></h4>
-<p>安装Cython的最简单方法是使用pip：</p>
-<pre><code class="language-bash">pip install Cython
-</code></pre>
-<p>最新的Cython版本始终可以从https://cython.org/下载 。<br />
-Cython的最新版本是3.0 beta 1（发布日期：2023年2月25日）。可以从<a href="http://pypi.python.org/pypi/Cython/">PyPI</a>包索引库中获得Cython。<br />
-解压缩tarball或zip文件，输入目录，然后运行：</p>
-<pre><code class="language-bash">python setup.py install
-</code></pre>
-<p>cmd安装过程——</p>
-<pre><code class="language-bash">Administrator@AUTOBVT-Q90417J MINGW64 ~
-$ pip install Cython
-Collecting Cython
-  Downloading Cython-0.29.33-py2.py3-none-any.whl (987 kB)
-     -------------------------------------- 987.3/987.3 kB 1.2 MB/s eta 0:00:00
-Installing collected packages: Cython
-Successfully installed Cython-0.29.33
-</code></pre>
-<p>Christoph Gohlke已经创建了Windows安装程序，可以在<a href="http://www.lfd.uci.edu/~gohlke/pythonlibs/#cython">他的网站</a>上下载。<br />
-下载whl文件，与手动安装 torch 类似的命令——</p>
-<pre><code class="language-bash">activate pytorch_env (就是用activate打开自己的环境）
-cd Desktop (打开下载文件的地址）
-pip install torch-1.4.0+cpu-cp36-cp36m-win_amd64.whl (直接安装）
-</code></pre>
-<p>（以上命令摘自<a href="https://blog.csdn.net/Songyongchao1995/article/details/111186931">python安装torch的详细步骤（亲测成功）<br />
-</a>，<code>activate pytorch_env</code>不知道有没有起到作用，之前手动安装pytorch报了与文中类似的警告。）</p>
-<p>对于一次性构建，例如用于CI /测试，在PyPI上提供的一个轮组件未涵盖的平台上，它比完全源构建快得多，以安装未编译（较慢）的Cython版本</p>
-<pre><code class="language-bash">pip install Cython --install-option=&quot;--no-cython-compile&quot;
-</code></pre>
-<h4 id="librosa"><strong>安装librosa</strong></h4>
-<p>安装librosa的最简单方法是使用pip：</p>
-<pre><code class="language-bash">pip install librosa
-</code></pre>
-<p>如果安装了Anaconda，可以通过conda命令安装：</p>
-<pre><code class="language-bash">conda install -c conda-forge librosa
-</code></pre>
-<p>直接使用源码安装，需要提前下载源码（https://github.com/librosa/librosa/releases/），通过下面命令安装：</p>
-<pre><code class="language-bash">tar xzf librosa-VERSION.tar.gz
-cd librosa-VERSION/
-python setup.py install
-</code></pre>
-<p>cmd安装过程——</p>
-<pre><code class="language-bash">Administrator@AUTOBVT-Q90417J MINGW64 /
-$ pip install librosa
-Collecting librosa
-  WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ConnectTimeoutError(&lt;pip._vendor.urllib3.connection.HTTPSConnection object at 0x0000000004B31070&gt;, 'Connection to files.pythonhosted.org timed out. (connect timeout=15)')': /packages/bc/2e/80370da514096c6190f8913668198380ea09c2d252cfa4e85a9c096d3b40/librosa-0.10.0-py3-none-any.whl
-  WARNING: Retrying (Retry(total=3, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ConnectTimeoutError(&lt;pip._vendor.urllib3.connection.HTTPSConnection object at 0x0000000004B312E0&gt;, 'Connection to files.pythonhosted.org timed out. (connect timeout=15)')': /packages/bc/2e/80370da514096c6190f8913668198380ea09c2d252cfa4e85a9c096d3b40/librosa-0.10.0-py3-none-any.whl
-  WARNING: Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ConnectTimeoutError(&lt;pip._vendor.urllib3.connection.HTTPSConnection object at 0x0000000004B31460&gt;, 'Connection to files.pythonhosted.org timed out. (connect timeout=15)')': /packages/bc/2e/80370da514096c6190f8913668198380ea09c2d252cfa4e85a9c096d3b40/librosa-0.10.0-py3-none-any.whl
-  WARNING: Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ConnectTimeoutError(&lt;pip._vendor.urllib3.connection.HTTPSConnection object at 0x0000000004B31550&gt;, 'Connection to files.pythonhosted.org timed out. (connect timeout=15)')': /packages/bc/2e/80370da514096c6190f8913668198380ea09c2d252cfa4e85a9c096d3b40/librosa-0.10.0-py3-none-any.whl
-  WARNING: Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ConnectTimeoutError(&lt;pip._vendor.urllib3.connection.HTTPSConnection object at 0x0000000004B316D0&gt;, 'Connection to files.pythonhosted.org timed out. (connect timeout=15)')': /packages/bc/2e/80370da514096c6190f8913668198380ea09c2d252cfa4e85a9c096d3b40/librosa-0.10.0-py3-none-any.whl
-ERROR: Could not install packages due to an OSError: HTTPSConnectionPool(host='files.pythonhosted.org', port=443): Max retries exceeded with url: /packages/bc/2e/80370da514096c6190f8913668198380ea09c2d252cfa4e85a9c096d3b40/librosa-0.10.0-py3-none-any.whl (Caused by ConnectTimeoutError(&lt;pip._vendor.urllib3.connection.HTTPSConnection object at 0x0000000004B31850&gt;, 'Connection to files.pythonhosted.org timed out. (connect timeout=15)'))
-</code></pre>
-<p>连接超时了，所以我们只要用一些国内的pip源就可以完美的解决。</p>
-<pre><code class="language-bash">pip install [whatyouwant] -i url
-</code></pre>
-<p>[whatyouwant]替换成自己需要的包，url替换成pip源<br />
-几个国内的pip源</p>
-<pre><code class="language-url">阿里云 http://mirrors.aliyun.com/pypi/simple/
-
-中国科技大学 https://pypi.mirrors.ustc.edu.cn/simple/
-
-豆瓣(douban) http://pypi.douban.com/simple/
-
-清华大学 https://pypi.tuna.tsinghua.edu.cn/simple/
-
-中国科学技术大学 http://pypi.mirrors.ustc.edu.cn/simple/
-</code></pre>
-<p>cmd输入 <code>pip install librosa -i http://mirrors.aliyun.com/pypi/simple/</code> ，安装过程——</p>
-<pre><code class="language-bash">C:\Users\Administrator&gt;pip install librosa -i http://mirrors.aliyun.com/pypi/simple/
-Looking in indexes: http://mirrors.aliyun.com/pypi/simple/
-WARNING: The repository located at mirrors.aliyun.com is not a trusted or secure
- host and is being ignored. If this repository is available via HTTPS we recomme
-nd you use HTTPS instead, otherwise you may silence this warning and allow it an
-yway with '--trusted-host mirrors.aliyun.com'.
-ERROR: Could not find a version that satisfies the requirement librosa (from ver
-sions: none)
-ERROR: No matching distribution found for librosa
-</code></pre>
-<p>警告：存储库位于镜像。阿里云。com不是受信任或安全的主机，正在被忽略。如果此存储库可通过HTTPS访问，我们建议您改用HTTPS，否则您可能会使此waming静音，并允许使用’-受信任的主机镜像。阿里云。com”。<br />
-<strong>解决方法</strong>：在pip命令后面加上<code>--trusted-host mirrors.aliyun.com</code></p>
-<pre><code class="language-bash">pip install librosa -i http://mirrors.aliyun.com/pypi/simple/ --trusted-host mirrors.aliyun.com
-</code></pre>
-<p>cmd安装过程——</p>
-<pre><code class="language-bash">Administrator@AUTOBVT-Q90417J MINGW64 /
-$ pip install librosa -i http://mirrors.aliyun.com/pypi/simple/ --trusted-host mirrors.aliyun.com
-Looking in indexes: http://mirrors.aliyun.com/pypi/simple/
-Collecting librosa
-  Downloading http://mirrors.aliyun.com/pypi/packages/bc/2e/80370da514096c6190f8913668198380ea09c2d252cfa4e85a9c096d3b40/librosa-0.10.0-py3-none-any.whl (252 kB)
-     ------------------------------------ 252.9/252.9 kB 353.7 kB/s eta 0:00:00
-Collecting audioread&gt;=2.1.9
-  Downloading http://mirrors.aliyun.com/pypi/packages/5d/cb/82a002441902dccbe427406785db07af10182245ee639ea9f4d92907c923/audioread-3.0.0.tar.gz (377 kB)
-     ------------------------------------ 377.0/377.0 kB 346.0 kB/s eta 0:00:00
-  Preparing metadata (setup.py): started
-  Preparing metadata (setup.py): finished with status 'done'
-Collecting scikit-learn&gt;=0.20.0
-  Downloading http://mirrors.aliyun.com/pypi/packages/5d/30/3af7a1073da6181208cdefe749f8243cd66e1036601bc870dfafb7fd3602/scikit_learn-1.2.1-cp38-cp38-win_amd64.whl (8.3 MB)
-     ---------------------------------------- 8.3/8.3 MB 385.0 kB/s eta 0:00:00
-Collecting numba&gt;=0.51.0
-  Downloading http://mirrors.aliyun.com/pypi/packages/22/6e/880d8ae26f26a3ecce71922797cc09b3b8a4e5274adecd0793f9b59d50b8/numba-0.56.4-cp38-cp38-win_amd64.whl (2.5 MB)
-     ---------------------------------------- 2.5/2.5 MB 387.2 kB/s eta 0:00:00
-Collecting joblib&gt;=0.14
-  Downloading http://mirrors.aliyun.com/pypi/packages/91/d4/3b4c8e5a30604df4c7518c562d4bf0502f2fa29221459226e140cf846512/joblib-1.2.0-py3-none-any.whl (297 kB)
-     ------------------------------------ 298.0/298.0 kB 335.3 kB/s eta 0:00:00
-Collecting soxr&gt;=0.3.2
-  Downloading http://mirrors.aliyun.com/pypi/packages/e8/f5/bfcf99a10250381ed76793d930da816836f2ac8a276de48522001271cc98/soxr-0.3.4-cp38-cp38-win_amd64.whl (184 kB)
-     ------------------------------------ 184.8/184.8 kB 338.9 kB/s eta 0:00:00
-Requirement already satisfied: typing-extensions&gt;=4.1.1 in c:\program files\python38\lib\site-packages (from librosa) (4.5.0)
-Collecting lazy-loader&gt;=0.1
-  Downloading http://mirrors.aliyun.com/pypi/packages/bc/bf/58dbe1f382ecac2c0571c43b6e95028b14e159d67d75e49a00c26ef63d8f/lazy_loader-0.1-py3-none-any.whl (8.6 kB)
-Requirement already satisfied: numpy&gt;=1.20.3 in c:\program files\python38\lib\site-packages (from librosa) (1.24.2)
-Collecting soundfile&gt;=0.12.1
-  Downloading http://mirrors.aliyun.com/pypi/packages/50/ff/26a4ee48d0b66625a4e4028a055b9f25bc9d7c7b2d17d21a45137621a50d/soundfile-0.12.1-py2.py3-none-win_amd64.whl (1.0 MB)
-     ---------------------------------------- 1.0/1.0 MB 363.8 kB/s eta 0:00:00
-Collecting scipy&gt;=1.2.0
-  Downloading http://mirrors.aliyun.com/pypi/packages/32/8e/7f403535ddf826348c9b8417791e28712019962f7e90ff845896d6325d09/scipy-1.10.1-cp38-cp38-win_amd64.whl (42.2 MB)
-     -------------------------------------- 42.2/42.2 MB 391.8 kB/s eta 0:00:00
-Collecting pooch&gt;=1.0
-  Downloading http://mirrors.aliyun.com/pypi/packages/84/8c/4da580db7fb4cfce8f5ed78e7d2aa542e6f201edd69d3d8a96917a8ff63c/pooch-1.7.0-py3-none-any.whl (60 kB)
-     -------------------------------------- 60.9/60.9 kB 269.3 kB/s eta 0:00:00
-Collecting decorator&gt;=4.3.0
-  Downloading http://mirrors.aliyun.com/pypi/packages/d5/50/83c593b07763e1161326b3b8c6686f0f4b0f24d5526546bee538c89837d6/decorator-5.1.1-py3-none-any.whl (9.1 kB)
-Collecting msgpack&gt;=1.0
-  Downloading http://mirrors.aliyun.com/pypi/packages/45/79/9d51bf36ab55059f8e96b13161d5867bb4bb359b03e82f240f64898d3ece/msgpack-1.0.4-cp38-cp38-win_amd64.whl (62 kB)
-     -------------------------------------- 62.2/62.2 kB 368.8 kB/s eta 0:00:00
-Collecting importlib-metadata
-  Downloading http://mirrors.aliyun.com/pypi/packages/26/a7/9da7d5b23fc98ab3d424ac2c65613d63c1f401efb84ad50f2fa27b2caab4/importlib_metadata-6.0.0-py3-none-any.whl (21 kB)
-Collecting numpy&gt;=1.20.3
-  Downloading http://mirrors.aliyun.com/pypi/packages/4c/42/6274f92514fbefcb1caa66d56d82ac7ac89f7652c0cef1e159a4b79e09f1/numpy-1.23.5-cp38-cp38-win_amd64.whl (14.7 MB)
-     -------------------------------------- 14.7/14.7 MB 391.7 kB/s eta 0:00:00
-Collecting llvmlite&lt;0.40,&gt;=0.39.0dev0
-  Downloading http://mirrors.aliyun.com/pypi/packages/75/7f/9055977016e713a5c033c376a9ea9cb3d1092a02ee1421c41ccbcc5aa043/llvmlite-0.39.1-cp38-cp38-win_amd64.whl (23.2 MB)
-     -------------------------------------- 23.2/23.2 MB 362.2 kB/s eta 0:00:00
-Requirement already satisfied: setuptools in c:\program files\python38\lib\site-packages (from numba&gt;=0.51.0-&gt;librosa) (56.0.0)
-Collecting platformdirs&gt;=2.5.0
-  Downloading http://mirrors.aliyun.com/pypi/packages/ca/de/a33823fe54d52ea72fdae011115d737a2642d441c93b68ed17455a328e4c/platformdirs-3.1.0-py3-none-any.whl (14 kB)
-Requirement already satisfied: requests&gt;=2.19.0 in c:\program files\python38\lib\site-packages (from pooch&gt;=1.0-&gt;librosa) (2.28.2)
-Requirement already satisfied: packaging&gt;=20.0 in c:\program files\python38\lib\site-packages (from pooch&gt;=1.0-&gt;librosa) (23.0)
-Collecting threadpoolctl&gt;=2.0.0
-  Downloading http://mirrors.aliyun.com/pypi/packages/61/cf/6e354304bcb9c6413c4e02a747b600061c21d38ba51e7e544ac7bc66aecc/threadpoolctl-3.1.0-py3-none-any.whl (14 kB)
-Collecting cffi&gt;=1.0
-  Downloading http://mirrors.aliyun.com/pypi/packages/c9/e3/0a52838832408cfbbf3a59cb19bcd17e64eb33795c9710ca7d29ae10b5b7/cffi-1.15.1-cp38-cp38-win_amd64.whl (178 kB)
-     ------------------------------------ 178.8/178.8 kB 327.4 kB/s eta 0:00:00
-Collecting pycparser
-  Downloading http://mirrors.aliyun.com/pypi/packages/62/d5/5f610ebe421e85889f2e55e33b7f9a6795bd982198517d912eb1c76e1a53/pycparser-2.21-py2.py3-none-any.whl (118 kB)
-     ------------------------------------ 118.7/118.7 kB 330.7 kB/s eta 0:00:00
-Requirement already satisfied: charset-normalizer&lt;4,&gt;=2 in c:\program files\python38\lib\site-packages (from requests&gt;=2.19.0-&gt;pooch&gt;=1.0-&gt;librosa) (3.0.1)
-Requirement already satisfied: urllib3&lt;1.27,&gt;=1.21.1 in c:\program files\python38\lib\site-packages (from requests&gt;=2.19.0-&gt;pooch&gt;=1.0-&gt;librosa) (1.26.14)
-Requirement already satisfied: certifi&gt;=2017.4.17 in c:\program files\python38\lib\site-packages (from requests&gt;=2.19.0-&gt;pooch&gt;=1.0-&gt;librosa) (2022.12.7)
-Requirement already satisfied: idna&lt;4,&gt;=2.5 in c:\program files\python38\lib\site-packages (from requests&gt;=2.19.0-&gt;pooch&gt;=1.0-&gt;librosa) (3.4)
-Collecting zipp&gt;=0.5
-  Downloading http://mirrors.aliyun.com/pypi/packages/5b/fa/c9e82bbe1af6266adf08afb563905eb87cab83fde00a0a08963510621047/zipp-3.15.0-py3-none-any.whl (6.8 kB)
-Installing collected packages: msgpack, zipp, threadpoolctl, pycparser, platformdirs, numpy, llvmlite, lazy-loader, joblib, decorator, audioread, soxr, scipy, pooch, importlib-metadata, cffi, soundfile, scikit-learn, numba, librosa
-  Attempting uninstall: numpy
-    Found existing installation: numpy 1.24.2
-    Uninstalling numpy-1.24.2:
-      Successfully uninstalled numpy-1.24.2
-  DEPRECATION: audioread is being installed using the legacy 'setup.py install' method, because it does not have a 'pyproject.toml' and the 'wheel' package is not installed. pip 23.1 will enforce this behaviour change. A possible replacement is to enable the '--use-pep517' option. Discussion can be found at https://github.com/pypa/pip/issues/8559
-  Running setup.py install for audioread: started
-  Running setup.py install for audioread: finished with status 'done'
-Successfully installed audioread-3.0.0 cffi-1.15.1 decorator-5.1.1 importlib-metadata-6.0.0 joblib-1.2.0 lazy-loader-0.1 librosa-0.10.0 llvmlite-0.39.1 msgpack-1.0.4 numba-0.56.4 numpy-1.23.5 platformdirs-3.1.0 pooch-1.7.0 pycparser-2.21 scikit-learn-1.2.1 scipy-1.10.1 soundfile-0.12.1 soxr-0.3.4 threadpoolctl-3.1.0 zipp-3.15.0
-</code></pre>
-<p><a href="https://blog.csdn.net/zzc15806/article/details/79603994">librosa常用功能介绍</a></p>
-<h4 id="matplotlib"><strong>安装matplotlib</strong></h4>
-<p><a href="https://matplotlib.net/stable/users/index.html">matplotlib用户指南</a>——<a href="https://matplotlib.net/stable/users/installing/index.html">安装</a></p>
-<ol start="0">
-<li>安装matplotlib的最简单方法是使用pip：</li>
-</ol>
-<pre><code class="language-bash">pip install matplotlib
-</code></pre>
-<p>用国内的pip源安装</p>
-<pre><code class="language-bash">pip install matplotlib -i http://mirrors.aliyun.com/pypi/simple/ --trusted-host mirrors.aliyun.com
-</code></pre>
-<p>该过程不仅安装了  matplotlib ，还安装了依赖的 numpy、python-dateutil、kiwisolver 、 pillow 、pyparsing 、cycler 、six 库。</p>
-<ol>
-<li>如果安装了Anaconda，可以通过conda命令安装：</li>
-</ol>
-<pre><code class="language-bash">conda install matplotlib
-</code></pre>
-<ol start="2">
-<li>安装每晚构建<br />
-Matplotlib 在 scipy-wheels-nightly Anaconda Cloud 组织上提供夜间开发构建轮。pip可以通过将 scipy-wheels-nightly 指定为要查询的包索引来安装这些轮子：</li>
-</ol>
-<pre><code class="language-bash">python -m pip install \
-  --upgrade \
-  --pre \
-  --index-url https://pypi.anaconda.org/scipy-wheels-nightly/simple \
-  --extra-index-url https://pypi.org/simple \
-  matplotlib
-</code></pre>
-<ol start="3">
-<li>如果您想从 tarball 构建，请从<a href="https://pypi.org/project/matplotlib/">PyPI 文件页面获取最新的</a>tar.gz发布文件。（<a href="https://blog.csdn.net/tiao_god/article/details/119486428">python安装合适版本的matplotlib</a>中的截图略有不同）</li>
-</ol>
-<p>cmd安装过程——</p>
-<pre><code class="language-bash">Administrator@AUTOBVT-Q90417J MINGW64 /
-$ pip install matplotlib -i http://mirrors.aliyun.com/pypi/simple/ --trusted-host mirrors.aliyun.com
-Looking in indexes: http://mirrors.aliyun.com/pypi/simple/
-Collecting matplotlib
-  Downloading http://mirrors.aliyun.com/pypi/packages/92/01/2c04d328db6955d77f8f60c17068dde8aa66f153b2c599ca03c2cb0d5567/matplotlib-3.7.1-cp38-cp38-win_amd64.whl (7.6 MB)
-     ---------------------------------------- 7.6/7.6 MB 389.8 kB/s eta 0:00:00
-Requirement already satisfied: pillow&gt;=6.2.0 in c:\program files\python38\lib\site-packages (from matplotlib) (9.4.0)
-Collecting kiwisolver&gt;=1.0.1
-  Downloading http://mirrors.aliyun.com/pypi/packages/4f/05/59b34e788bf2b45c7157c3d898d567d28bc42986c1b6772fb1af329eea0d/kiwisolver-1.4.4-cp38-cp38-win_amd64.whl (55 kB)
-     -------------------------------------- 55.4/55.4 kB 289.4 kB/s eta 0:00:00
-Collecting contourpy&gt;=1.0.1
-  Downloading http://mirrors.aliyun.com/pypi/packages/08/ce/9bfe9f028cb5a8ee97898da52f4905e0e2d9ca8203ffdcdbe80e1769b549/contourpy-1.0.7-cp38-cp38-win_amd64.whl (162 kB)
-     ------------------------------------ 163.0/163.0 kB 361.9 kB/s eta 0:00:00
-Collecting pyparsing&gt;=2.3.1
-  Downloading http://mirrors.aliyun.com/pypi/packages/6c/10/a7d0fa5baea8fe7b50f448ab742f26f52b80bfca85ac2be9d35cdd9a3246/pyparsing-3.0.9-py3-none-any.whl (98 kB)
-     -------------------------------------- 98.3/98.3 kB 297.6 kB/s eta 0:00:00
-Requirement already satisfied: numpy&gt;=1.20 in c:\program files\python38\lib\site-packages (from matplotlib) (1.23.5)
-Collecting python-dateutil&gt;=2.7
-  Downloading http://mirrors.aliyun.com/pypi/packages/36/7a/87837f39d0296e723bb9b62bbb257d0355c7f6128853c78955f57342a56d/python_dateutil-2.8.2-py2.py3-none-any.whl (247 kB)
-     ------------------------------------ 247.7/247.7 kB 354.4 kB/s eta 0:00:00
-Collecting cycler&gt;=0.10
-  Downloading http://mirrors.aliyun.com/pypi/packages/5c/f9/695d6bedebd747e5eb0fe8fad57b72fdf25411273a39791cde838d5a8f51/cycler-0.11.0-py3-none-any.whl (6.4 kB)
-Collecting importlib-resources&gt;=3.2.0
-  Downloading http://mirrors.aliyun.com/pypi/packages/38/71/c13ea695a4393639830bf96baea956538ba7a9d06fcce7cef10bfff20f72/importlib_resources-5.12.0-py3-none-any.whl (36 kB)
-Requirement already satisfied: packaging&gt;=20.0 in c:\program files\python38\lib\site-packages (from matplotlib) (23.0)
-Collecting fonttools&gt;=4.22.0
-  Downloading http://mirrors.aliyun.com/pypi/packages/e3/d9/e9bae85e84737e76ebbcbea13607236da0c0699baed0ae4f1151b728a608/fonttools-4.38.0-py3-none-any.whl (965 kB)
-     ------------------------------------ 965.4/965.4 kB 385.0 kB/s eta 0:00:00
-Requirement already satisfied: zipp&gt;=3.1.0 in c:\program files\python38\lib\site-packages (from importlib-resources&gt;=3.2.0-&gt;matplotlib) (3.15.0)
-Collecting six&gt;=1.5
-  Downloading http://mirrors.aliyun.com/pypi/packages/d9/5a/e7c31adbe875f2abbb91bd84cf2dc52d792b5a01506781dbcf25c91daf11/six-1.16.0-py2.py3-none-any.whl (11 kB)
-Installing collected packages: six, pyparsing, kiwisolver, importlib-resources, fonttools, cycler, contourpy, python-dateutil, matplotlib
-Successfully installed contourpy-1.0.7 cycler-0.11.0 fonttools-4.38.0 importlib-resources-5.12.0 kiwisolver-1.4.4 matplotlib-3.7.1 pyparsing-3.0.9 python-dateutil-2.8.2 six-1.16.0
-</code></pre>
-<p><strong>python安装matplotlib模块报错问题</strong><br />
-看了几篇博文，<code>read timed out</code> <code>error ：microsoft visual c+ is required</code> <code>error： command cl.exe failed with exit status 2</code> <code>Check the logs for full command output.</code> 报错经常串在一起。</p>
-<ol>
-<li>Check the logs for full command output.<br />
-输入<code>pip install --upgrade pip</code>指令 升级pip安装包。<br />
-输入<code>pip install wheel</code>指令安装wheel后在安装matplotlib<br />
-安装14.0以上版本的Microsoft C++ Build Tools，如Microsoft Visual C++ 14.0、Microsoft Visual C++ 2019。<br />
-以上pass，下载编译包以后，cmd命令输入 <code>pip install +编译包名称</code> 指令安装就可以了！编译包在上文提到的<a href="https://pypi.org/project/matplotlib/">PyPI 文件页面</a>下载。<br />
-（题外话）安装sklearn包的时候发现上面网站没有对应安装包，那只能上终极大招了：直接安装Microsoft Visual C++ 2015 BuildTools，不占用内存，而且完全满足python对C/C++源码编译的需求。安装包下载链接如下，下载以后联网默认安装步骤就可以了。</li>
-<li>read timed out<br />
-由于某原因导致访问pip仓库pypi时，安装时间超过默认值。</li>
-</ol>
-<p>（1）将默认连接时长修改更长（不推荐）</p>
-<pre><code class="language-bash">pip3 --default-timeout=100 install [whatyouwant]
-</code></pre>
-<p>（2）进入pypi直接下载安装（不推荐）</p>
-<ul>
-<li>pypi地址：https://pypi.org/</li>
-<li>安装方式：<br />
-下载完成后，进入安装包</li>
-</ul>
-<pre><code class="language-bash">python setup.py install
-</code></pre>
-<p>（3）使用清华大学开源软件镜像站（强烈推荐）</p>
-<ul>
-<li>传送门：https://mirrors.tuna.tsinghua.edu.cn/</li>
-<li>安装方式</li>
-</ul>
-<pre><code class="language-bash">pip install [whatyouwant] -i https://mirrors.ustc.edu.cn/pypi/web/simple/
-</code></pre>
-<ol start="3">
-<li>error： command cl.exe failed with exit status 2</li>
-</ol>
-<blockquote>
-<p>python3.8下载matplotlib模块时，总是出现以下错误<br />
-ERROR: Command errored out with exit status 1: &lsquo;c:\users\air\python\python38\python.exe&rsquo; -u -c &lsquo;import sys, setuptools, tokenize; sys.argv[0] = &lsquo;&quot;&rsquo;&quot;&lsquo;C:\Users\air\AppData\Local\Temp\pip-install-5ntug3if\matplotlib\setup.py&rsquo;&quot;&rsquo;&quot;&rsquo;; file=&rsquo;&quot;&rsquo;&quot;&lsquo;C:\Users\air\AppData\Local\Temp\pip-install-5ntug3if\matplotlib\setup.py&rsquo;&quot;&rsquo;&quot;&rsquo;;f=getattr(tokenize, &lsquo;&quot;&rsquo;&quot;&lsquo;open&rsquo;&quot;&rsquo;&quot;&rsquo;, open)(<strong>file</strong>);code=f.read().replace(&rsquo;&quot;&rsquo;&quot;&rsquo;\r\n&rsquo;&quot;&rsquo;&quot;&rsquo;, &lsquo;&quot;&rsquo;&quot;&rsquo;\n&rsquo;&quot;&rsquo;&quot;&rsquo;);f.close();exec(compile(code, file, &lsquo;&quot;&rsquo;&quot;&rsquo;exec&rsquo;&quot;&rsquo;&quot;&rsquo;))&rsquo; install &ndash;record &lsquo;C:\Users\air\AppData\Local\Temp\pip-record-rp63qqyg\install-record.txt&rsquo; &ndash;single-version-externally-managed &ndash;compile Check the logs for full command output.</p>
-</blockquote>
-<p>在cmd里输入下面的语句试试：</p>
-<pre><code class="language-bash">python -m pip install matplotlib
-</code></pre>
-<p>如果还是不行，再试试这个：</p>
-<pre><code class="language-bash">python -m pip install matplotlib --user air
-</code></pre>
-<p><strong>安装 matplotlib 参阅资料</strong>：<br />
-<a href="https://blog.csdn.net/qilei2010/article/details/115298605">【Python】matplotlib库的安装和简单使用</a><br />
-<a href="https://blog.csdn.net/wanghao77/article/details/105456375">python安装matplotlib库三种失败情况</a><br />
-<a href="https://blog.csdn.net/hhladminhhl/article/details/109071398">Python安装matplotlib库失败解决方法【Command errored out with exit status 1】</a><br />
-<a href="https://blog.csdn.net/QtKung/article/details/121185309">解决 python安装matplotlib模块报错问题详细步骤</a><br />
-<a href="https://blog.csdn.net/kongmingxiaoxiao/article/details/100612401">pip安装python模块时报错443超时</a></p>
-<h4 id="phonemizer"><strong>安装phonemizer</strong></h4>
-<p>Phonemizer 是一个精确寻址的 Python 包, 它将文本从其拼写表示转录为语音表示。该包设计用户友好的，并公开了一个高级音素化函数， 支持大约100种不同的语言。phonemizer 使用的默认后端是 eSpeak （Dunn &amp; Vitolins，2019 年），一种基于语言专业知识和手写转录规则的文本转语音软件。它将文本转录成国际音标，并支持一百多种语言。使用 MBROLA 声音（Tits &amp; Vitolins，2019），eSpeak 后端可用于大约 35 种语言，以 SAMPA 计算机可读语音字母表转录文本。<br />
-安装phonemizer前需要配置espeak。<a href="https://bootphon.github.io/phonemizer/install.html">Phonemizer 文档</a></p>
-<ol start="0">
-<li>安装phonemizer的最简单方法是使用pip：</li>
-</ol>
-<pre><code class="language-bash">pip install phonemizer
-</code></pre>
-<p>用国内的pip源安装</p>
-<pre><code class="language-bash">pip install phonemizer -i http://mirrors.aliyun.com/pypi/simple/ --trusted-host mirrors.aliyun.com
-</code></pre>
-<p>该过程不仅安装了 phonemizer ，还安装了依赖的 attrs、babel、clldutils、colorlog、csvw、dlinfo、isodate、jsonschema、language-tags、lxml、markdown、markupsafe、pkgutil-resolve-name、pylatexenc、pyrsistent、pytz、rdflib、rfc3986、segments、tabulate、uritemplate 库。</p>
-<ol>
-<li>或者从以下来源安装：：</li>
-</ol>
-<pre><code class="language-bash">git clone https://github.com/bootphon/phonemizer
-cd phonemizer
-python setup.py install
-</code></pre>
-<p>如果在安装期间遇到错误，例如<code>ImportError: No module named setuptools</code>，请参阅问题<a href="https://github.com/bootphon/phonemizer/issues/11">#11</a>。</p>
-<ol start="2">
-<li>如果您想从 tarball 构建，请从<a href="https://pypi.org/project/phonemizer/#files">PyPI 文件页面获取最新的</a>tar.gz发布文件。<br />
-当然你也可以选择下载whl文件</li>
-</ol>
-<pre><code class="language-bash">pip install phonemizer-3.2.1-py3-none-any.whl
-</code></pre>
-<p>cmd安装过程——</p>
-<pre><code class="language-bash">Administrator@AUTOBVT-Q90417J MINGW64 /
-$ pip install phonemizer -i http://mirrors.aliyun.com/pypi/simple/ --trusted-host mirrors.aliyun.com
-Looking in indexes: http://mirrors.aliyun.com/pypi/simple/
-Collecting phonemizer
-  Downloading http://mirrors.aliyun.com/pypi/packages/cb/5a/b699d5c74959c69728b44692cbacaf1035838ba5dc6aee9b8e80e60637f3/phonemizer-3.2.1-py3-none-any.whl (90 kB)
-     -------------------------------------- 90.6/90.6 kB 270.6 kB/s eta 0:00:00
-Requirement already satisfied: joblib in c:\program files\python38\lib\site-packages (from phonemizer) (1.2.0)
-Collecting attrs&gt;=18.1
-  Downloading http://mirrors.aliyun.com/pypi/packages/fb/6e/6f83bf616d2becdf333a1640f1d463fef3150e2e926b7010cb0f81c95e88/attrs-22.2.0-py3-none-any.whl (60 kB)
-     -------------------------------------- 60.0/60.0 kB 291.1 kB/s eta 0:00:00
-Collecting segments
-  Downloading http://mirrors.aliyun.com/pypi/packages/93/d4/74dba5011533e66becf35aae5cf1d726e760f445db052592bad70e75305c/segments-2.2.1-py2.py3-none-any.whl (15 kB)
-Requirement already satisfied: typing-extensions in c:\program files\python38\lib\site-packages (from phonemizer) (4.5.0)
-Collecting dlinfo
-  Downloading http://mirrors.aliyun.com/pypi/packages/a7/f9/e014eb5740dfc6ebe6105f4c38890f361e5b0e1537a9f04bb4f34432efb9/dlinfo-1.2.1-py3-none-any.whl (3.6 kB)
-Requirement already satisfied: regex in c:\program files\python38\lib\site-packages (from segments-&gt;phonemizer) (2022.10.31)
-Collecting csvw&gt;=1.5.6
-  Downloading http://mirrors.aliyun.com/pypi/packages/93/0c/fbada6f0f50a57408b9f6699fecdc39c6ddbf46175d975a7de18edf605ae/csvw-3.1.3-py2.py3-none-any.whl (56 kB)
-     -------------------------------------- 56.7/56.7 kB 329.6 kB/s eta 0:00:00
-Collecting clldutils&gt;=1.7.3
-  Downloading http://mirrors.aliyun.com/pypi/packages/5c/75/18cfdd83c1176bf373c9bcfc60eb8e8c3358c56b24963dce9faaeb2c68ba/clldutils-3.19.0-py2.py3-none-any.whl (1.7 MB)
-     ---------------------------------------- 1.7/1.7 MB 345.3 kB/s eta 0:00:00
-Collecting pylatexenc
-  Downloading http://mirrors.aliyun.com/pypi/packages/5d/ab/34ec41718af73c00119d0351b7a2531d2ebddb51833a36448fc7b862be60/pylatexenc-2.10.tar.gz (162 kB)
-     ------------------------------------ 162.6/162.6 kB 305.3 kB/s eta 0:00:00
-  Preparing metadata (setup.py): started
-  Preparing metadata (setup.py): finished with status 'done'
-Collecting markupsafe
-  Downloading http://mirrors.aliyun.com/pypi/packages/93/fa/d72f68f84f8537ee8aa3e0764d1eb11e5e025a5ca90c16e94a40f894c2fc/MarkupSafe-2.1.2-cp38-cp38-win_amd64.whl (16 kB)
-Collecting tabulate&gt;=0.7.7
-  Downloading http://mirrors.aliyun.com/pypi/packages/40/44/4a5f08c96eb108af5cb50b41f76142f0afa346dfa99d5296fe7202a11854/tabulate-0.9.0-py3-none-any.whl (35 kB)
-Collecting lxml
-  Downloading http://mirrors.aliyun.com/pypi/packages/95/2c/b6326b95954fcd2d1133ff60e7c10af8d7dd17b52d09eaa6db828fd13afb/lxml-4.9.2-cp38-cp38-win_amd64.whl (3.9 MB)
-     ---------------------------------------- 3.9/3.9 MB 358.3 kB/s eta 0:00:00
-Requirement already satisfied: python-dateutil in c:\program files\python38\lib\site-packages (from clldutils&gt;=1.7.3-&gt;segments-&gt;phonemizer) (2.8.2)
-Collecting markdown
-  Downloading http://mirrors.aliyun.com/pypi/packages/86/be/ad281f7a3686b38dd8a307fa33210cdf2130404dfef668a37a4166d737ca/Markdown-3.4.1-py3-none-any.whl (93 kB)
-     -------------------------------------- 93.3/93.3 kB 295.6 kB/s eta 0:00:00
-Collecting colorlog
-  Downloading http://mirrors.aliyun.com/pypi/packages/58/43/a363c213224448f9e194d626221123ce00e3fb3d87c0c22aed52b620bdd1/colorlog-6.7.0-py2.py3-none-any.whl (11 kB)
-Requirement already satisfied: colorama in c:\program files\python38\lib\site-packages (from csvw&gt;=1.5.6-&gt;segments-&gt;phonemizer) (0.4.6)
-Requirement already satisfied: requests in c:\program files\python38\lib\site-packages (from csvw&gt;=1.5.6-&gt;segments-&gt;phonemizer) (2.28.2)
-Collecting uritemplate&gt;=3.0.0
-  Downloading http://mirrors.aliyun.com/pypi/packages/81/c0/7461b49cd25aeece13766f02ee576d1db528f1c37ce69aee300e075b485b/uritemplate-4.1.1-py2.py3-none-any.whl (10 kB)
-Collecting rdflib
-  Downloading http://mirrors.aliyun.com/pypi/packages/50/fb/a0f8b6ab6598b49871a48a189dc1942fb0b0543ab4c84f689486233ef1ec/rdflib-6.2.0-py3-none-any.whl (500 kB)
-     ------------------------------------ 500.3/500.3 kB 356.9 kB/s eta 0:00:00
-Collecting jsonschema
-  Downloading http://mirrors.aliyun.com/pypi/packages/c1/97/c698bd9350f307daad79dd740806e1a59becd693bd11443a0f531e3229b3/jsonschema-4.17.3-py3-none-any.whl (90 kB)
-     -------------------------------------- 90.4/90.4 kB 342.5 kB/s eta 0:00:00
-Collecting rfc3986&lt;2
-  Downloading http://mirrors.aliyun.com/pypi/packages/c4/e5/63ca2c4edf4e00657584608bee1001302bbf8c5f569340b78304f2f446cb/rfc3986-1.5.0-py2.py3-none-any.whl (31 kB)
-Collecting language-tags
-  Downloading http://mirrors.aliyun.com/pypi/packages/b0/42/327554649ed2dd5ce59d3f5da176c7be20f9352c7c6c51597293660b7b08/language_tags-1.2.0-py3-none-any.whl (213 kB)
-     ------------------------------------ 213.4/213.4 kB 342.7 kB/s eta 0:00:00
-Collecting babel
-  Downloading http://mirrors.aliyun.com/pypi/packages/df/c4/1088865e0246d7ecf56d819a233ab2b72f7d6ab043965ef327d0731b5434/Babel-2.12.1-py3-none-any.whl (10.1 MB)
-     -------------------------------------- 10.1/10.1 MB 376.9 kB/s eta 0:00:00
-Collecting isodate
-  Downloading http://mirrors.aliyun.com/pypi/packages/b6/85/7882d311924cbcfc70b1890780763e36ff0b140c7e51c110fc59a532f087/isodate-0.6.1-py2.py3-none-any.whl (41 kB)
-     -------------------------------------- 41.7/41.7 kB 184.1 kB/s eta 0:00:00
-Collecting pytz&gt;=2015.7
-  Downloading http://mirrors.aliyun.com/pypi/packages/2e/09/fbd3c46dce130958ee8e0090f910f1fe39e502cc5ba0aadca1e8a2b932e5/pytz-2022.7.1-py2.py3-none-any.whl (499 kB)
-     ------------------------------------ 499.4/499.4 kB 344.5 kB/s eta 0:00:00
-Requirement already satisfied: six in c:\program files\python38\lib\site-packages (from isodate-&gt;csvw&gt;=1.5.6-&gt;segments-&gt;phonemizer) (1.16.0)
-Collecting pkgutil-resolve-name&gt;=1.3.10
-  Downloading http://mirrors.aliyun.com/pypi/packages/c9/5c/3d4882ba113fd55bdba9326c1e4c62a15e674a2501de4869e6bd6301f87e/pkgutil_resolve_name-1.3.10-py3-none-any.whl (4.7 kB)
-Collecting pyrsistent!=0.17.0,!=0.17.1,!=0.17.2,&gt;=0.14.0
-  Downloading http://mirrors.aliyun.com/pypi/packages/b1/8d/bbce2d857ecdefb7170a8a37ade1de0f060052236c07693856ac23f3b1ee/pyrsistent-0.19.3-cp38-cp38-win_amd64.whl (62 kB)
-     -------------------------------------- 62.7/62.7 kB 258.3 kB/s eta 0:00:00
-Requirement already satisfied: importlib-resources&gt;=1.4.0 in c:\program files\python38\lib\site-packages (from jsonschema-&gt;csvw&gt;=1.5.6-&gt;segments-&gt;phonemizer) (5.12.0)
-Requirement already satisfied: importlib-metadata&gt;=4.4 in c:\program files\python38\lib\site-packages (from markdown-&gt;clldutils&gt;=1.7.3-&gt;segments-&gt;phonemizer) (6.0.0)
-Requirement already satisfied: setuptools in c:\program files\python38\lib\site-packages (from rdflib-&gt;csvw&gt;=1.5.6-&gt;segments-&gt;phonemizer) (56.0.0)
-Requirement already satisfied: pyparsing in c:\program files\python38\lib\site-packages (from rdflib-&gt;csvw&gt;=1.5.6-&gt;segments-&gt;phonemizer) (3.0.9)
-Requirement already satisfied: idna&lt;4,&gt;=2.5 in c:\program files\python38\lib\site-packages (from requests-&gt;csvw&gt;=1.5.6-&gt;segments-&gt;phonemizer) (3.4)
-Requirement already satisfied: certifi&gt;=2017.4.17 in c:\program files\python38\lib\site-packages (from requests-&gt;csvw&gt;=1.5.6-&gt;segments-&gt;phonemizer) (2022.12.7)
-Requirement already satisfied: urllib3&lt;1.27,&gt;=1.21.1 in c:\program files\python38\lib\site-packages (from requests-&gt;csvw&gt;=1.5.6-&gt;segments-&gt;phonemizer) (1.26.14)
-Requirement already satisfied: charset-normalizer&lt;4,&gt;=2 in c:\program files\python38\lib\site-packages (from requests-&gt;csvw&gt;=1.5.6-&gt;segments-&gt;phonemizer) (3.0.1)
-Requirement already satisfied: zipp&gt;=0.5 in c:\program files\python38\lib\site-packages (from importlib-metadata&gt;=4.4-&gt;markdown-&gt;clldutils&gt;=1.7.3-&gt;segments-&gt;phonemizer) (3.15.0)
-Installing collected packages: rfc3986, pytz, pylatexenc, language-tags, dlinfo, uritemplate, tabulate, pyrsistent, pkgutil-resolve-name, markupsafe, lxml, isodate, colorlog, babel, attrs, rdflib, markdown, jsonschema, csvw, clldutils, segments, phonemizer
-  DEPRECATION: pylatexenc is being installed using the legacy 'setup.py install' method, because it does not have a 'pyproject.toml' and the 'wheel' package is not installed. pip 23.1 will enforce this behaviour change. A possible replacement is to enable the '--use-pep517' option. Discussion can be found at https://github.com/pypa/pip/issues/8559
-  Running setup.py install for pylatexenc: started
-  Running setup.py install for pylatexenc: finished with status 'done'
-Successfully installed attrs-22.2.0 babel-2.12.1 clldutils-3.19.0 colorlog-6.7.0 csvw-3.1.3 dlinfo-1.2.1 isodate-0.6.1 jsonschema-4.17.3 language-tags-1.2.0 lxml-4.9.2 markdown-3.4.1 markupsafe-2.1.2 phonemizer-3.2.1 pkgutil-resolve-name-1.3.10 pylatexenc-2.10 pyrsistent-0.19.3 pytz-2022.7.1 rdflib-6.2.0 rfc3986-1.5.0 segments-2.2.1 tabulate-0.9.0 uritemplate-4.1.1
-</code></pre>
-<h4 id="tensorboard"><strong>安装tensorboard</strong></h4>
-<p>tensorboard是tensorflow开发的一款绘图插件，它可以绘制网络的图像，可以绘制训练时的 Loss ,Accuracy等参数指标，tensorboard现在已经支持在pytorch中使用，使用方法参考pytorch文档，链接如下：<a href="https://pytorch.org/docs/stable/tensorboard.html#module-torch.utils.tensorboard">torch.utils.tensorboard</a></p>
-<p><a href="https://zhuanlan.zhihu.com/p/471198169">TensorBoard最全使用教程：看这篇就够了</a></p>
-<ol start="0">
-<li>安装tensorboard的最简单方法是使用pip：</li>
-</ol>
-<pre><code class="language-bash">pip install tensorboard
-</code></pre>
-<p>用国内的pip源安装</p>
-<pre><code class="language-bash">pip install tensorboard -i http://mirrors.aliyun.com/pypi/simple/ --trusted-host mirrors.aliyun.com
-</code></pre>
-<p>该过程不仅安装了 tensorboard ，还安装了依赖的absl-py、cachetools、google-auth、google-<br />
-auth-oauthlib、grpcio、oauthlib、protobuf 、pyasn1、pyasn1-modules、requests-oauthlib、rsa、tensorboard-data-serve、tensorboard-plugin-wit、werkzeug、wheel库。</p>
-<ol>
-<li>
-<p>你也可以选择下载 whl 文件离线安装<br />
-进入.whl文件所在的<a href="https://pypi.org/simple/tensorboard/">网站</a>，下载对应版本到本地。注意，要对应本地环境的python版本。</p>
-</li>
-<li>
-<p>如果您想从 tarball 构建，请从<a href="https://pypi.org/project/tensorboard/#files">PyPI 文件页面获取最新的</a>tar.gz发布文件。<br />
-cmd安装过程——</p>
-</li>
-</ol>
-<pre><code class="language-bash">C:\Users\Administrator&gt;pip install tensorboard -i http://mirrors.aliyun.com/pypi
-/simple/ --trusted-host mirrors.aliyun.com
-Looking in indexes: http://mirrors.aliyun.com/pypi/simple/
-Collecting tensorboard
-  Downloading http://mirrors.aliyun.com/pypi/packages/8d/71/75fcfab1ff98e3fad240
-f760d3a6b5ca6bdbcc5ed141fb7abd35cf63134c/tensorboard-2.12.0-py3-none-any.whl (5.
-6 MB)
-     ---------------------------------------- 5.6/5.6 MB 453.2 kB/s eta 0:00:00
-Collecting grpcio&gt;=1.48.2
-  Downloading http://mirrors.aliyun.com/pypi/packages/8d/0b/6b75908dac1028c0e7d0
-70088e10951a3fe8f5ecc189ed12175526568a89/grpcio-1.51.3-cp38-cp38-win_amd64.whl (
-3.7 MB)
-     ---------------------------------------- 3.7/3.7 MB 185.7 kB/s eta 0:00:00
-Collecting absl-py&gt;=0.4
-  Downloading http://mirrors.aliyun.com/pypi/packages/dd/87/de5c32fa1b1c6c3305d5
-76e299801d8655c175ca9557019906247b994331/absl_py-1.4.0-py3-none-any.whl (126 kB)
-
-     ------------------------------------ 126.5/126.5 kB 113.0 kB/s eta 0:00:00
-Requirement already satisfied: markdown&gt;=2.6.8 in c:\program files\python38\lib\
-site-packages (from tensorboard) (3.4.1)
-Collecting protobuf&gt;=3.19.6
-  Downloading http://mirrors.aliyun.com/pypi/packages/7e/76/df06bc132557a83e8a34
-77e50c3ccf06c489a90cdbc78083aa2eaeb60a4c/protobuf-4.22.0-cp38-cp38-win_amd64.whl
- (420 kB)
-     ------------------------------------ 420.6/420.6 kB 461.6 kB/s eta 0:00:00
-Requirement already satisfied: setuptools&gt;=41.0.0 in c:\program files\python38\l
-ib\site-packages (from tensorboard) (56.0.0)
-Collecting wheel&gt;=0.26
-  Downloading http://mirrors.aliyun.com/pypi/packages/bd/7c/d38a0b30ce22fc26ed7d
-bc087c6d00851fb3395e9d0dac40bec1f905030c/wheel-0.38.4-py3-none-any.whl (36 kB)
-Collecting tensorboard-plugin-wit&gt;=1.6.0
-  Downloading http://mirrors.aliyun.com/pypi/packages/e0/68/e8ecfac5dd594b676c23
-a7f07ea34c197d7d69b3313afdf8ac1b0a9905a2/tensorboard_plugin_wit-1.8.1-py3-none-a
-ny.whl (781 kB)
-     -------------------------------------- 781.3/781.3 kB 1.3 MB/s eta 0:00:00
-Collecting werkzeug&gt;=1.0.1
-  Downloading http://mirrors.aliyun.com/pypi/packages/f6/f8/9da63c1617ae2a1dec2f
-bf6412f3a0cfe9d4ce029eccbda6e1e4258ca45f/Werkzeug-2.2.3-py3-none-any.whl (233 kB
-)
-     -------------------------------------- 233.6/233.6 kB 1.2 MB/s eta 0:00:00
-Requirement already satisfied: numpy&gt;=1.12.0 in c:\program files\python38\lib\si
-te-packages (from tensorboard) (1.23.5)
-Collecting tensorboard-data-server&lt;0.8.0,&gt;=0.7.0
-  Downloading http://mirrors.aliyun.com/pypi/packages/9d/cc/6f07c0043b44b3c3879e
-cfec1b8a450b6f5e3f8dccfedc9f5f1bc2c650e6/tensorboard_data_server-0.7.0-py3-none-
-any.whl (2.4 kB)
-Requirement already satisfied: requests&lt;3,&gt;=2.21.0 in c:\program files\python38\
-lib\site-packages (from tensorboard) (2.28.2)
-Collecting google-auth&lt;3,&gt;=1.6.3
-  Downloading http://mirrors.aliyun.com/pypi/packages/93/c4/16f8ad44ed7544244a98
-83f35cc99dc96378652a0ec7cc39028b1c697a1e/google_auth-2.16.2-py2.py3-none-any.whl
- (177 kB)
-     -------------------------------------- 177.2/177.2 kB 1.3 MB/s eta 0:00:00
-Collecting google-auth-oauthlib&lt;0.5,&gt;=0.4.1
-  Downloading http://mirrors.aliyun.com/pypi/packages/b1/0e/0636cc1448a7abc444fb
-1b3a63655e294e0d2d49092dc3de05241be6d43c/google_auth_oauthlib-0.4.6-py2.py3-none
--any.whl (18 kB)
-Collecting rsa&lt;5,&gt;=3.1.4
-  Downloading http://mirrors.aliyun.com/pypi/packages/49/97/fa78e3d2f65c02c8e126
-8b9aba606569fe97f6c8f7c2d74394553347c145/rsa-4.9-py3-none-any.whl (34 kB)
-Collecting pyasn1-modules&gt;=0.2.1
-  Downloading http://mirrors.aliyun.com/pypi/packages/95/de/214830a981892a3e286c
-3794f41ae67a4495df1108c3da8a9f62159b9a9d/pyasn1_modules-0.2.8-py2.py3-none-any.w
-hl (155 kB)
-     ------------------------------------ 155.3/155.3 kB 619.8 kB/s eta 0:00:00
-Collecting cachetools&lt;6.0,&gt;=2.0.0
-  Downloading http://mirrors.aliyun.com/pypi/packages/db/14/2b48a834d349eee94677
-e8702ea2ef98b7c674b090153ea8d3f6a788584e/cachetools-5.3.0-py3-none-any.whl (9.3
-kB)
-Requirement already satisfied: six&gt;=1.9.0 in c:\program files\python38\lib\site-
-packages (from google-auth&lt;3,&gt;=1.6.3-&gt;tensorboard) (1.16.0)
-Collecting requests-oauthlib&gt;=0.7.0
-  Downloading http://mirrors.aliyun.com/pypi/packages/6f/bb/5deac77a9af870143c68
-4ab46a7934038a53eb4aa975bc0687ed6ca2c610/requests_oauthlib-1.3.1-py2.py3-none-an
-y.whl (23 kB)
-Requirement already satisfied: importlib-metadata&gt;=4.4 in c:\program files\pytho
-n38\lib\site-packages (from markdown&gt;=2.6.8-&gt;tensorboard) (6.0.0)
-Requirement already satisfied: idna&lt;4,&gt;=2.5 in c:\program files\python38\lib\sit
-e-packages (from requests&lt;3,&gt;=2.21.0-&gt;tensorboard) (3.4)
-Requirement already satisfied: charset-normalizer&lt;4,&gt;=2 in c:\program files\pyth
-on38\lib\site-packages (from requests&lt;3,&gt;=2.21.0-&gt;tensorboard) (3.0.1)
-Requirement already satisfied: certifi&gt;=2017.4.17 in c:\program files\python38\l
-ib\site-packages (from requests&lt;3,&gt;=2.21.0-&gt;tensorboard) (2022.12.7)
-Requirement already satisfied: urllib3&lt;1.27,&gt;=1.21.1 in c:\program files\python3
-8\lib\site-packages (from requests&lt;3,&gt;=2.21.0-&gt;tensorboard) (1.26.14)
-Requirement already satisfied: MarkupSafe&gt;=2.1.1 in c:\program files\python38\li
-b\site-packages (from werkzeug&gt;=1.0.1-&gt;tensorboard) (2.1.2)
-Requirement already satisfied: zipp&gt;=0.5 in c:\program files\python38\lib\site-p
-ackages (from importlib-metadata&gt;=4.4-&gt;markdown&gt;=2.6.8-&gt;tensorboard) (3.15.0)
-Collecting pyasn1&lt;0.5.0,&gt;=0.4.6
-  Downloading http://mirrors.aliyun.com/pypi/packages/62/1e/a94a8d635fa3ce4cfc7f
-506003548d0a2447ae76fd5ca53932970fe3053f/pyasn1-0.4.8-py2.py3-none-any.whl (77 k
-B)
-     -------------------------------------- 77.1/77.1 kB 857.8 kB/s eta 0:00:00
-Collecting oauthlib&gt;=3.0.0
-  Downloading http://mirrors.aliyun.com/pypi/packages/7e/80/cab10959dc1faead58dc
-8384a781dfbf93cb4d33d50988f7a69f1b7c9bbe/oauthlib-3.2.2-py3-none-any.whl (151 kB
-)
-     -------------------------------------- 151.7/151.7 kB 1.0 MB/s eta 0:00:00
-Installing collected packages: tensorboard-plugin-wit, pyasn1, wheel, werkzeug,
-tensorboard-data-server, rsa, pyasn1-modules, protobuf, oauthlib, grpcio, cachet
-ools, absl-py, requests-oauthlib, google-auth, google-auth-oauthlib, tensorboard
-
-Successfully installed absl-py-1.4.0 cachetools-5.3.0 google-auth-2.16.2 google-
-auth-oauthlib-0.4.6 grpcio-1.51.3 oauthlib-3.2.2 protobuf-4.22.0 pyasn1-0.4.8 py
-asn1-modules-0.2.8 requests-oauthlib-1.3.1 rsa-4.9 tensorboard-2.12.0 tensorboar
-d-data-server-0.7.0 tensorboard-plugin-wit-1.8.1 werkzeug-2.2.3 wheel-0.38.4
-</code></pre>
-<p><strong>安装 tensorboard 参阅资料</strong>：<br />
-<a href="https://zhuanlan.zhihu.com/p/450401909">Pytorch下tensorboard的安装与配置</a><br />
-<a href="https://zhuanlan.zhihu.com/p/471198169">TensorBoard最全使用教程：看这篇就够了</a></p>
-<h4 id="unidecode"><strong>安装Unidecode</strong></h4>
-<p>安装Unidecode的最简单方法是使用pip：</p>
-<pre><code class="language-bash">pip install Unidecode
-</code></pre>
-<p>要从源发行版安装Unidecode并运行单元测试，请用：</p>
-<pre><code class="language-bash">python setup.py install
-python setup.py test
-</code></pre>
-<p>您可以通过以下方式获得Unidecode的最新开发版本：</p>
-<pre><code class="language-bash">$ git clone https://www.tablix.org/~avian/git/unidecode.git
-</code></pre>
-<p>在 GitHub 上 有 一 个 官方 镜像 。 <a href="https://github.com/avian2/unidecode">https://github.com/avian2/unidecode</a><br />
-cmd安装过程——</p>
-<pre><code class="language-bash">C:\Users\Administrator&gt;pip install Unidecode
-Collecting Unidecode
-  Downloading Unidecode-1.3.6-py3-none-any.whl (235 kB)
-     ------------------------------------ 235.9/235.9 kB 268.0 kB/s eta 0:00:00
-Installing collected packages: Unidecode
-Successfully installed Unidecode-1.3.6
-</code></pre>
 </span></div>
                         </div>
                         
