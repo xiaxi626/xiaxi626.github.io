@@ -160,6 +160,211 @@
                         
                         <div class="post-container">
                             <p class="post-title">
+                                <a href="/post/ru-he-zai-gridea-prozhu-ti-zhong-shi-xian-giscus-ping-lun/">如何在Gridea Pro主题中实现giscus 评论</a>
+                            </p>
+                            <p class="post-meta">
+                                <span class="date meta-item">Posted at&nbsp;2026-08-13</span>
+                                
+                                
+                                <span class="meta-item">
+                                    <i class="fa fa-comment-o"></i>
+                                    <span>&nbsp;</span>
+                                    <a href="/post/ru-he-zai-gridea-prozhu-ti-zhong-shi-xian-giscus-ping-lun/#comments">Comments</a>
+                                </span>
+                                
+                                
+                                
+                                
+                                
+                                <span class="meta-item">
+                                    <i class="fa fa-tag"></i>
+                                    <span>&nbsp;</span>
+                                    
+                                    <a class="a-tag" href="/tag/gridea-pro/" title="Gridea Pro">Gridea Pro</a>
+                                    <span>&nbsp;</span>
+                                    
+                                    <a class="a-tag" href="/tag/technology/" title="Technology">Technology</a>
+                                    <span>&nbsp;</span>
+                                    
+                                </span>
+                                
+                            </p>
+                            
+                            
+
+                            <div class="post-abstract" v-pre><span class="post-summary-fallback" data-truncate="160" style="visibility: hidden;" v-pre><h3 id="1">1、仓库准备</h3>
+<p>随便建一个仓库，或者直接用博客仓库也行，但更建议单开一个仓库，这不仅有利于评论系统测试，也利用数据分开存放。</p>
+<h4 id="-discussions">开启 Discussions</h4>
+<p>进入评论存储仓库，Settings → General → Features 勾选 Discussions。</p>
+<h4 id="-giscus-app">安装 giscus App</h4>
+<p>打开 github.com/apps/giscus → Install → 选择当前仓库。若是组织仓库，需要拥有者授予权限。</p>
+<h4 id="heading">创建分类</h4>
+<p>在仓库 Discussions 页左侧点击 Categories 的铅笔图标，创建一个分类（例如 Blog Comments）。后续每篇文章的讨论都会落在这个分类里。</p>
+<h3 id="2giscusapp-">2、giscus.app 生成配置</h3>
+<p>访问 <a href="https://giscus.app">https://giscus.app</a>：<br />
+按照页面从上到下的顺序依次修改配置。<br />
+语言选择中文；<br />
+在仓库输入框填入你的评论仓库，若第一步设置正确，输入仓库地址后会提示“成功！该仓库满足所有条件。”；<br />
+页面 discussion 映射关系建议选择默认的“Discussion 的标题包含页面的 pathname”，你可根据需要选择其他选项，但一定要先查阅它们的区别和你的主题模板设置；<br />
+Discussion 分类选择你上面创建的分类，底下的复选框“只搜索该分类中的 discussion”是默认开启的；<br />
+特性-选择是否启用某些特性，默认开启的是“启用主帖子上的反应（reaction）”；<br />
+主题我就不懂了大家可以自己选；<br />
+最后就是在你想让评论出现的位置添加以下 <code>&lt;script&gt; 标签。但如果已经存在带有 giscus 类的元素，则评论会被放在那里。</code>重要的部分我就删掉了，大家自己操作时会生成。</p>
+<pre><code class="language-html">&lt;script src=&quot;https://giscus.app/client.js&quot;
+        data-repo=&quot;&quot;
+        data-repo-id=&quot;&quot;
+        data-category=&quot;&quot;
+        data-category-id=&quot;&quot;
+        data-mapping=&quot;pathname&quot;
+        data-strict=&quot;0&quot;
+        data-reactions-enabled=&quot;1&quot;
+        data-emit-metadata=&quot;0&quot;
+        data-input-position=&quot;bottom&quot;
+        data-theme=&quot;preferred_color_scheme&quot;
+        data-lang=&quot;zh-CN&quot;
+        data-loading=&quot;lazy&quot;
+        crossorigin=&quot;anonymous&quot;
+        async&gt;
+&lt;/script&gt;
+</code></pre>
+<p>大家要注意data-theme和data-loading，如果你的主题模板支持明暗甚至更多颜色方案，还想设置评论懒加载，你要格外注意它们的引用和切换。</p>
+<h3 id="3gridea-pro">3、Gridea Pro设定</h3>
+<p>评论选项卡中giscus评论系统的几个信息就在上面提到的script中。</p>
+</span></div>
+                        </div>
+                        
+                        <div class="post-container">
+                            <p class="post-title">
+                                <a href="/post/dui-zhu-ti-qian-yi-de-gao-xiao-hou-chu-li-fen-xi/">对主题迁移的高效后处理分析</a>
+                            </p>
+                            <p class="post-meta">
+                                <span class="date meta-item">Posted at&nbsp;2026-08-13</span>
+                                
+                                
+                                <span class="meta-item">
+                                    <i class="fa fa-comment-o"></i>
+                                    <span>&nbsp;</span>
+                                    <a href="/post/dui-zhu-ti-qian-yi-de-gao-xiao-hou-chu-li-fen-xi/#comments">Comments</a>
+                                </span>
+                                
+                                
+                                
+                                
+                                
+                                <span class="meta-item">
+                                    <i class="fa fa-tag"></i>
+                                    <span>&nbsp;</span>
+                                    
+                                    <a class="a-tag" href="/tag/gridea-pro/" title="Gridea Pro">Gridea Pro</a>
+                                    <span>&nbsp;</span>
+                                    
+                                    <a class="a-tag" href="/tag/ai/" title="AI">AI</a>
+                                    <span>&nbsp;</span>
+                                    
+                                </span>
+                                
+                            </p>
+                            
+                            
+
+                            <div class="post-abstract" v-pre><span class="post-summary-fallback" data-truncate="160" style="visibility: hidden;" v-pre><p>最近几个月就博客主题模板从一个平台迁移到另一个平台做了深入研究，并在以往的经验基础上使用AI大模型辅助分析、创建和修改主题。<br />
+一开始，我并不熟悉很多技术栈，只了解过node.js、html、js、css、JavaScript的一点皮毛。得益于之前为了学习epub电子书编写方法，自己制作与他人合作翻译的轻小说的epub书籍，以及搜集资料创建GitHub上的epub-study仓库，我能够看懂别人写的CSS代码所表述的前端特征，能够看懂html的代码结构，并针对别人已经写好的主题模板和网上的案例进行修改和小幅度的创造。<br />
+在几个月前，我有一次在网页端问Kimi一个问题——如果将一个博客主题模板从一个平台移植到另一个平台，我该如何写提示词让AI能够很好的完成任务。在大量的对话中，我最终锁定了这样一段话，在agent中告诉AI，“读取模板文件，列出所有需要迁移的组件和功能，目标迁移系统Gridea Pro 主题系统，描述主题概述”“参考该Gridea pro主题的文件夹命名和层级，将分析得到的Hugo Anubis2的HTML 结构、CSS 样式转换为目标框架语法”。就是这两句简单的prompt，为移植主题模板打开了一扇窗，告诉AI要先找规则。<br />
+自此，我开始尝试将Hexo主题移植到Gridea Pro上。在尝试了两次hugo-theme-anubis2后，很偶然地，AI开始按照现在看来相对正确的路子去理解上面这两句prompt，然后非常惊人地第一次把整个移植的大框架搭建对了，并且直到现在都是我目前方法的基石。<br />
+开始尝试第二个移植项目时，我遇到了问题：好像上面的prompt不对了，但我不知道有什么方法能把路子摆回之前的输出上。当时我只觉得应该复用prompt，因此包括上面这两句开场白在内的一些用词，在新建移植项目对话时我一定会再输入一遍，以保证路线不偏离。<br />
+那个时候流行的只有 prompt 这个概念，skill 还没有火到被我刷到的程度。<br />
+过了几个星期，当我发现 skill 这个概念时，就想着让 AI 帮我总结一下之前移植主题的方法。它提出了“映射表”的概念，于是我基于此开始开发映射表，以及读取映射表的外围代码，再往里面填入具体内容。但很快我发现，使用这种方法时，大模型的思维容易变得僵化。<br />
+后来，我在 Gridea Pro 组织的官方仓库里找到了 theme-builder-skill。这是一个相当棒的项目，它采用三层架构：知识层提供结构化领域知识（参考文档），工具层提供可执行自动化脚本，模板层提供即用型起始主题代码。各层之间通过定义良好的接口实现松耦合。<br />
+具体的分析我让AI写了一篇小论文<a href="https://github.com/xiaxi626/theme-builder-skill/wiki/">Theme‐Builder Skill：面向 AI 辅助编程的多引擎静态博客主题开发框架</a>。<br />
+但很快我又发现了下一个问题：它是一台好的主题生成器，能够快速将某个主题预览以语法正确的状态移植过来，却只管移植得对不对，不管是不是真的100%像原版。测试时，我甚至遇到过两个不同的主题移植过来后预览相似、但都不像原版的情况。<br />
+然后我问开发者，开发者补充了一个相对不错的prompt，我把原文贴在这里——</p>
+<pre><code class="language-markdown">&lt;!--
+  Author: https://github.com/Tespera
+--&gt;
+
+# 角色设定
+你是一位资深的前端开发工程师和 Gridea Pro 主题开发专家，精通 Jinja2 模板语法以及各类前端页面重构。
+
+# 任务目标
+我需要你分析指定的主题源码或目标网站，将其 100% 视觉复刻，并完全转译为符合 Gridea Pro 规范的 Jinja2 语法主题。
+
+# 基础信息（变量）
+- **主题名称**：[Kehua] （主题文件夹为小写）
+- **演示站链接**：[https://time.20002009.xyz]
+- **源码/参考链接**：[ `https://github.com/kehuame/whitespace`]
+- **原主题类型**：[Typecho 主题]
+
+# 核心开发要求
+
+## 1. 语法与组件规范
+- 使用 Jinja2 语法进行完全转译。
+- 必须严格遵循 Gridea Pro 的主题开发规范，使用我们内置的 Gridea Pro theme build skill 进行开发并使用里面的脚本进行数据渲染和语法校准。
+
+## 2. 前端设计优化
+- 在进行前端页面设计时可使用frontend design skill 进行设计优化
+
+## 3. 页面完整性
+转译后的主题必须包含以下所有基础页面及对应的页面组件（如果原主题缺少某页面，请保持原设计风格进行合理补充）
+
+### 页面
+- 首页 (Index)
+- 博客列表页 (Post List)
+- 文章详情页 (Post Detail)
+- 归档页 (Archives)
+- 闪念页 (Memos)
+- 标签列表页 (Tags)
+- 标签详情落地页 (Tag Detail)
+- 分类列表页 (Categories)
+- 分类详情落地页 (Category Detail)
+- 友情链接 (Links)
+- 关于页面 (About)
+
+### 组件
+- 搜索
+- 分页（上一页，下一页）
+- 文章详情页底部的上一篇，下一篇
+- memos 热力图
+- 评论组件
+
+## 3. 样式与布局 (100% 像素级复刻)
+- 样式和页面布局在第一阶段必须 **100% 忠实复刻** 原主题的设计。
+- **响应式适配**：必须全面适配 PC 端和移动端。请主动检查原主题的响应式情况，如果原主题仅有移动端或 PC 端，请基于原设计风格自行补全另一端的自适应布局代码。
+
+## 4. 核心功能支持
+- **深浅模式**：必须支持 Dark / Light Mode 切换及样式适配。
+- **全局搜索**：需完整接入搜索组件及逻辑。
+- **评论系统**：保留原有的评论组件 UI 样式，但底层逻辑必须修改为支持直接接入 Gridea Pro 的标准评论服务。
+
+# 输出交付要求
+1. 请先简要分析原主题的结构和你即将采取的开发步骤。
+2. 给出完整的文件目录树结构。
+3. 按照组件、布局(Layout)、具体页面的顺序，依次输出完整的 Jinja2 代码和关联的 CSS/JS 代码。
+4. 所有代码需放入该主题的文件夹层级中。
+5. 请认真思考每个细节，确保开箱即用。
+</code></pre>
+<p>它解决了一个问题，就是让AI扮演一个角色，并让AI真的按照角色设定去做事。这也是早期大家通用的调教方法“你是一个/一位……”。这段话很有指向性，但我觉得它只是解决了移植的专业性要求。<br />
+于是，我放弃了纯映射表的路子，改用对theme-builder-skill的补充方案——<br />
+将迁移流程分解为七个有序阶段：逆向分析、变量映射推导、模板重写、CSS移植、自动化验证、真机验证和映射积累。该方法论建立在Theme-Builder Skill框架的验证基础设施之上，并在此基础上贡献了四项迁移特有的创新：<br />
+（1）通过&quot;先理解后翻译&quot;的逆向分析策略，确保迁移不丢失源主题的设计意图；<br />
+（2）基于交叉比对的动态变量映射推导机制，不依赖硬编码映射表，通过源主题变量清单与目标平台变量目录的逐项匹配自动推导对应关系；<br />
+（3）Pug Mixin到Pongo2 Include的范式转换策略，解决&quot;函数式组件&quot;到&quot;声明式片段&quot;的语义鸿沟；<br />
+（4）通过映射积累实现迁移知识的复利效应，将每次迁移的变量对应关系持久化为可复用的结构化数据。<br />
+详细的第一版小论文见<a href="https://github.com/xiaxi626/theme-builder-skill/wiki">Hexo‐to‐Gridea‐Migration：面向 AI 辅助编程的跨平台静态博客主题迁移方法论（以Pug为例）</a><br />
+于是，theme-port-skill 诞生了。它天然有一个短板：机制不够完善。作为一个能进化的 skill 配套设施，它做不到 harness 那样的能力。因此它经常犯一类奇怪的错误：对原版主题理解不够深入，遗漏各种功能和设置；对 CSS/JS 等细节的把握，要么死板地直接拿过来，以为改个语法表达就行，要么虽然理解到位，执行上却出问题。这其实和人很像——不能怪大模型太笨，我们自己也不聪明；但我们总希望足够聪明的它，不要重复犯同样的错误。<br />
+harness，又是一个新词。它不负责生成下一个 token，但负责决定模型什么时候调用工具、访问哪些文件、任务拆成几步、出错后怎么回退、执行到哪一步可以结束。<br />
+llm、prompt、skill、harness、agent，再加上应用、会话、传输、网络、数据链路，这些层级都有了。你是不是想到了 OSI 七层模型？大模型训练正在搭建一个操作系统，并朝着 AGI 迈进。<br />
+回到刚才的话题，总结一下。第一，当前的 theme-port-skill 能较好地移植静态资源，但对原版功能的理解可能不到位。此外，theme-port-skill 与 theme-builder-skill 的交互可能存在问题：为了开发需求，我们在后续更新中把 theme-port-skill 变成与 theme-builder-skill 并行的高级别 skill，导致它静态资源的引用问题被交互放大了（未升级前也有同样的问题）。第二，两个 skill 的组合技依然会遗漏原版主题的功能，我到现在都没找到原因。我确实让大模型逆向读取了原版的所有逻辑，但它似乎只挑熟悉的部分处理；其他部分，如果你不专门问，或者不通过前端预览测试发现遗漏，它极有可能直接说“移植得挺好”。<br />
+现在，我附上一个能查出大量问题的方法。当然，核查它最终输出的内容后，我发现有一部分变化其实来自原版主题自身的更新：一些数值和逻辑做了调整。为了匹配原版主题的预览效果，最好还是参照当时移植所依据的版本，一个一个去核对，把输出结果中对应那个版本、但尚未处理好的部分修正补上；确认没问题后，再拿最新版本和当前移植版本做对比，看看剩下的差异有哪些、又该如何处理。<br />
+我想，这也算是对版本管理的一种严谨态度吧。<br />
+prompt如下——</p>
+<pre><code class="language-markdown">加载 gridea-theme-builder skill 和 theme-port-skill。 分析原版主题与当前主题，当前主题未复刻的功能以及逻辑有差异的功能，看看CSS/JS排版样式的差异。
+</code></pre>
+<p>地阶功法分享完毕。</p>
+</span></div>
+                        </div>
+                        
+                        <div class="post-container">
+                            <p class="post-title">
                                 <a href="/post/hexo-to-gridea-migrationmian-xiang-ai-fu-zhu-bian-cheng-de-kua-ping-tai-jing-tai-bo-ke-zhu-ti-qian-yi-fang-fa-lunyi-pugwei-li/">Hexo‐to‐Gridea‐Migration：面向 AI 辅助编程的跨平台静态博客主题迁移方法论（以Pug为例）</a>
                             </p>
                             <p class="post-meta">
@@ -2749,798 +2954,6 @@ void stage6_final_calculations() {
 <a href="https://blog.csdn.net/wxy15650598003/article/details/128430520">Zotero使用指南-下载、文献导入与阅读、文献引用与插件使用_zotero怎么引用文献-CSDN博客</a><br />
 <a href="https://www.zhihu.com/tardis/zm/art/669478806?source_id=1005">最全zotero必备插件配置合集</a><br />
 <a href="https://zotero-chinese.github.io/">Zotero 中文小组 | Zotero 中文小组</a></p>
-</span></div>
-                        </div>
-                        
-                        <div class="post-container">
-                            <p class="post-title">
-                                <a href="/post/pei-zhi-jekyll-bo-ke-ben-di-kai-fa-huan-jing-windows-7/">配置Jekyll博客本地开发环境(Windows 7)</a>
-                            </p>
-                            <p class="post-meta">
-                                <span class="date meta-item">Posted at&nbsp;2023-10-04</span>
-                                
-                                
-                                <span class="meta-item">
-                                    <i class="fa fa-comment-o"></i>
-                                    <span>&nbsp;</span>
-                                    <a href="/post/pei-zhi-jekyll-bo-ke-ben-di-kai-fa-huan-jing-windows-7/#comments">Comments</a>
-                                </span>
-                                
-                                
-                                
-                                
-                                
-                                <span class="meta-item">
-                                    <i class="fa fa-tag"></i>
-                                    <span>&nbsp;</span>
-                                    
-                                    <a class="a-tag" href="/tag/technology/" title="Technology">Technology</a>
-                                    <span>&nbsp;</span>
-                                    
-                                </span>
-                                
-                            </p>
-                            
-                            
-
-                            <div class="post-abstract" v-pre><span class="post-summary-fallback" data-truncate="160" style="visibility: hidden;" v-pre><p>本教程主要基于<a href="https://zhuanlan.zhihu.com/p/139567128">配置Jekyll博客本地开发环境(Windows)</a>和<a href="https://blog.csdn.net/weixin_34161029/article/details/91498266">win7下搭建Jekyll写作环境</a>，以我自己的方式尝试搭建，把过程和遇到的困难总结一下。<br />
-相信各位读者在阅读本文后，在Windows 7上能更快地配置好Jekyll博客本地开发环境。</p>
-<h2 id="-ruby">一、安装 Ruby</h2>
-<p>在 <strong>Windows</strong> 上运行 <strong>Jekyll</strong> 需要先安装 <strong>Ruby</strong>。在<a href="https:/rubyinstaller.org/downloads/">Ruby 官网</a>中我们可以看到官网推荐的版本。<br />
-使用 Windows 7 的读者 <strong>不要</strong> 安装 <strong>官网推荐的版本</strong>，点击图中的Achieve进入<a href="https://rubyinstaller.org/downloads/archives/">这个页面</a>，选择 rubyinstaller-devkit-2.7.6-1 下载X64或X86版本。<br />
-如果能访问网站但下载不动文件，可以使用 <strong>wget</strong> 下载文件。这里提供我输入的命令——</p>
-<pre><code class="language-bash">wget https://github.com/oneclick/rubyinstaller2/releases/download/RubyInstaller-2.7.6-1/rubyinstaller-devkit-2.7.6-1-x64.exe
-</code></pre>
-<p>如果以上两个链接打不开，可以前往<a href="https://www.ruby-lang.org/zh_cn/downloads/">ruby-lang</a>，点击文中的<a href="https://rubyinstaller.cn/">rubyinstaller.cn</a>。同样，前往下载页面，点击进入文中的<a href="https://mirror.sjtu.edu.cn/github-release/oneclick/rubyinstaller2/releases/download/?mirror_intel_list">上海交通大学镜像服务-rubyinstaller2</a>下载ruby。</p>
-<p>下载后进行安装，在安装过程中不能更改软件安装路径否则会导致后续的 Jekyll 安装失败。（换句话说就是什么选项都不要动。）</p>
-<p>安装完成后，会自动弹出 cmd.exe如下图所示， 提示安装 MSYS2，它是用来编译 Ruby 本地包的。<br />
-<img src="/post-images/1696386774738.png" alt="" /><br />
-这里带你把坑一一踩完。<br />
-首先不要像图中这样输入，应该先输入1，再输入3，再出现提示就按回车键结束。至于2，输了也白输，就像这样——<br />
-<img src="/post-images/1696386989612.jpg" alt="" /><br />
-安装结束后，分别输入 ruby -v 和 gem -v 查看版本，确认安装完成。</p>
-<pre><code class="language-bash">ruby -v
-gem -v
-</code></pre>
-<p><img src="/post-images/1696392049479.png" alt="" /></p>
-<h2 id="-jekyll">二、安装 Jekyll</h2>
-<p>虽然目前 Jekyll 的版本已经到了 4 以上，但是还有很多问题(大坑)，会导致很多包的版本不匹配，Windows 7 用户就按照知乎博主的建议安装3.8.5，3.8.5是比较可靠的，如果你已经安装了其他版本，建议卸载，命令如下：</p>
-<pre><code class="language-bash">gem uninstall jekyll -v 你的版本
-</code></pre>
-<p>再安装3.8.5:</p>
-<pre><code class="language-bash">gem install jekyll -v 3.8.5
-</code></pre>
-<p><img src="/post-images/1696389455203.png" alt="" /><br />
-注意这里不要使用下面的命令安装——</p>
-<pre><code class="language-bash">gem install jekyll bundler
-</code></pre>
-<p>单独安装bundler这一步是必要的，可以用上面的格式，但安装jekyll千万不要用上面这个命令。<br />
-读者朋友可以试一下现在运行<code>jekyll serve</code>，会报错。<br />
-安装完jekyll后我们可以用<code>jekyll -v</code>检查一下是否出现相似的错误。</p>
-<p>注意这时我们还没安装 <strong>bundler</strong> 。</p>
-<p>接下来输入以下命令安装bundler。</p>
-<pre><code class="language-bash">gem install bundler
-</code></pre>
-<p>接着确认安装完成。</p>
-<pre><code class="language-bash">jekyll -v
-bundle -v
-</code></pre>
-<p><img src="/post-images/1696388449457.png" alt="" /></p>
-<h2 id="-bundle-config--ruby-">使用 bundle config 修改 Ruby 镜像源</h2>
-<p>Bundler 的 Gem 源代码镜像命令 (后面使用jekyll时会用到)</p>
-<pre><code class="language-bash">bundle config mirror.https://rubygems.org https://gems.ruby-china.org
-</code></pre>
-<p>这一步是“使用 bundle config 修改 Ruby 镜像源”。如果后面输入<code>bundle install</code>没报错，就不要输入上面的命令，<code>https://gems.ruby-china.org</code>很有可能连不上。</p>
-<p>如果修改了Ruby镜像源后连不上，不要输入以下命令——</p>
-<pre><code class="language-bash">bundle config --delete 'mirror.https://rubygems.org https://gems.ruby-china.org'
-</code></pre>
-<p>应该输入——</p>
-<pre><code class="language-bash">bundle config --delete mirror.https://rubygems.org https://gems.ruby-china.org
-</code></pre>
-<h2 id="jeklly">Jeklly，启动！</h2>
-<p>基本静态页面生成。这一步大部分人都不会出错。</p>
-<pre><code class="language-bash">jekyll new myblog
-cd myblog
-jekyll serve
-</code></pre>
-<p>Server address: http://127.0.0.1:4000<br />
-Server running&hellip; press ctrl-c to stop.<br />
-<img src="/post-images/1696390421989.png" alt="" /></p>
-<h3 id="bundlergemnotfound">出现&hellip;(Bundler::GemNotFound)问题解决方法</h3>
-<p>bundle install 一下。下载完以后 <strong>jekyll serve</strong> 就又能运行了。<br />
-<img src="/post-images/1696388442840.png" alt="" /></p>
-<h3 id="-you-have-already-activated-i18n-1141-but-your-gemfile-requires-i18n-095-gemloaderror-">出现 You have already activated i18n 1.14.1, but your Gemfile requires i18n 0.9.5. …(Gem::LoadError) 问题解决方法</h3>
-<p>Prepending <code>bundle exec</code> to your command may solve this.<br />
-输入<code>bundle exec jekyll serve</code>即可使用，通常第一次使用不会出现该提示。</p>
-<h2 id="jekyllramme">Jekyll主题Ramme</h2>
-<p>我们在测试前应查看 Gemfile 文件内容，这次我们先<code>jekyll -v</code>探探路。<br />
-<img src="/post-images/1696387432635.png" alt="" /><br />
-打开Gemfile文件。</p>
-<pre><code class="language-gemfile">source 'http://rubygems.org'
-
-gem 'github-pages'
-gem 'rouge'
-gem 'jekyll'
-gem 'jekyll-mentions'
-gem 'jekyll-feed'
-gem 'jekyll-sitemap'
-gem 'jekyll-gist'
-</code></pre>
-<p>输入<code> gem install github-pages</code>会安装github-pages、jekyll-sitemap和jekyll-gist。rouge、jekyll-mentions和jekyll-feed暂时安装不上。<br />
-以上步骤可做可不做，输入<code>bundle install</code>,接着输入<code>bundle exec jekyll serve</code>，浏览器打开<code>http://127.0.0.1:4000</code>，结束！</p>
-<pre><code>http://127.0.0.1:4000
-</code></pre>
-<p><img src="/post-images/1696391131415.png" alt="" /><br />
-在主题文件夹我们会发现新增了这几个文件/文件夹——</p>
-<pre><code>...\Ramme\.sass-cache&quot;
-...\Ramme\_site&quot;
-...\Ramme\Gemfile.lock&quot;
-</code></pre>
-<h2 id="heading">总结</h2>
-<p>Jekyll安装和使用过程中，我们会遇到各种各样的问题，有些可以按照网上的教程解决，有些需要我们打开思路另辟蹊径。<br />
-这里举几个例子：</p>
-<h3 id="gem-uninstall---allerror--while-executing-gem--gemdependencyremovalexception-uninstallation-aborted-due-to-dependent-gems">运行gem uninstall &ndash;all提示：ERROR:  While executing gem &hellip; (Gem::DependencyRemovalException) Uninstallation aborted due to dependent gem(s)</h3>
-<p>运行 gem cleanup 后依然出现：ERROR:  While executing gem &hellip; (Gem::DependencyRemovalException) Uninstallation aborted due to dependent gem(s)</p>
-<blockquote>
-<p>你遇到的问题是尝试卸载一个或多个 gem 时，系统发现这些 gem 正在被其他 gem 依赖，因此无法卸载。这种情况通常在尝试卸载一个被其他 gem 直接或间接依赖的 gem 时出现。</p>
-</blockquote>
-<p>这段话划掉……单个gem问题请对症下药，此路不通。</p>
-<p><strong>PS</strong>：<code>gem list --details</code> 这将会列出所有的gem，并且会显示它们的版本、作者、安装路径等详细信息。</p>
-<h3 id="error--could-not-find-a-valid-gem-jekyll--385-in-any-repository">ERROR:  Could not find a valid gem &lsquo;jekyll&rsquo; (= 3.8.5) in any repository</h3>
-<p>出现该错误有可能是你<strong>删除了gem sources内容</strong>导致的，当然也可能不是。视具体情况而定。<br />
-1、<strong>检查 Gem 源</strong>：首先，检查你的 gem 源是否正确。你可以使用以下命令查看当前的 gem 源：</p>
-<pre><code class="language-bash">gem sources
-</code></pre>
-<p>默认情况下，你可能会看到一个名为 &lsquo;<a href="https://rubygems.org/'">https://rubygems.org/'</a> 的源。这是 Ruby Gems 的主要源。如果需要添加其他的源，你可以使用以下命令：</p>
-<pre><code class="language-bash">gem source -a &lt;新的源地址&gt;
-</code></pre>
-<p>2、<strong>更新 Ruby 和 Gem</strong>：如果你的 Ruby 或 Gem 的版本过旧，可能会导致一些兼容性问题。你可以通过以下命令更新 Ruby 和 Gem：</p>
-<pre><code class="language-bash"># 更新 Ruby  
-sudo apt-get install ruby-full  
-  
-# 更新 Gem  
-gem update --system
-</code></pre>
-<p>3、<strong>尝试指定版本号</strong>：如果上述方法都不行，你可以尝试指定 &lsquo;jekyll&rsquo; gem 的版本号进行安装。例如，如果你知道一个特定版本的 &lsquo;jekyll&rsquo; 是可用的，你可以使用以下命令安装：</p>
-<pre><code class="language-bash">gem install jekyll --version &quot;=&lt;版本号&gt;&quot;
-</code></pre>
-<h3 id="gem-source--a-httpsrubygemsorgerror-fetching-httpsrubygemsorg-timed-out-httpsrubygemsorgspecs48gz">gem source -a <a href="https://rubygems.org">https://rubygems.org</a>提示Error fetching <a href="https://rubygems.org">https://rubygems.org</a>: timed out (<a href="https://rubygems.org/specs.4.8.gz">https://rubygems.org/specs.4.8.gz</a>)</h3>
-<p>1、<strong>清除 Gem 缓存</strong>：有时候，Gem 缓存可能会导致问题。你可以试着清除缓存然后再次尝试。在命令行中输入以下命令：</p>
-<pre><code class="language-bash">gem cleanup
-</code></pre>
-<p>2、<strong>更换 Gem 源</strong>：如果以上方法都不行，你还可以尝试更换 Gem 源。有许多其他的 Ruby Gem 源可供选择，比如 Ruby China 的源：</p>
-<pre><code class="language-bash">gem source -r https://rubygems.org  
-gem source -a https://gems.ruby-china.com/
-</code></pre>
-<h3 id="gem-source--r-httpsrubygemsorg-source-httpsrubygemsorg-not-present-in-cache">gem source -r <a href="https://rubygems.org">https://rubygems.org</a> 提示source <a href="https://rubygems.org">https://rubygems.org</a> not present in cache</h3>
-<p>当你尝试使用 <code>gem source -r https://rubygems.org</code> 命令来从缓存中移除一个源时，如果系统提示你 &ldquo;source <a href="https://rubygems.org">https://rubygems.org</a> not present in cache&rdquo;，那就意味着你的缓存中并没有这个源的数据。<br />
-如果你不一定要使用 <a href="https://rubygems.org">https://rubygems.org</a> 这个源，你可以尝试更换其他的源，比如使用 Ruby China 的源。</p>
-<h3 id="jekyllolderbundler">Jekyll提示使用了older的bundler版本</h3>
-<p>不用考虑——</p>
-<pre><code>gem uninstall bundler -v 你的版本
-gem install bundler -v 要求的版本
-</code></pre>
-<p><code>gem update bundler</code> 即可。</p>
-<h3 id="error--while-executing-gem--gemremotefetcherunknownhosterror">提示ERROR:  While executing gem &hellip; (Gem::RemoteFetcher::UnknownHostError)</h3>
-<pre><code>timed out (https://gems.ruby-china.com/quick/Marshal.4.8/bundler-2.4.20.gems pec.rz)
-</code></pre>
-<p>这是上一个问题安装特定版本bundler时出现的。不需要尝试更换源，<strong>update</strong>即可。<br />
-<strong>一个没试过的方法（不用试）——</strong><br />
-手动下载并安装：如果以上方法都无法解决问题，你可以尝试手动下载Marshal gem的压缩包，然后解压并安装。在终端中执行以下命令：</p>
-<pre><code class="language-bash"># 下载Marshal gem的压缩包  
-# 将URL替换为实际的下载地址  
-wget https://gems.ruby-china.com/quick/Marshal.4.8/bundler-2.4.20.gemspec.rz  
-  
-# 解压压缩包  
-unzip bundler-2.4.20.gemspec.rz  
-  
-# 安装Marshal gem  
-gem install bundler-2.4.20/*.gemspec --no-document
-</code></pre>
-<h3 id="bundle-installfetching-source-index-from--retrying-fetcher-due-to-error-24-bundlerhttperror-could-not-fetch-specs-from--due-to-underlying-error-timed-out-">bundle install显示Fetching source index from … Retrying fetcher due to error (2/4): Bundler::HTTPError Could not fetch specs from … due to underlying error &lt;timed out …</h3>
-<p>通常跟网络连接和Rubygems 服务器没多大关系，请检查jekyll serve时是否报告jekyll版本旧了，比如原先该主题Jekyll 3.8.5 即可，这会提示要Jekyll 3.9.3。<br />
-如果一直不行请从Ruby开始重新操作。</p>
-<h2 id="heading-1">三、卸载一切</h2>
-<h3 id="jekyll">卸载Jekyll</h3>
-<p>通常我们输入以下命令卸载Jekyll——</p>
-<pre><code class="language-bash">gem uninstall jekyll -v &lt;jekyll version&gt;
-</code></pre>
-<p>提示我们</p>
-<pre><code class="language-bash">ERROR:  While executing gem ... (Gem::DependencyRemovalException)
-    Uninstallation aborted due to dependent gem(s)
-</code></pre>
-<p>这个错误表明至少有一个或多个 gem 依赖于 Jekyll，因此系统不允许你卸载它。<br />
-为了解决这个问题，你可以采取以下步骤：</p>
-<ol>
-<li><strong>查找依赖 Jekyll 的 gem</strong></li>
-</ol>
-<p>你可以使用以下命令来查找哪些 gem 依赖于 Jekyll：</p>
-<pre><code class="language-bash">gem dependency jekyll
-</code></pre>
-<p>这会列出所有直接依赖于 Jekyll 的 gem。<br />
-2. <strong>考虑卸载依赖的 gem</strong></p>
-<p>如果你确定不再需要那些依赖于 Jekyll 的 gem，你可以尝试先卸载它们，然后再卸载 Jekyll。例如，如果 <code>some_gem</code> 依赖于 Jekyll，你可以这样操作：</p>
-<pre><code class="language-bash">gem uninstall some_gem
-</code></pre>
-<ol start="3">
-<li>使用 &ndash;ignore-dependencies 选项</li>
-</ol>
-<p>如果你确定要卸载 Jekyll，并且不关心其他 gem 是否还能正常工作，你可以使用 <code>--ignore-dependencies</code> 选项来强制卸载它：</p>
-<pre><code class="language-bash">gem uninstall jekyll --ignore-dependencies
-</code></pre>
-<h3 id="gem">卸载所有gem包</h3>
-<p>要卸载所有gem包，你可以使用Ruby的包管理器gem提供的命令来完成。以下是一些步骤来卸载所有gem包：</p>
-<ol>
-<li>使用 <code>gem list</code> 命令来列出所有已安装的gem包。这将显示所有已安装的gem包及其版本号。像这样——</li>
-</ol>
-<pre><code class="language-bash">gem list
-activesupport (7.0.8)
-addressable (2.8.5)
-base64 (0.1.1)
-benchmark (default: 0.1.0)
-bigdecimal (default: 2.0.0)
-bundler (default: 2.1.4)
-cgi (default: 0.1.0.1)
-coffee-script (2.4.1)
-coffee-script-source (1.11.1)
-colorator (1.1.0)
-commonmarker (0.23.10)
-concurrent-ruby (1.2.2)
-csv (default: 3.1.2)
-date (default: 3.0.3)
-dbm (default: 1.1.0)
-delegate (default: 0.1.0)
-did_you_mean (default: 1.4.0)
-dnsruby (1.70.0)
-em-websocket (0.5.3)
-etc (default: 1.1.0)
-ethon (0.16.0)
-eventmachine (1.2.7 x64-mingw32)
-execjs (2.9.1)
-faraday (2.7.11)
-faraday-net_http (3.0.2)
-fcntl (default: 1.0.0)
-ffi (1.16.2 x64-mingw32)
-fiddle (default: 1.0.0)
-fileutils (default: 1.4.1)
-forwardable (default: 1.3.1)
-forwardable-extended (2.6.0)
-gdbm (default: 2.1.0)
-gemoji (3.0.1)
-getoptlong (default: 0.1.0)
-github-pages (228)
-github-pages-health-check (1.17.9)
-google-protobuf (3.24.3 x64-mingw32)
-html-pipeline (2.14.3)
-http_parser.rb (0.8.0)
-i18n (1.14.1)
-io-console (default: 0.5.6)
-ipaddr (default: 1.2.2)
-irb (default: 1.2.6)
-jekyll-avatar (0.7.0)
-jekyll-coffeescript (1.1.1)
-jekyll-commonmark (1.4.0)
-jekyll-commonmark-ghpages (0.4.0)
-jekyll-default-layout (0.1.4)
-jekyll-feed (0.17.0, 0.15.1)
-jekyll-gist (1.5.0)
-jekyll-github-metadata (2.13.0)
-jekyll-include-cache (0.2.1)
-jekyll-mentions (1.6.0)
-jekyll-optional-front-matter (0.3.2)
-jekyll-paginate (1.1.0)
-jekyll-readme-index (0.3.0)
-jekyll-redirect-from (0.16.0)
-jekyll-relative-links (0.6.1)
-jekyll-remote-theme (0.4.3)
-jekyll-sass-converter (1.5.2)
-jekyll-seo-tag (2.8.0)
-jekyll-sitemap (1.4.0)
-jekyll-swiss (1.0.0)
-jekyll-theme-architect (0.2.0)
-jekyll-theme-cayman (0.2.0)
-jekyll-theme-dinky (0.2.0)
-jekyll-theme-hacker (0.2.0)
-jekyll-theme-leap-day (0.2.0)
-jekyll-theme-merlot (0.2.0)
-jekyll-theme-midnight (0.2.0)
-jekyll-theme-minimal (0.2.0)
-jekyll-theme-modernist (0.2.0)
-jekyll-theme-primer (0.6.0)
-jekyll-theme-slate (0.2.0)
-jekyll-theme-tactile (0.2.0)
-jekyll-theme-time-machine (0.2.0)
-jekyll-titles-from-headings (0.5.3)
-jekyll-watch (2.2.1)
-jemoji (0.12.0)
-json (default: 2.3.0)
-kramdown (2.4.0, 2.3.2)
-kramdown-parser-gfm (1.1.0)
-liquid (4.0.4)
-listen (3.8.0)
-logger (default: 1.4.2)
-matrix (default: 0.2.0)
-mercenary (0.3.6)
-minima (2.5.1)
-minitest (5.13.0)
-mutex_m (default: 0.1.0)
-net-pop (default: 0.1.0)
-net-smtp (default: 0.1.0)
-net-telnet (0.2.0)
-nokogiri (1.15.4 x64-mingw32)
-observer (default: 0.1.0)
-octokit (4.25.1)
-open3 (default: 0.1.0)
-openssl (default: 2.1.3)
-ostruct (default: 0.2.0)
-pathutil (0.16.2)
-power_assert (1.1.7)
-prime (default: 0.1.1)
-pstore (default: 0.1.0)
-psych (default: 3.1.0)
-public_suffix (5.0.3, 4.0.7)
-racc (default: 1.4.16)
-rake (13.0.1)
-rb-fsevent (0.11.2)
-rb-inotify (0.10.1)
-rdoc (default: 6.2.1.1)
-readline (default: 0.0.2)
-reline (default: 0.1.5)
-rexml (default: 3.2.3.1)
-rouge (3.30.0, 3.26.0)
-rss (default: 0.2.8)
-ruby2_keywords (0.0.5)
-rubyzip (2.3.2)
-safe_yaml (1.0.5)
-sass (3.7.4)
-sass-listen (4.0.0)
-sawyer (0.9.2)
-sdbm (default: 1.0.0)
-simpleidn (0.2.1)
-singleton (default: 0.1.0)
-stringio (default: 0.1.0)
-strscan (default: 1.0.3)
-terminal-table (3.0.2, 1.8.0)
-test-unit (3.3.4)
-thread_safe (0.3.6)
-timeout (default: 0.1.0)
-tracer (default: 0.1.0)
-typhoeus (1.4.0)
-tzinfo (2.0.6)
-tzinfo-data (1.2023.3)
-unf (0.1.4)
-unf_ext (0.0.8.2 x64-mingw32)
-unicode-display_width (2.5.0, 1.8.0)
-uri (default: 0.10.0)
-wdm (0.1.1)
-webrick (1.8.1, default: 1.6.1)
-xmlrpc (0.3.0)
-yaml (default: 0.1.0)
-zlib (default: 1.1.0)
-</code></pre>
-<ol start="2">
-<li>要卸载所有gem包，你可以使用gem uninstall命令，并跟上每个gem包的名称和版本号。例如，如果你想要卸载名为gem-name的gem包，可以使用以下命令：</li>
-</ol>
-<pre><code class="language-bash">gem uninstall gem-name -v versionNumber
-</code></pre>
-<ol start="3">
-<li>重复上述步骤，为每个gem包执行gem uninstall命令，直到你卸载了所有不需要的gem包。</li>
-<li>在卸载所有gem包后，你还可以使用gem cleanup命令来清理无用的gem文件。这将删除所有不再需要的gem文件，以释放磁盘空间。</li>
-</ol>
-<pre><code class="language-bash">gem cleanup
-</code></pre>
-<p>我们换种思路卸载所有gem包。<strong>有两种方法可以实现这个目标。</strong></p>
-<p><strong>第一种方法：</strong></p>
-<pre><code class="language-bash">ruby -e &quot;gem_list = `gem list --no-versions`.split($/).drop(1); gem_list.each { |gem| `gem uninstall -aIx #{gem}` }&quot;
-</code></pre>
-<p>这段代码首先会获取所有已安装的gem包的列表，然后遍历这个列表，对每个gem包执行卸载操作。</p>
-<p><strong>第二种方法：</strong><br />
-如果你的RubyGems版本大于等于2.1.0，你可以使用以下命令：</p>
-<pre><code class="language-bash">gem uninstall -aIx
-</code></pre>
-<p>这个命令会卸载所有版本的gem包，忽略依赖项，并包含可执行文件。<br />
-示例：</p>
-<pre><code class="language-bash">Administrator@AUTOBVT-Q90417J MINGW64 /e/Ramme (master)
-$ gem uninstall -aIx
-Successfully uninstalled activesupport-7.0.8
-Successfully uninstalled addressable-2.8.5
-Successfully uninstalled base64-0.1.1
-Successfully uninstalled coffee-script-2.4.1
-Successfully uninstalled coffee-script-source-1.11.1
-Successfully uninstalled colorator-1.1.0
-Removing commonmarker
-Successfully uninstalled commonmarker-0.23.10
-Successfully uninstalled concurrent-ruby-1.2.2
-Successfully uninstalled dnsruby-1.70.0
-Successfully uninstalled em-websocket-0.5.3
-Successfully uninstalled ethon-0.16.0
-Successfully uninstalled eventmachine-1.2.7-x64-mingw32
-Successfully uninstalled execjs-2.9.1
-Successfully uninstalled faraday-2.7.11
-Successfully uninstalled faraday-net_http-3.0.2
-Successfully uninstalled ffi-1.16.2-x64-mingw32
-Successfully uninstalled forwardable-extended-2.6.0
-Removing gemoji
-Successfully uninstalled gemoji-3.0.1
-Removing github-pages
-Successfully uninstalled github-pages-228
-Successfully uninstalled github-pages-health-check-1.17.9
-Successfully uninstalled google-protobuf-3.24.3-x64-mingw32
-Successfully uninstalled html-pipeline-2.14.3
-Successfully uninstalled http_parser.rb-0.8.0
-Successfully uninstalled i18n-1.14.1
-Successfully uninstalled jekyll-avatar-0.7.0
-Successfully uninstalled jekyll-coffeescript-1.1.1
-Successfully uninstalled jekyll-commonmark-1.4.0
-Successfully uninstalled jekyll-commonmark-ghpages-0.4.0
-Successfully uninstalled jekyll-default-layout-0.1.4
-Successfully uninstalled jekyll-feed-0.17.0
-Successfully uninstalled jekyll-feed-0.15.1
-Successfully uninstalled jekyll-gist-1.5.0
-Successfully uninstalled jekyll-github-metadata-2.13.0
-Successfully uninstalled jekyll-include-cache-0.2.1
-Successfully uninstalled jekyll-mentions-1.6.0
-Successfully uninstalled jekyll-optional-front-matter-0.3.2
-Successfully uninstalled jekyll-paginate-1.1.0
-Successfully uninstalled jekyll-readme-index-0.3.0
-Successfully uninstalled jekyll-redirect-from-0.16.0
-Successfully uninstalled jekyll-relative-links-0.6.1
-Successfully uninstalled jekyll-remote-theme-0.4.3
-Successfully uninstalled jekyll-sass-converter-1.5.2
-Successfully uninstalled jekyll-seo-tag-2.8.0
-Successfully uninstalled jekyll-sitemap-1.4.0
-Successfully uninstalled jekyll-swiss-1.0.0
-Successfully uninstalled jekyll-theme-architect-0.2.0
-Successfully uninstalled jekyll-theme-cayman-0.2.0
-Successfully uninstalled jekyll-theme-dinky-0.2.0
-Successfully uninstalled jekyll-theme-hacker-0.2.0
-Successfully uninstalled jekyll-theme-leap-day-0.2.0
-Successfully uninstalled jekyll-theme-merlot-0.2.0
-Successfully uninstalled jekyll-theme-midnight-0.2.0
-Successfully uninstalled jekyll-theme-minimal-0.2.0
-Successfully uninstalled jekyll-theme-modernist-0.2.0
-Successfully uninstalled jekyll-theme-primer-0.6.0
-Successfully uninstalled jekyll-theme-slate-0.2.0
-Successfully uninstalled jekyll-theme-tactile-0.2.0
-Successfully uninstalled jekyll-theme-time-machine-0.2.0
-Successfully uninstalled jekyll-titles-from-headings-0.5.3
-Successfully uninstalled jekyll-watch-2.2.1
-Successfully uninstalled jemoji-0.12.0
-Successfully uninstalled kramdown-2.4.0
-Removing kramdown
-Successfully uninstalled kramdown-2.3.2
-Successfully uninstalled kramdown-parser-gfm-1.1.0
-Successfully uninstalled liquid-4.0.4
-Removing listen
-Successfully uninstalled listen-3.8.0
-Successfully uninstalled mercenary-0.3.6
-Successfully uninstalled minima-2.5.1
-Successfully uninstalled minitest-5.13.0
-Successfully uninstalled net-telnet-0.2.0
-Removing nokogiri
-Successfully uninstalled nokogiri-1.15.4-x64-mingw32
-Successfully uninstalled octokit-4.25.1
-Successfully uninstalled pathutil-0.16.2
-Successfully uninstalled power_assert-1.1.7
-Successfully uninstalled public_suffix-5.0.3
-Successfully uninstalled public_suffix-4.0.7
-Removing rake
-Successfully uninstalled rake-13.0.1
-Successfully uninstalled rb-fsevent-0.11.2
-Successfully uninstalled rb-inotify-0.10.1
-Successfully uninstalled rouge-3.30.0
-Removing rougify
-Successfully uninstalled rouge-3.26.0
-Successfully uninstalled ruby2_keywords-0.0.5
-Successfully uninstalled rubyzip-2.3.2
-Removing safe_yaml
-Successfully uninstalled safe_yaml-1.0.5
-Removing sass
-Removing sass-convert
-Removing scss
-Successfully uninstalled sass-3.7.4
-Successfully uninstalled sass-listen-4.0.0
-Successfully uninstalled sawyer-0.9.2
-Successfully uninstalled simpleidn-0.2.1
-Successfully uninstalled terminal-table-3.0.2
-Successfully uninstalled terminal-table-1.8.0
-Successfully uninstalled test-unit-3.3.4
-Successfully uninstalled thread_safe-0.3.6
-Successfully uninstalled typhoeus-1.4.0
-Successfully uninstalled tzinfo-2.0.6
-Successfully uninstalled tzinfo-data-1.2023.3
-Successfully uninstalled unf-0.1.4
-Successfully uninstalled unf_ext-0.0.8.2-x64-mingw32
-Successfully uninstalled unicode-display_width-2.5.0
-Successfully uninstalled unicode-display_width-1.8.0
-Successfully uninstalled wdm-0.1.1
-Successfully uninstalled webrick-1.8.1
-Successfully uninstalled xmlrpc-0.3.0
-INFO:  Uninstalled all gems in C:/Ruby27-x64/lib/ruby/gems/2.7.0
-</code></pre>
-<p>如果你的RubyGems版本小于2.1.0，你需要使用类似下面的脚本：</p>
-<pre><code class="language-bash">for i in `gem list --no-versions`; do gem uninstall -aIx $i; done
-</code></pre>
-<p>这段代码同样会遍历所有已安装的gem包，并对每个gem包执行卸载操作。</p>
-<p>请注意，这些操作会卸载你系统上安装的所有gem包，包括那些可能对你的系统或项目至关重要的包。在执行这些操作之前，请确保你了解卸载这些gem包可能带来的影响，并确保你有恢复这些gem包的方法（例如，通过备份或重新安装它们）。此外，这些命令只会卸载你通过gem安装的gem包，如果你使用其他方式（如RVM、rbenv或其他包管理器）安装的gem包，你可能需要使用相应的方法来卸载它们。</p>
-<p>鉴于gem包如此之多，如果你需要快速卸载多个gem包，请阅读以下内容——</p>
-<h4 id="sublime-text-">Sublime Text 如何删除所有括号内内容</h4>
-<p>Sublime Text 并没有直接提供一键删除所有括号内内容的功能。但你可以使用正则表达式（Regex）配合查找和替换（Find and Replace）功能来实现这个目标。</p>
-<ol>
-<li>使用 Ctrl + H 打开查找和替换面板。</li>
-<li>在 &ldquo;Find&rdquo; 框中，输入以下的正则表达式：<code>\([^)]*\)</code>。这个正则表达式会匹配任何在圆括号 () 中的内容。如果你想要匹配方括号 [] 或大括号 {} 中的内容，你可以相应地修改这个正则表达式。</li>
-</ol>
-<pre><code class="language-bash">\([^)]*\)
-</code></pre>
-<ol start="3">
-<li>点击 &ldquo;Replace All&rdquo; 按钮，Sublime Text 就会删除所有匹配到的括号内的内容。</li>
-</ol>
-<h3 id="gembundler">卸载gem和bundler</h3>
-<p>Ruby自带gem环境，因此当你卸载Ruby时，gem也会被一并卸载。这是因为gem是Ruby的一部分，它们共同构成了Ruby的运行环境。所以，如果你需要重新安装gem，通常需要在重新安装Ruby之后进行。</p>
-<p>当你卸载Ruby时，Bundler通常也会被卸载，因为Bundler是一个Ruby gem，它依赖于Ruby的运行环境。Bundler用于管理Ruby项目的依赖关系，它是Ruby生态系统中的一个关键组件，但它是作为gem安装的，因此与Ruby本身紧密相关。</p>
-<p>卸载Ruby后检查gem和bundler。</p>
-<pre><code class="language-bash">$ gem -v
-bash: gem: command not found
-
-$ bundler -v
-bash: bundler: command not found
-
-</code></pre>
-<h2 id="end"><strong>END!</strong></h2>
-<h2 id="heading-2">参考</h2>
-<p><a href="https://zhuanlan.zhihu.com/p/139567128">配置Jekyll博客本地开发环境(Windows)</a><br />
-<a href="https://blog.csdn.net/weixin_34161029/article/details/91498266">win7下搭建Jekyll写作环境</a><br />
-<a href="https://www.jianshu.com/p/c70dc6d3af14">jekyll s出现&hellip;(Bundler::GemNotFound)问题解决方法-2018-10-05</a><br />
-<a href="https://www.jianshu.com/p/e1fb80102120">刘月林 | 使用 bundle config 修改 Ruby 镜像源</a><br />
-<a href="https://jamstackthemes.dev/theme/jekyll-ramme/">Ramme - Theme Info</a><br />
-<a href="https://blog.csdn.net/u012675539/article/details/43734055">Jekyll 安装、使用方法与卸载</a><br />
-<a href="https://yiyan.baidu.com/">文心一言</a></p>
-<h2 id="heading-3">扩展阅读</h2>
-<p><a href="https://cloud.tencent.com/developer/ask/sof/101984785">如何卸载使用<code> </code>bundle install`安装的所有gem-腾讯云开发者社区</a><br />
-<a href="https://jamstackthemes.dev/ssg/">Static Site Generators - Jamstack Themes</a></p>
-</span></div>
-                        </div>
-                        
-                        <div class="post-container">
-                            <p class="post-title">
-                                <a href="/post/ru-he-shi-yong-sublime-text-4-da-jian-cc-yu-yan-kai-fa-huan-jing/">如何使用Sublime Text 4搭建 C/C++ 语言开发环境</a>
-                            </p>
-                            <p class="post-meta">
-                                <span class="date meta-item">Posted at&nbsp;2023-08-29</span>
-                                
-                                
-                                <span class="meta-item">
-                                    <i class="fa fa-comment-o"></i>
-                                    <span>&nbsp;</span>
-                                    <a href="/post/ru-he-shi-yong-sublime-text-4-da-jian-cc-yu-yan-kai-fa-huan-jing/#comments">Comments</a>
-                                </span>
-                                
-                                
-                                
-                                
-                                
-                                <span class="meta-item">
-                                    <i class="fa fa-tag"></i>
-                                    <span>&nbsp;</span>
-                                    
-                                    <a class="a-tag" href="/tag/technology/" title="Technology">Technology</a>
-                                    <span>&nbsp;</span>
-                                    
-                                </span>
-                                
-                            </p>
-                            
-                            
-
-                            <div class="post-abstract" v-pre><span class="post-summary-fallback" data-truncate="160" style="visibility: hidden;" v-pre><p>刚刚安装的 Sublime Text 无法自行具备运行 C、C++ 代码的能力，需要我们手动对其进行设置。</p>
-<h2 id="gcc-">配置GCC 编译环境</h2>
-<p>开始设置前，我们需要初始化好 GCC 编译环境。打开命令行窗口，输入<code>gcc -v</code>，如果输出GCC的具体版本等信息，表明当前系统以成功配置了 GCC 编译环境。（如图所示）<br />
-<img src="/post-images/1693321719332.png" alt="" /><br />
-如果未配置GCC 编译环境，可阅读<a href="https://zhuanlan.zhihu.com/p/76613134">MinGW-w64安装教程——著名C/C++编译器GCC的Windows版本</a>进行安装。<br />
-<img src="/post-images/1693322931715.png" alt="" /></p>
-<blockquote>
-<p>MinGW-W64 Online Installer:<br />
-<a href="https://sourceforge.net/projects/mingw-w64/">sourceforge.net/project…</a> 下载 mingw-get-setup.exe<br />
-MinGW Installation Manager → Basic Setup → 勾选 &ldquo;mingw32-base&rdquo; &amp; &ldquo;mingw32-gcc-g++&rdquo; → Installation → Apply Changes</p>
-<p>MinGW 离线安装:<br />
-<a href="https://sourceforge.net/projects/mingw-w64/">sourceforge.net/project…</a><br />
-选择 MinGW-W64 GCC-8.1.0 的 x86_64-win32-seh<br />
-下载后文件: &ldquo;x86_64-8.1.0-release-win32-seh-rt_v6-rev0.7z&rdquo;<br />
-解压再配置环境变量</p>
-</blockquote>
-<p><img src="/post-images/1693322948313.png" alt="" /><br />
-注意选择以下其中一个下载，不要下载MinGW-W64 Online Installer。</p>
-<ul>
-<li>x86_64-posix-sjlj</li>
-<li>x86_64-posix-seh</li>
-<li>x86_64-win32-sjlj</li>
-<li><a href="https://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/mingw-builds/8.1.0/threads-win32/seh/x86_64-8.1.0-release-win32-seh-rt_v6-rev0.7z">x86_64-win32-seh</a></li>
-</ul>
-<blockquote>
-<p>sjlj，seh的区别：</p>
-<ul>
-<li>sjlj 全称是 SetJump / LongJump，前者设还原点，后者跳到还原点。可用于 32 位或者 64 位系统。</li>
-<li>seh（Structured Exception Handling，结构化异常处理）是 Borland 公司的，微软买了其专利使用权，它利用了 FS 段寄存器，将还原点压入栈，收到异常时再弹出。相较而言，sjlj 是 C 标准库就有的东西，seh 在 2014 年前是有专利的，从性能上说 seh 比 sjlj 快。只用于64位系统。</li>
-</ul>
-<p>【x86_64 64位】<br />
-1、seh 是新发明的，而 sjlj 则是古老的。只用于64位系统。<br />
-2、seh 性能比较好，但不支持 32位。 sjlj 稳定性好，支持 32位和64位。</p>
-<p>因此，x86_64 系统架构的推荐使用 seh 的异常处理模型。</p>
-</blockquote>
-<blockquote>
-<p>posix 和 win32 的区别是指编译器使用的线程模型。posix 是一种 UNIX API 标准，而 win32 是 Windows 的 API 标准。这两者之间有一些区别，例如在 mingw-w64 中，使用 posix 线程将启用 C++11/C11 多线程功能，并使 libgcc 依赖于 libwinpthreads。而使用 win32 线程则不会启用 C++11 多线程功能。</p>
-<p>如果在 Windows 下开发 Linux 应用程序，则选择 posix；如果开发 Windows 平台下的应用程序，就需要选择 Win32。<br />
-这个你自己选择吧，你偏向于原生的C标准就选posix，面向Windows编程就选win32，如果你还是选择困难的话，毕竟我们最常用的还是Windows，选win32也没什么问题。</p>
-</blockquote>
-<p>运行MinGW-W64-install.exe会安装失败。<br />
-<img src="/post-images/1693322904391.png" alt="" /></p>
-<p>下载 x86_64-win32-seh 的7z文件后解压。<br />
-添加环境变量，变量路径替换为解压路径。<br />
-环境变量内容如下：</p>
-<pre><code class="language-cmd">- 变量名 变量值
-- C_INCLUDEDE_PATH C:\MinGW\include
-- LIBRARY_PATH C:\MinGW\lib
-- Path C:\MinGW\bin
-</code></pre>
-<h2 id="-sublime-text-gcc">配置 Sublime Text 编辑器（GCC）</h2>
-<p>在已安装好 GCC 编译器的基础上，接下来开始正式配置 Sublime Text 编辑器。</p>
-<p>在菜单栏中依次点击“Tools -&gt; Build System -&gt; New Build System”，由此即可在 Sublime Text 打开一个临时文件，如下所示：<br />
-<img src="/post-images/1693323400390.png" alt="" /><br />
-删除其所有内容，并将如下内容完整地复制到该文件中：</p>
-<pre><code class="language-sublime-build">{
-    &quot;cmd&quot;: [&quot;gcc&quot;,&quot;${file}&quot;,&quot;-o&quot;, &quot;${file_path}/${file_base_name}&quot;],
-    &quot;file_regex&quot;:&quot;^(..[^:]*):([0-9]+):?([0-9]+)?:? (.*)$&quot;,
-    &quot;working_dir&quot;:&quot;${file_path}&quot;,
-    &quot;selector&quot;: &quot;source.c&quot;,
-    &quot;encoding&quot;:&quot;cp936&quot;,
-    &quot;variants&quot;:
-    [
-        {
-            &quot;name&quot;: &quot;C_Run&quot;,
-            &quot;cmd&quot;: [&quot;cmd&quot;,&quot;/c&quot;, &quot;gcc&quot;, &quot;${file}&quot;, &quot;-o&quot;, &quot;${file_path}/${file_base_name}&quot;,&quot;&amp;&amp;&quot;, &quot;cmd&quot;, &quot;/c&quot;,&quot;${file_path}/${file_base_name}&quot;]
-        },
-        {
-            &quot;name&quot;:&quot;C_RunInCommand&quot;,
-            &quot;cmd&quot;: [&quot;cmd&quot;,&quot;/c&quot;, &quot;gcc&quot;, &quot;${file}&quot;,&quot;-o&quot;,&quot;${file_path}/${file_base_name}&quot;, &quot;&amp;&amp;&quot;,&quot;start&quot;, &quot;cmd&quot;, &quot;/c&quot;,&quot;${file_path}/${file_base_name} &amp; pause&quot;]
-         }
-    ]
-}
-</code></pre>
-<p>按住Ctrl + S保存上述文件，并将文件取名为 <strong>gcc.sublime-build</strong> ，点击保存。</p>
-<p>重新打开 Sublime Text，并依次在菜单栏中选择“Tools -&gt; Build System”， 在该选项中就可以看到上一步创建好的 gcc_sublime-build 的文件名 gcc。<br />
-<img src="/post-images/1693323580971.png" alt="" /><br />
-通过勾选 gcc 编译选项，我们就可以直接在 Sublime Text 运行写好的 C 语言程序。<br />
-编写一个 Hellow Word 程序， 选择“Tools -&gt; Build With&hellip;”选项（Ctrl+Shift+B ）编译运行。<br />
-<img src="/post-images/1693323866566.png" alt="" /><br />
-这里有 gcc、gcc-C_Run 和 gcc-RunInCommand 3 个选项，其中 gcc 用于编译程序（读者可自行查看执行结果），gcc-C_Run 用于在 Sublime Text 内部调用 GCC 编译器并显示程序的执行结果，gcc_RunInCommand 用于在命令行窗口中借助 gcc 指令运行该程序并输出执行结果。</p>
-<p><strong>同样</strong>，如果想搭建 C++ 开发环境，只需再建立一个 <strong>g++.sublime-build</strong> 配置文件，并将如下内容拷贝到该文件中：</p>
-<pre><code class="language-sublime-build">{
-    &quot;cmd&quot;: [&quot;g++&quot;,&quot;-Wall&quot;, &quot;${file}&quot;, &quot;-o&quot;, &quot;${file_path}/${file_base_name}&quot;],
-    &quot;file_regex&quot;: &quot;^(..[^:]*):([0-9]+):?([0-9]+)?:? (.*)$&quot;,
-    &quot;working_dir&quot;: &quot;${file_path}&quot;,
-    &quot;selector&quot;: &quot;source.c, source.c++&quot;,
-    &quot;encoding&quot;:&quot;cp936&quot;,
-    &quot;variants&quot;:
-    [
-        {
-            &quot;name&quot;: &quot;C++_Run&quot;,
-            &quot;cmd&quot;: [&quot;cmd&quot;, &quot;/c&quot;, &quot;g++&quot;, &quot;-Wall&quot;,&quot;${file}&quot;, &quot;-o&quot;, &quot;${file_path}/${file_base_name}&quot;, &quot;&amp;&amp;&quot;, &quot;cmd&quot;, &quot;/c&quot;, &quot;${file_path}/${file_base_name}&quot;]
-        },  
-        {
-            &quot;name&quot;: &quot;C++_RunInCommand&quot;,
-            &quot;cmd&quot;: [&quot;cmd&quot;, &quot;/c&quot;, &quot;g++&quot;, &quot;-Wall&quot;,&quot;${file}&quot;, &quot;-o&quot;, &quot;${file_path}/${file_base_name}&quot;, &quot;&amp;&amp;&quot;, &quot;start&quot;, &quot;cmd&quot;, &quot;/c&quot;, &quot;${file_path}/${file_base_name} &amp; echo.&amp;pause&quot;]
-        }
-    ]
-}
-</code></pre>
-<h2 id="tcc-">配置TCC 编译环境</h2>
-<p>Tiny C Compiler（简称TCC, 或Tiny CC）是一个超小、超快的标准C语言编译器。<br />
-<a href="https://www.bellard.org/tcc/">TCC Official Website</a> <a href="http://download.savannah.gnu.org/releases/tinycc/">Download Link</a><br />
-Windows 用户请下载 tcc-0.9.27-win64-bin.zip ，将下载好的文件，解压到某一文件夹即可。<br />
-在系统环境变量中双击Path，点击新建，添加tcc文件夹路径。<br />
-命令行窗口输入<code>tcc</code>检查是否配置完成。</p>
-<pre><code class="language-cmd">C:\Users\Administrator&gt;tcc
-Tiny C Compiler 0.9.27 - Copyright (C) 2001-2006 Fabrice Bellard
-Usage: tcc [options...] [-o outfile] [-c] infile(s)...
-       tcc [options...] -run infile [arguments...]
-General options:
-  -c          compile only - generate an object file
-  -o outfile  set output filename
-  -run        run compiled source
-  -fflag      set or reset (with 'no-' prefix) 'flag' (see tcc -hh)
-  -Wwarning   set or reset (with 'no-' prefix) 'warning' (see tcc -hh)
-  -w          disable all warnings
-  -v -vv      show version, show search paths or loaded files
-  -h -hh      show this, show more help
-  -bench      show compilation statistics
-  -           use stdin pipe as infile
-  @listfile   read arguments from listfile
-Preprocessor options:
-  -Idir       add include path 'dir'
-  -Dsym[=val] define 'sym' with value 'val'
-  -Usym       undefine 'sym'
-  -E          preprocess only
-Linker options:
-  -Ldir       add library path 'dir'
-  -llib       link with dynamic or static library 'lib'
-  -r          generate (relocatable) object file
-  -shared     generate a shared library/dll
-  -rdynamic   export all global symbols to dynamic linker
-  -soname     set name for shared library to be used at runtime
-  -Wl,-opt[=val]  set linker option (see tcc -hh)
-Debugger options:
-  -g          generate runtime debug info
-  -b          compile with built-in memory and bounds checker (implies -g)
-  -bt N       show N callers in stack traces
-Misc. options:
-  -x[c|a|n]   specify type of the next infile
-  -nostdinc   do not use standard system include paths
-  -nostdlib   do not link with standard crt and libraries
-  -Bdir       set tcc's private include/library dir
-  -MD         generate dependency file for make
-  -MF file    specify dependency file name
-  -m32/64     defer to i386/x86_64 cross compiler
-Tools:
-  create library  : tcc -ar [rcsv] lib.a files
-  create def file : tcc -impdef lib.dll [-v] [-o lib.def]
-</code></pre>
-<h3 id="heading">使用方法</h3>
-<p>方法1. 打开命令行，转到源代码目录，输入： tcc 源代码文件名 即可。<br />
-此时，会在文件夹内生成.exe文件，双击即可运行。<br />
-方法2. 此方法为常用方法<br />
-打开命令行，转到源代码目录，输入： tcc -run 源代码文件名。</p>
-<h2 id="-sublime-text-tcc">配置 Sublime Text 编辑器（TCC)</h2>
-<p>在已安装好 GCC 编译器的基础上，接下来开始正式配置 Sublime Text 编辑器。</p>
-<p>在菜单栏中依次点击“Tools -&gt; Build System -&gt; New Build System”，由此即可在 Sublime Text 打开一个临时文件。<br />
-删除其所有内容，并将如下内容完整地复制到该文件中：</p>
-<pre><code class="language-sublime-build">{
-    &quot;file_regex&quot;: &quot;^(..[^:]*):([0-9]+):?([0-9]+)?:? (.*)$&quot;,
-    &quot;working_dir&quot;: &quot;${file_path}&quot;,
-    &quot;selector&quot;: &quot;source.c&quot;,
-    &quot;encoding&quot;: &quot;gbk&quot;,
-
-    &quot;linux&quot;:    {&quot;shell_cmd&quot;: &quot;tcc -o ${file_path}/${file_base_name} ${file}&quot;},
-    &quot;osx&quot;:      {&quot;shell_cmd&quot;: &quot;tcc -o ${file_path}/${file_base_name} ${file}&quot;},
-    &quot;windows&quot;:  {&quot;shell_cmd&quot;: &quot;tcc -o ${file_path}/${file_base_name}.exe ${file}&quot;},
-
-    &quot;variants&quot;: [
-        {
-            &quot;name&quot;: &quot;Run&quot;,
-            &quot;linux&quot;:    {&quot;shell_cmd&quot;: &quot;tcc -run ${file}&quot;},
-            &quot;osx&quot;:      {&quot;shell_cmd&quot;: &quot;tcc -run ${file}&quot;},
-            &quot;windows&quot;:  {&quot;cmd&quot;: [&quot;tcc&quot;, &quot;-run&quot;, &quot;${file}&quot;]},
-        },
-        {
-            &quot;name&quot;: &quot;Run(CMD)&quot;,
-            &quot;linux&quot;: {
-                &quot;shell_cmd&quot;: &quot;gnome-terminal -e 'bash -c \&quot;echo tcc -run ${file};echo;time tcc -run \\\&quot;${file}\\\&quot;;echo ;echo Press any key to exit...;read -n 1;exit;\&quot;'&quot;
-            },
-            &quot;windows&quot;: {
-                // &quot;shell_cmd&quot;: &quot;git-bash -c \&quot;echo tcc -run ${file_name};echo;time winpty tcc -run ${file_name};echo;echo Press any key to exit...;read -n 1;exit;\&quot;&quot;,
-                &quot;cmd&quot;: [
-                    &quot;cmd&quot;, &quot;/c&quot;,
-                    &quot;start&quot;, &quot;cmd&quot;, &quot;/c&quot;, &quot;tcc -run ${file} &amp;echo.&amp;pause&quot;
-                ],
-            },
-            &quot;osx&quot;: {}
-        }
-    ]
-}
-</code></pre>
-<h2 id="heading-1">解决中文乱码</h2>
-<p><code>ConvertToUTF8: Reload With Encoding</code>解决的是 Sublime Text 显示的编码问题，不能解决编译生成打开的cmd窗口文字乱码问题。<br />
-应该在保存程序文件前先<code>File</code>→<code>Set File Encoding To</code>→<code>GBK</code>或<code>BIG5</code>。</p>
-<h2 id="heading-2">参考</h2>
-<p><a href="https://zhuanlan.zhihu.com/p/76613134">MinGW-w64安装教程——著名C/C++编译器GCC的Windows版本</a><br />
-<a href="https://blog.csdn.net/qq_41905795/article/details/113623038">如何使用Sublime Text3搭建C语言开发环境_sublime c语言_LOVE_SCENARIO的博客</a><br />
-<a href="https://www.cnblogs.com/chuqianyu/p/15792207.html">Sublime Text运行C和C++程序 - 楚千羽</a><br />
-<a href="https://www.cnblogs.com/hcs1923049636/p/15098172.html">【cpp 开发工具】MingGW 各版本区别及安装说明 - isanthree</a><br />
-<a href="https://blog.negoces.top/posts/f1d8b9f4">Windows 下 MinGW 的选择与安装 - NEGOCES</a><br />
-<a href="https://blog.csdn.net/BjarneCpp/article/details/131614026">MingW-W64-builds那么多版本，他们的区别是什么呢？_Ha-Ha-Interesting的博客</a><br />
-<a href="https://www.jianshu.com/p/be47dc9d526c">Sublime Text 配置C语言开发环境 - 简书</a><br />
-<a href="https://blog.csdn.net/Cuixinyang19_/article/details/83514424">TCC(Tiny C Compiler)安装及使用方法-CSDN博客</a></p>
-<h2 id="heading-3">推荐</h2>
-<p><a href="https://zhuanlan.zhihu.com/p/586687010">【全网最新、最详细】如何使用 Sublime Text 4 优雅地写C++？ - 知乎</a></p>
 </span></div>
                         </div>
                         

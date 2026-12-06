@@ -159,6 +159,798 @@
                         
                         <div class="post-container">
                             <p class="post-title">
+                                <a href="/post/pei-zhi-jekyll-bo-ke-ben-di-kai-fa-huan-jing-windows-7/">配置Jekyll博客本地开发环境(Windows 7)</a>
+                            </p>
+                            <p class="post-meta">
+                                <span class="date meta-item">Posted at&nbsp;2023-10-04</span>
+                                
+                                
+                                <span class="meta-item">
+                                    <i class="fa fa-comment-o"></i>
+                                    <span>&nbsp;</span>
+                                    <a href="/post/pei-zhi-jekyll-bo-ke-ben-di-kai-fa-huan-jing-windows-7/#comments">Comments</a>
+                                </span>
+                                
+                                
+                                
+                                
+                                
+                                <span class="meta-item">
+                                    <i class="fa fa-tag"></i>
+                                    <span>&nbsp;</span>
+                                    
+                                    <a class="a-tag" href="/tag/technology/" title="Technology">Technology</a>
+                                    <span>&nbsp;</span>
+                                    
+                                </span>
+                                
+                            </p>
+                            
+                            
+
+                            <div class="post-abstract" v-pre><span class="post-summary-fallback" data-truncate="160" style="visibility: hidden;" v-pre><p>本教程主要基于<a href="https://zhuanlan.zhihu.com/p/139567128">配置Jekyll博客本地开发环境(Windows)</a>和<a href="https://blog.csdn.net/weixin_34161029/article/details/91498266">win7下搭建Jekyll写作环境</a>，以我自己的方式尝试搭建，把过程和遇到的困难总结一下。<br />
+相信各位读者在阅读本文后，在Windows 7上能更快地配置好Jekyll博客本地开发环境。</p>
+<h2 id="-ruby">一、安装 Ruby</h2>
+<p>在 <strong>Windows</strong> 上运行 <strong>Jekyll</strong> 需要先安装 <strong>Ruby</strong>。在<a href="https:/rubyinstaller.org/downloads/">Ruby 官网</a>中我们可以看到官网推荐的版本。<br />
+使用 Windows 7 的读者 <strong>不要</strong> 安装 <strong>官网推荐的版本</strong>，点击图中的Achieve进入<a href="https://rubyinstaller.org/downloads/archives/">这个页面</a>，选择 rubyinstaller-devkit-2.7.6-1 下载X64或X86版本。<br />
+如果能访问网站但下载不动文件，可以使用 <strong>wget</strong> 下载文件。这里提供我输入的命令——</p>
+<pre><code class="language-bash">wget https://github.com/oneclick/rubyinstaller2/releases/download/RubyInstaller-2.7.6-1/rubyinstaller-devkit-2.7.6-1-x64.exe
+</code></pre>
+<p>如果以上两个链接打不开，可以前往<a href="https://www.ruby-lang.org/zh_cn/downloads/">ruby-lang</a>，点击文中的<a href="https://rubyinstaller.cn/">rubyinstaller.cn</a>。同样，前往下载页面，点击进入文中的<a href="https://mirror.sjtu.edu.cn/github-release/oneclick/rubyinstaller2/releases/download/?mirror_intel_list">上海交通大学镜像服务-rubyinstaller2</a>下载ruby。</p>
+<p>下载后进行安装，在安装过程中不能更改软件安装路径否则会导致后续的 Jekyll 安装失败。（换句话说就是什么选项都不要动。）</p>
+<p>安装完成后，会自动弹出 cmd.exe如下图所示， 提示安装 MSYS2，它是用来编译 Ruby 本地包的。<br />
+<img src="/post-images/1696386774738.png" alt="" /><br />
+这里带你把坑一一踩完。<br />
+首先不要像图中这样输入，应该先输入1，再输入3，再出现提示就按回车键结束。至于2，输了也白输，就像这样——<br />
+<img src="/post-images/1696386989612.jpg" alt="" /><br />
+安装结束后，分别输入 ruby -v 和 gem -v 查看版本，确认安装完成。</p>
+<pre><code class="language-bash">ruby -v
+gem -v
+</code></pre>
+<p><img src="/post-images/1696392049479.png" alt="" /></p>
+<h2 id="-jekyll">二、安装 Jekyll</h2>
+<p>虽然目前 Jekyll 的版本已经到了 4 以上，但是还有很多问题(大坑)，会导致很多包的版本不匹配，Windows 7 用户就按照知乎博主的建议安装3.8.5，3.8.5是比较可靠的，如果你已经安装了其他版本，建议卸载，命令如下：</p>
+<pre><code class="language-bash">gem uninstall jekyll -v 你的版本
+</code></pre>
+<p>再安装3.8.5:</p>
+<pre><code class="language-bash">gem install jekyll -v 3.8.5
+</code></pre>
+<p><img src="/post-images/1696389455203.png" alt="" /><br />
+注意这里不要使用下面的命令安装——</p>
+<pre><code class="language-bash">gem install jekyll bundler
+</code></pre>
+<p>单独安装bundler这一步是必要的，可以用上面的格式，但安装jekyll千万不要用上面这个命令。<br />
+读者朋友可以试一下现在运行<code>jekyll serve</code>，会报错。<br />
+安装完jekyll后我们可以用<code>jekyll -v</code>检查一下是否出现相似的错误。</p>
+<p>注意这时我们还没安装 <strong>bundler</strong> 。</p>
+<p>接下来输入以下命令安装bundler。</p>
+<pre><code class="language-bash">gem install bundler
+</code></pre>
+<p>接着确认安装完成。</p>
+<pre><code class="language-bash">jekyll -v
+bundle -v
+</code></pre>
+<p><img src="/post-images/1696388449457.png" alt="" /></p>
+<h2 id="-bundle-config--ruby-">使用 bundle config 修改 Ruby 镜像源</h2>
+<p>Bundler 的 Gem 源代码镜像命令 (后面使用jekyll时会用到)</p>
+<pre><code class="language-bash">bundle config mirror.https://rubygems.org https://gems.ruby-china.org
+</code></pre>
+<p>这一步是“使用 bundle config 修改 Ruby 镜像源”。如果后面输入<code>bundle install</code>没报错，就不要输入上面的命令，<code>https://gems.ruby-china.org</code>很有可能连不上。</p>
+<p>如果修改了Ruby镜像源后连不上，不要输入以下命令——</p>
+<pre><code class="language-bash">bundle config --delete 'mirror.https://rubygems.org https://gems.ruby-china.org'
+</code></pre>
+<p>应该输入——</p>
+<pre><code class="language-bash">bundle config --delete mirror.https://rubygems.org https://gems.ruby-china.org
+</code></pre>
+<h2 id="jeklly">Jeklly，启动！</h2>
+<p>基本静态页面生成。这一步大部分人都不会出错。</p>
+<pre><code class="language-bash">jekyll new myblog
+cd myblog
+jekyll serve
+</code></pre>
+<p>Server address: http://127.0.0.1:4000<br />
+Server running&hellip; press ctrl-c to stop.<br />
+<img src="/post-images/1696390421989.png" alt="" /></p>
+<h3 id="bundlergemnotfound">出现&hellip;(Bundler::GemNotFound)问题解决方法</h3>
+<p>bundle install 一下。下载完以后 <strong>jekyll serve</strong> 就又能运行了。<br />
+<img src="/post-images/1696388442840.png" alt="" /></p>
+<h3 id="-you-have-already-activated-i18n-1141-but-your-gemfile-requires-i18n-095-gemloaderror-">出现 You have already activated i18n 1.14.1, but your Gemfile requires i18n 0.9.5. …(Gem::LoadError) 问题解决方法</h3>
+<p>Prepending <code>bundle exec</code> to your command may solve this.<br />
+输入<code>bundle exec jekyll serve</code>即可使用，通常第一次使用不会出现该提示。</p>
+<h2 id="jekyllramme">Jekyll主题Ramme</h2>
+<p>我们在测试前应查看 Gemfile 文件内容，这次我们先<code>jekyll -v</code>探探路。<br />
+<img src="/post-images/1696387432635.png" alt="" /><br />
+打开Gemfile文件。</p>
+<pre><code class="language-gemfile">source 'http://rubygems.org'
+
+gem 'github-pages'
+gem 'rouge'
+gem 'jekyll'
+gem 'jekyll-mentions'
+gem 'jekyll-feed'
+gem 'jekyll-sitemap'
+gem 'jekyll-gist'
+</code></pre>
+<p>输入<code> gem install github-pages</code>会安装github-pages、jekyll-sitemap和jekyll-gist。rouge、jekyll-mentions和jekyll-feed暂时安装不上。<br />
+以上步骤可做可不做，输入<code>bundle install</code>,接着输入<code>bundle exec jekyll serve</code>，浏览器打开<code>http://127.0.0.1:4000</code>，结束！</p>
+<pre><code>http://127.0.0.1:4000
+</code></pre>
+<p><img src="/post-images/1696391131415.png" alt="" /><br />
+在主题文件夹我们会发现新增了这几个文件/文件夹——</p>
+<pre><code>...\Ramme\.sass-cache&quot;
+...\Ramme\_site&quot;
+...\Ramme\Gemfile.lock&quot;
+</code></pre>
+<h2 id="heading">总结</h2>
+<p>Jekyll安装和使用过程中，我们会遇到各种各样的问题，有些可以按照网上的教程解决，有些需要我们打开思路另辟蹊径。<br />
+这里举几个例子：</p>
+<h3 id="gem-uninstall---allerror--while-executing-gem--gemdependencyremovalexception-uninstallation-aborted-due-to-dependent-gems">运行gem uninstall &ndash;all提示：ERROR:  While executing gem &hellip; (Gem::DependencyRemovalException) Uninstallation aborted due to dependent gem(s)</h3>
+<p>运行 gem cleanup 后依然出现：ERROR:  While executing gem &hellip; (Gem::DependencyRemovalException) Uninstallation aborted due to dependent gem(s)</p>
+<blockquote>
+<p>你遇到的问题是尝试卸载一个或多个 gem 时，系统发现这些 gem 正在被其他 gem 依赖，因此无法卸载。这种情况通常在尝试卸载一个被其他 gem 直接或间接依赖的 gem 时出现。</p>
+</blockquote>
+<p>这段话划掉……单个gem问题请对症下药，此路不通。</p>
+<p><strong>PS</strong>：<code>gem list --details</code> 这将会列出所有的gem，并且会显示它们的版本、作者、安装路径等详细信息。</p>
+<h3 id="error--could-not-find-a-valid-gem-jekyll--385-in-any-repository">ERROR:  Could not find a valid gem &lsquo;jekyll&rsquo; (= 3.8.5) in any repository</h3>
+<p>出现该错误有可能是你<strong>删除了gem sources内容</strong>导致的，当然也可能不是。视具体情况而定。<br />
+1、<strong>检查 Gem 源</strong>：首先，检查你的 gem 源是否正确。你可以使用以下命令查看当前的 gem 源：</p>
+<pre><code class="language-bash">gem sources
+</code></pre>
+<p>默认情况下，你可能会看到一个名为 &lsquo;<a href="https://rubygems.org/'">https://rubygems.org/'</a> 的源。这是 Ruby Gems 的主要源。如果需要添加其他的源，你可以使用以下命令：</p>
+<pre><code class="language-bash">gem source -a &lt;新的源地址&gt;
+</code></pre>
+<p>2、<strong>更新 Ruby 和 Gem</strong>：如果你的 Ruby 或 Gem 的版本过旧，可能会导致一些兼容性问题。你可以通过以下命令更新 Ruby 和 Gem：</p>
+<pre><code class="language-bash"># 更新 Ruby  
+sudo apt-get install ruby-full  
+  
+# 更新 Gem  
+gem update --system
+</code></pre>
+<p>3、<strong>尝试指定版本号</strong>：如果上述方法都不行，你可以尝试指定 &lsquo;jekyll&rsquo; gem 的版本号进行安装。例如，如果你知道一个特定版本的 &lsquo;jekyll&rsquo; 是可用的，你可以使用以下命令安装：</p>
+<pre><code class="language-bash">gem install jekyll --version &quot;=&lt;版本号&gt;&quot;
+</code></pre>
+<h3 id="gem-source--a-httpsrubygemsorgerror-fetching-httpsrubygemsorg-timed-out-httpsrubygemsorgspecs48gz">gem source -a <a href="https://rubygems.org">https://rubygems.org</a>提示Error fetching <a href="https://rubygems.org">https://rubygems.org</a>: timed out (<a href="https://rubygems.org/specs.4.8.gz">https://rubygems.org/specs.4.8.gz</a>)</h3>
+<p>1、<strong>清除 Gem 缓存</strong>：有时候，Gem 缓存可能会导致问题。你可以试着清除缓存然后再次尝试。在命令行中输入以下命令：</p>
+<pre><code class="language-bash">gem cleanup
+</code></pre>
+<p>2、<strong>更换 Gem 源</strong>：如果以上方法都不行，你还可以尝试更换 Gem 源。有许多其他的 Ruby Gem 源可供选择，比如 Ruby China 的源：</p>
+<pre><code class="language-bash">gem source -r https://rubygems.org  
+gem source -a https://gems.ruby-china.com/
+</code></pre>
+<h3 id="gem-source--r-httpsrubygemsorg-source-httpsrubygemsorg-not-present-in-cache">gem source -r <a href="https://rubygems.org">https://rubygems.org</a> 提示source <a href="https://rubygems.org">https://rubygems.org</a> not present in cache</h3>
+<p>当你尝试使用 <code>gem source -r https://rubygems.org</code> 命令来从缓存中移除一个源时，如果系统提示你 &ldquo;source <a href="https://rubygems.org">https://rubygems.org</a> not present in cache&rdquo;，那就意味着你的缓存中并没有这个源的数据。<br />
+如果你不一定要使用 <a href="https://rubygems.org">https://rubygems.org</a> 这个源，你可以尝试更换其他的源，比如使用 Ruby China 的源。</p>
+<h3 id="jekyllolderbundler">Jekyll提示使用了older的bundler版本</h3>
+<p>不用考虑——</p>
+<pre><code>gem uninstall bundler -v 你的版本
+gem install bundler -v 要求的版本
+</code></pre>
+<p><code>gem update bundler</code> 即可。</p>
+<h3 id="error--while-executing-gem--gemremotefetcherunknownhosterror">提示ERROR:  While executing gem &hellip; (Gem::RemoteFetcher::UnknownHostError)</h3>
+<pre><code>timed out (https://gems.ruby-china.com/quick/Marshal.4.8/bundler-2.4.20.gems pec.rz)
+</code></pre>
+<p>这是上一个问题安装特定版本bundler时出现的。不需要尝试更换源，<strong>update</strong>即可。<br />
+<strong>一个没试过的方法（不用试）——</strong><br />
+手动下载并安装：如果以上方法都无法解决问题，你可以尝试手动下载Marshal gem的压缩包，然后解压并安装。在终端中执行以下命令：</p>
+<pre><code class="language-bash"># 下载Marshal gem的压缩包  
+# 将URL替换为实际的下载地址  
+wget https://gems.ruby-china.com/quick/Marshal.4.8/bundler-2.4.20.gemspec.rz  
+  
+# 解压压缩包  
+unzip bundler-2.4.20.gemspec.rz  
+  
+# 安装Marshal gem  
+gem install bundler-2.4.20/*.gemspec --no-document
+</code></pre>
+<h3 id="bundle-installfetching-source-index-from--retrying-fetcher-due-to-error-24-bundlerhttperror-could-not-fetch-specs-from--due-to-underlying-error-timed-out-">bundle install显示Fetching source index from … Retrying fetcher due to error (2/4): Bundler::HTTPError Could not fetch specs from … due to underlying error &lt;timed out …</h3>
+<p>通常跟网络连接和Rubygems 服务器没多大关系，请检查jekyll serve时是否报告jekyll版本旧了，比如原先该主题Jekyll 3.8.5 即可，这会提示要Jekyll 3.9.3。<br />
+如果一直不行请从Ruby开始重新操作。</p>
+<h2 id="heading-1">三、卸载一切</h2>
+<h3 id="jekyll">卸载Jekyll</h3>
+<p>通常我们输入以下命令卸载Jekyll——</p>
+<pre><code class="language-bash">gem uninstall jekyll -v &lt;jekyll version&gt;
+</code></pre>
+<p>提示我们</p>
+<pre><code class="language-bash">ERROR:  While executing gem ... (Gem::DependencyRemovalException)
+    Uninstallation aborted due to dependent gem(s)
+</code></pre>
+<p>这个错误表明至少有一个或多个 gem 依赖于 Jekyll，因此系统不允许你卸载它。<br />
+为了解决这个问题，你可以采取以下步骤：</p>
+<ol>
+<li><strong>查找依赖 Jekyll 的 gem</strong></li>
+</ol>
+<p>你可以使用以下命令来查找哪些 gem 依赖于 Jekyll：</p>
+<pre><code class="language-bash">gem dependency jekyll
+</code></pre>
+<p>这会列出所有直接依赖于 Jekyll 的 gem。<br />
+2. <strong>考虑卸载依赖的 gem</strong></p>
+<p>如果你确定不再需要那些依赖于 Jekyll 的 gem，你可以尝试先卸载它们，然后再卸载 Jekyll。例如，如果 <code>some_gem</code> 依赖于 Jekyll，你可以这样操作：</p>
+<pre><code class="language-bash">gem uninstall some_gem
+</code></pre>
+<ol start="3">
+<li>使用 &ndash;ignore-dependencies 选项</li>
+</ol>
+<p>如果你确定要卸载 Jekyll，并且不关心其他 gem 是否还能正常工作，你可以使用 <code>--ignore-dependencies</code> 选项来强制卸载它：</p>
+<pre><code class="language-bash">gem uninstall jekyll --ignore-dependencies
+</code></pre>
+<h3 id="gem">卸载所有gem包</h3>
+<p>要卸载所有gem包，你可以使用Ruby的包管理器gem提供的命令来完成。以下是一些步骤来卸载所有gem包：</p>
+<ol>
+<li>使用 <code>gem list</code> 命令来列出所有已安装的gem包。这将显示所有已安装的gem包及其版本号。像这样——</li>
+</ol>
+<pre><code class="language-bash">gem list
+activesupport (7.0.8)
+addressable (2.8.5)
+base64 (0.1.1)
+benchmark (default: 0.1.0)
+bigdecimal (default: 2.0.0)
+bundler (default: 2.1.4)
+cgi (default: 0.1.0.1)
+coffee-script (2.4.1)
+coffee-script-source (1.11.1)
+colorator (1.1.0)
+commonmarker (0.23.10)
+concurrent-ruby (1.2.2)
+csv (default: 3.1.2)
+date (default: 3.0.3)
+dbm (default: 1.1.0)
+delegate (default: 0.1.0)
+did_you_mean (default: 1.4.0)
+dnsruby (1.70.0)
+em-websocket (0.5.3)
+etc (default: 1.1.0)
+ethon (0.16.0)
+eventmachine (1.2.7 x64-mingw32)
+execjs (2.9.1)
+faraday (2.7.11)
+faraday-net_http (3.0.2)
+fcntl (default: 1.0.0)
+ffi (1.16.2 x64-mingw32)
+fiddle (default: 1.0.0)
+fileutils (default: 1.4.1)
+forwardable (default: 1.3.1)
+forwardable-extended (2.6.0)
+gdbm (default: 2.1.0)
+gemoji (3.0.1)
+getoptlong (default: 0.1.0)
+github-pages (228)
+github-pages-health-check (1.17.9)
+google-protobuf (3.24.3 x64-mingw32)
+html-pipeline (2.14.3)
+http_parser.rb (0.8.0)
+i18n (1.14.1)
+io-console (default: 0.5.6)
+ipaddr (default: 1.2.2)
+irb (default: 1.2.6)
+jekyll-avatar (0.7.0)
+jekyll-coffeescript (1.1.1)
+jekyll-commonmark (1.4.0)
+jekyll-commonmark-ghpages (0.4.0)
+jekyll-default-layout (0.1.4)
+jekyll-feed (0.17.0, 0.15.1)
+jekyll-gist (1.5.0)
+jekyll-github-metadata (2.13.0)
+jekyll-include-cache (0.2.1)
+jekyll-mentions (1.6.0)
+jekyll-optional-front-matter (0.3.2)
+jekyll-paginate (1.1.0)
+jekyll-readme-index (0.3.0)
+jekyll-redirect-from (0.16.0)
+jekyll-relative-links (0.6.1)
+jekyll-remote-theme (0.4.3)
+jekyll-sass-converter (1.5.2)
+jekyll-seo-tag (2.8.0)
+jekyll-sitemap (1.4.0)
+jekyll-swiss (1.0.0)
+jekyll-theme-architect (0.2.0)
+jekyll-theme-cayman (0.2.0)
+jekyll-theme-dinky (0.2.0)
+jekyll-theme-hacker (0.2.0)
+jekyll-theme-leap-day (0.2.0)
+jekyll-theme-merlot (0.2.0)
+jekyll-theme-midnight (0.2.0)
+jekyll-theme-minimal (0.2.0)
+jekyll-theme-modernist (0.2.0)
+jekyll-theme-primer (0.6.0)
+jekyll-theme-slate (0.2.0)
+jekyll-theme-tactile (0.2.0)
+jekyll-theme-time-machine (0.2.0)
+jekyll-titles-from-headings (0.5.3)
+jekyll-watch (2.2.1)
+jemoji (0.12.0)
+json (default: 2.3.0)
+kramdown (2.4.0, 2.3.2)
+kramdown-parser-gfm (1.1.0)
+liquid (4.0.4)
+listen (3.8.0)
+logger (default: 1.4.2)
+matrix (default: 0.2.0)
+mercenary (0.3.6)
+minima (2.5.1)
+minitest (5.13.0)
+mutex_m (default: 0.1.0)
+net-pop (default: 0.1.0)
+net-smtp (default: 0.1.0)
+net-telnet (0.2.0)
+nokogiri (1.15.4 x64-mingw32)
+observer (default: 0.1.0)
+octokit (4.25.1)
+open3 (default: 0.1.0)
+openssl (default: 2.1.3)
+ostruct (default: 0.2.0)
+pathutil (0.16.2)
+power_assert (1.1.7)
+prime (default: 0.1.1)
+pstore (default: 0.1.0)
+psych (default: 3.1.0)
+public_suffix (5.0.3, 4.0.7)
+racc (default: 1.4.16)
+rake (13.0.1)
+rb-fsevent (0.11.2)
+rb-inotify (0.10.1)
+rdoc (default: 6.2.1.1)
+readline (default: 0.0.2)
+reline (default: 0.1.5)
+rexml (default: 3.2.3.1)
+rouge (3.30.0, 3.26.0)
+rss (default: 0.2.8)
+ruby2_keywords (0.0.5)
+rubyzip (2.3.2)
+safe_yaml (1.0.5)
+sass (3.7.4)
+sass-listen (4.0.0)
+sawyer (0.9.2)
+sdbm (default: 1.0.0)
+simpleidn (0.2.1)
+singleton (default: 0.1.0)
+stringio (default: 0.1.0)
+strscan (default: 1.0.3)
+terminal-table (3.0.2, 1.8.0)
+test-unit (3.3.4)
+thread_safe (0.3.6)
+timeout (default: 0.1.0)
+tracer (default: 0.1.0)
+typhoeus (1.4.0)
+tzinfo (2.0.6)
+tzinfo-data (1.2023.3)
+unf (0.1.4)
+unf_ext (0.0.8.2 x64-mingw32)
+unicode-display_width (2.5.0, 1.8.0)
+uri (default: 0.10.0)
+wdm (0.1.1)
+webrick (1.8.1, default: 1.6.1)
+xmlrpc (0.3.0)
+yaml (default: 0.1.0)
+zlib (default: 1.1.0)
+</code></pre>
+<ol start="2">
+<li>要卸载所有gem包，你可以使用gem uninstall命令，并跟上每个gem包的名称和版本号。例如，如果你想要卸载名为gem-name的gem包，可以使用以下命令：</li>
+</ol>
+<pre><code class="language-bash">gem uninstall gem-name -v versionNumber
+</code></pre>
+<ol start="3">
+<li>重复上述步骤，为每个gem包执行gem uninstall命令，直到你卸载了所有不需要的gem包。</li>
+<li>在卸载所有gem包后，你还可以使用gem cleanup命令来清理无用的gem文件。这将删除所有不再需要的gem文件，以释放磁盘空间。</li>
+</ol>
+<pre><code class="language-bash">gem cleanup
+</code></pre>
+<p>我们换种思路卸载所有gem包。<strong>有两种方法可以实现这个目标。</strong></p>
+<p><strong>第一种方法：</strong></p>
+<pre><code class="language-bash">ruby -e &quot;gem_list = `gem list --no-versions`.split($/).drop(1); gem_list.each { |gem| `gem uninstall -aIx #{gem}` }&quot;
+</code></pre>
+<p>这段代码首先会获取所有已安装的gem包的列表，然后遍历这个列表，对每个gem包执行卸载操作。</p>
+<p><strong>第二种方法：</strong><br />
+如果你的RubyGems版本大于等于2.1.0，你可以使用以下命令：</p>
+<pre><code class="language-bash">gem uninstall -aIx
+</code></pre>
+<p>这个命令会卸载所有版本的gem包，忽略依赖项，并包含可执行文件。<br />
+示例：</p>
+<pre><code class="language-bash">Administrator@AUTOBVT-Q90417J MINGW64 /e/Ramme (master)
+$ gem uninstall -aIx
+Successfully uninstalled activesupport-7.0.8
+Successfully uninstalled addressable-2.8.5
+Successfully uninstalled base64-0.1.1
+Successfully uninstalled coffee-script-2.4.1
+Successfully uninstalled coffee-script-source-1.11.1
+Successfully uninstalled colorator-1.1.0
+Removing commonmarker
+Successfully uninstalled commonmarker-0.23.10
+Successfully uninstalled concurrent-ruby-1.2.2
+Successfully uninstalled dnsruby-1.70.0
+Successfully uninstalled em-websocket-0.5.3
+Successfully uninstalled ethon-0.16.0
+Successfully uninstalled eventmachine-1.2.7-x64-mingw32
+Successfully uninstalled execjs-2.9.1
+Successfully uninstalled faraday-2.7.11
+Successfully uninstalled faraday-net_http-3.0.2
+Successfully uninstalled ffi-1.16.2-x64-mingw32
+Successfully uninstalled forwardable-extended-2.6.0
+Removing gemoji
+Successfully uninstalled gemoji-3.0.1
+Removing github-pages
+Successfully uninstalled github-pages-228
+Successfully uninstalled github-pages-health-check-1.17.9
+Successfully uninstalled google-protobuf-3.24.3-x64-mingw32
+Successfully uninstalled html-pipeline-2.14.3
+Successfully uninstalled http_parser.rb-0.8.0
+Successfully uninstalled i18n-1.14.1
+Successfully uninstalled jekyll-avatar-0.7.0
+Successfully uninstalled jekyll-coffeescript-1.1.1
+Successfully uninstalled jekyll-commonmark-1.4.0
+Successfully uninstalled jekyll-commonmark-ghpages-0.4.0
+Successfully uninstalled jekyll-default-layout-0.1.4
+Successfully uninstalled jekyll-feed-0.17.0
+Successfully uninstalled jekyll-feed-0.15.1
+Successfully uninstalled jekyll-gist-1.5.0
+Successfully uninstalled jekyll-github-metadata-2.13.0
+Successfully uninstalled jekyll-include-cache-0.2.1
+Successfully uninstalled jekyll-mentions-1.6.0
+Successfully uninstalled jekyll-optional-front-matter-0.3.2
+Successfully uninstalled jekyll-paginate-1.1.0
+Successfully uninstalled jekyll-readme-index-0.3.0
+Successfully uninstalled jekyll-redirect-from-0.16.0
+Successfully uninstalled jekyll-relative-links-0.6.1
+Successfully uninstalled jekyll-remote-theme-0.4.3
+Successfully uninstalled jekyll-sass-converter-1.5.2
+Successfully uninstalled jekyll-seo-tag-2.8.0
+Successfully uninstalled jekyll-sitemap-1.4.0
+Successfully uninstalled jekyll-swiss-1.0.0
+Successfully uninstalled jekyll-theme-architect-0.2.0
+Successfully uninstalled jekyll-theme-cayman-0.2.0
+Successfully uninstalled jekyll-theme-dinky-0.2.0
+Successfully uninstalled jekyll-theme-hacker-0.2.0
+Successfully uninstalled jekyll-theme-leap-day-0.2.0
+Successfully uninstalled jekyll-theme-merlot-0.2.0
+Successfully uninstalled jekyll-theme-midnight-0.2.0
+Successfully uninstalled jekyll-theme-minimal-0.2.0
+Successfully uninstalled jekyll-theme-modernist-0.2.0
+Successfully uninstalled jekyll-theme-primer-0.6.0
+Successfully uninstalled jekyll-theme-slate-0.2.0
+Successfully uninstalled jekyll-theme-tactile-0.2.0
+Successfully uninstalled jekyll-theme-time-machine-0.2.0
+Successfully uninstalled jekyll-titles-from-headings-0.5.3
+Successfully uninstalled jekyll-watch-2.2.1
+Successfully uninstalled jemoji-0.12.0
+Successfully uninstalled kramdown-2.4.0
+Removing kramdown
+Successfully uninstalled kramdown-2.3.2
+Successfully uninstalled kramdown-parser-gfm-1.1.0
+Successfully uninstalled liquid-4.0.4
+Removing listen
+Successfully uninstalled listen-3.8.0
+Successfully uninstalled mercenary-0.3.6
+Successfully uninstalled minima-2.5.1
+Successfully uninstalled minitest-5.13.0
+Successfully uninstalled net-telnet-0.2.0
+Removing nokogiri
+Successfully uninstalled nokogiri-1.15.4-x64-mingw32
+Successfully uninstalled octokit-4.25.1
+Successfully uninstalled pathutil-0.16.2
+Successfully uninstalled power_assert-1.1.7
+Successfully uninstalled public_suffix-5.0.3
+Successfully uninstalled public_suffix-4.0.7
+Removing rake
+Successfully uninstalled rake-13.0.1
+Successfully uninstalled rb-fsevent-0.11.2
+Successfully uninstalled rb-inotify-0.10.1
+Successfully uninstalled rouge-3.30.0
+Removing rougify
+Successfully uninstalled rouge-3.26.0
+Successfully uninstalled ruby2_keywords-0.0.5
+Successfully uninstalled rubyzip-2.3.2
+Removing safe_yaml
+Successfully uninstalled safe_yaml-1.0.5
+Removing sass
+Removing sass-convert
+Removing scss
+Successfully uninstalled sass-3.7.4
+Successfully uninstalled sass-listen-4.0.0
+Successfully uninstalled sawyer-0.9.2
+Successfully uninstalled simpleidn-0.2.1
+Successfully uninstalled terminal-table-3.0.2
+Successfully uninstalled terminal-table-1.8.0
+Successfully uninstalled test-unit-3.3.4
+Successfully uninstalled thread_safe-0.3.6
+Successfully uninstalled typhoeus-1.4.0
+Successfully uninstalled tzinfo-2.0.6
+Successfully uninstalled tzinfo-data-1.2023.3
+Successfully uninstalled unf-0.1.4
+Successfully uninstalled unf_ext-0.0.8.2-x64-mingw32
+Successfully uninstalled unicode-display_width-2.5.0
+Successfully uninstalled unicode-display_width-1.8.0
+Successfully uninstalled wdm-0.1.1
+Successfully uninstalled webrick-1.8.1
+Successfully uninstalled xmlrpc-0.3.0
+INFO:  Uninstalled all gems in C:/Ruby27-x64/lib/ruby/gems/2.7.0
+</code></pre>
+<p>如果你的RubyGems版本小于2.1.0，你需要使用类似下面的脚本：</p>
+<pre><code class="language-bash">for i in `gem list --no-versions`; do gem uninstall -aIx $i; done
+</code></pre>
+<p>这段代码同样会遍历所有已安装的gem包，并对每个gem包执行卸载操作。</p>
+<p>请注意，这些操作会卸载你系统上安装的所有gem包，包括那些可能对你的系统或项目至关重要的包。在执行这些操作之前，请确保你了解卸载这些gem包可能带来的影响，并确保你有恢复这些gem包的方法（例如，通过备份或重新安装它们）。此外，这些命令只会卸载你通过gem安装的gem包，如果你使用其他方式（如RVM、rbenv或其他包管理器）安装的gem包，你可能需要使用相应的方法来卸载它们。</p>
+<p>鉴于gem包如此之多，如果你需要快速卸载多个gem包，请阅读以下内容——</p>
+<h4 id="sublime-text-">Sublime Text 如何删除所有括号内内容</h4>
+<p>Sublime Text 并没有直接提供一键删除所有括号内内容的功能。但你可以使用正则表达式（Regex）配合查找和替换（Find and Replace）功能来实现这个目标。</p>
+<ol>
+<li>使用 Ctrl + H 打开查找和替换面板。</li>
+<li>在 &ldquo;Find&rdquo; 框中，输入以下的正则表达式：<code>\([^)]*\)</code>。这个正则表达式会匹配任何在圆括号 () 中的内容。如果你想要匹配方括号 [] 或大括号 {} 中的内容，你可以相应地修改这个正则表达式。</li>
+</ol>
+<pre><code class="language-bash">\([^)]*\)
+</code></pre>
+<ol start="3">
+<li>点击 &ldquo;Replace All&rdquo; 按钮，Sublime Text 就会删除所有匹配到的括号内的内容。</li>
+</ol>
+<h3 id="gembundler">卸载gem和bundler</h3>
+<p>Ruby自带gem环境，因此当你卸载Ruby时，gem也会被一并卸载。这是因为gem是Ruby的一部分，它们共同构成了Ruby的运行环境。所以，如果你需要重新安装gem，通常需要在重新安装Ruby之后进行。</p>
+<p>当你卸载Ruby时，Bundler通常也会被卸载，因为Bundler是一个Ruby gem，它依赖于Ruby的运行环境。Bundler用于管理Ruby项目的依赖关系，它是Ruby生态系统中的一个关键组件，但它是作为gem安装的，因此与Ruby本身紧密相关。</p>
+<p>卸载Ruby后检查gem和bundler。</p>
+<pre><code class="language-bash">$ gem -v
+bash: gem: command not found
+
+$ bundler -v
+bash: bundler: command not found
+
+</code></pre>
+<h2 id="end"><strong>END!</strong></h2>
+<h2 id="heading-2">参考</h2>
+<p><a href="https://zhuanlan.zhihu.com/p/139567128">配置Jekyll博客本地开发环境(Windows)</a><br />
+<a href="https://blog.csdn.net/weixin_34161029/article/details/91498266">win7下搭建Jekyll写作环境</a><br />
+<a href="https://www.jianshu.com/p/c70dc6d3af14">jekyll s出现&hellip;(Bundler::GemNotFound)问题解决方法-2018-10-05</a><br />
+<a href="https://www.jianshu.com/p/e1fb80102120">刘月林 | 使用 bundle config 修改 Ruby 镜像源</a><br />
+<a href="https://jamstackthemes.dev/theme/jekyll-ramme/">Ramme - Theme Info</a><br />
+<a href="https://blog.csdn.net/u012675539/article/details/43734055">Jekyll 安装、使用方法与卸载</a><br />
+<a href="https://yiyan.baidu.com/">文心一言</a></p>
+<h2 id="heading-3">扩展阅读</h2>
+<p><a href="https://cloud.tencent.com/developer/ask/sof/101984785">如何卸载使用<code> </code>bundle install`安装的所有gem-腾讯云开发者社区</a><br />
+<a href="https://jamstackthemes.dev/ssg/">Static Site Generators - Jamstack Themes</a></p>
+</span></div>
+                        </div>
+                        
+                        <div class="post-container">
+                            <p class="post-title">
+                                <a href="/post/ru-he-shi-yong-sublime-text-4-da-jian-cc-yu-yan-kai-fa-huan-jing/">如何使用Sublime Text 4搭建 C/C++ 语言开发环境</a>
+                            </p>
+                            <p class="post-meta">
+                                <span class="date meta-item">Posted at&nbsp;2023-08-29</span>
+                                
+                                
+                                <span class="meta-item">
+                                    <i class="fa fa-comment-o"></i>
+                                    <span>&nbsp;</span>
+                                    <a href="/post/ru-he-shi-yong-sublime-text-4-da-jian-cc-yu-yan-kai-fa-huan-jing/#comments">Comments</a>
+                                </span>
+                                
+                                
+                                
+                                
+                                
+                                <span class="meta-item">
+                                    <i class="fa fa-tag"></i>
+                                    <span>&nbsp;</span>
+                                    
+                                    <a class="a-tag" href="/tag/technology/" title="Technology">Technology</a>
+                                    <span>&nbsp;</span>
+                                    
+                                </span>
+                                
+                            </p>
+                            
+                            
+
+                            <div class="post-abstract" v-pre><span class="post-summary-fallback" data-truncate="160" style="visibility: hidden;" v-pre><p>刚刚安装的 Sublime Text 无法自行具备运行 C、C++ 代码的能力，需要我们手动对其进行设置。</p>
+<h2 id="gcc-">配置GCC 编译环境</h2>
+<p>开始设置前，我们需要初始化好 GCC 编译环境。打开命令行窗口，输入<code>gcc -v</code>，如果输出GCC的具体版本等信息，表明当前系统以成功配置了 GCC 编译环境。（如图所示）<br />
+<img src="/post-images/1693321719332.png" alt="" /><br />
+如果未配置GCC 编译环境，可阅读<a href="https://zhuanlan.zhihu.com/p/76613134">MinGW-w64安装教程——著名C/C++编译器GCC的Windows版本</a>进行安装。<br />
+<img src="/post-images/1693322931715.png" alt="" /></p>
+<blockquote>
+<p>MinGW-W64 Online Installer:<br />
+<a href="https://sourceforge.net/projects/mingw-w64/">sourceforge.net/project…</a> 下载 mingw-get-setup.exe<br />
+MinGW Installation Manager → Basic Setup → 勾选 &ldquo;mingw32-base&rdquo; &amp; &ldquo;mingw32-gcc-g++&rdquo; → Installation → Apply Changes</p>
+<p>MinGW 离线安装:<br />
+<a href="https://sourceforge.net/projects/mingw-w64/">sourceforge.net/project…</a><br />
+选择 MinGW-W64 GCC-8.1.0 的 x86_64-win32-seh<br />
+下载后文件: &ldquo;x86_64-8.1.0-release-win32-seh-rt_v6-rev0.7z&rdquo;<br />
+解压再配置环境变量</p>
+</blockquote>
+<p><img src="/post-images/1693322948313.png" alt="" /><br />
+注意选择以下其中一个下载，不要下载MinGW-W64 Online Installer。</p>
+<ul>
+<li>x86_64-posix-sjlj</li>
+<li>x86_64-posix-seh</li>
+<li>x86_64-win32-sjlj</li>
+<li><a href="https://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/mingw-builds/8.1.0/threads-win32/seh/x86_64-8.1.0-release-win32-seh-rt_v6-rev0.7z">x86_64-win32-seh</a></li>
+</ul>
+<blockquote>
+<p>sjlj，seh的区别：</p>
+<ul>
+<li>sjlj 全称是 SetJump / LongJump，前者设还原点，后者跳到还原点。可用于 32 位或者 64 位系统。</li>
+<li>seh（Structured Exception Handling，结构化异常处理）是 Borland 公司的，微软买了其专利使用权，它利用了 FS 段寄存器，将还原点压入栈，收到异常时再弹出。相较而言，sjlj 是 C 标准库就有的东西，seh 在 2014 年前是有专利的，从性能上说 seh 比 sjlj 快。只用于64位系统。</li>
+</ul>
+<p>【x86_64 64位】<br />
+1、seh 是新发明的，而 sjlj 则是古老的。只用于64位系统。<br />
+2、seh 性能比较好，但不支持 32位。 sjlj 稳定性好，支持 32位和64位。</p>
+<p>因此，x86_64 系统架构的推荐使用 seh 的异常处理模型。</p>
+</blockquote>
+<blockquote>
+<p>posix 和 win32 的区别是指编译器使用的线程模型。posix 是一种 UNIX API 标准，而 win32 是 Windows 的 API 标准。这两者之间有一些区别，例如在 mingw-w64 中，使用 posix 线程将启用 C++11/C11 多线程功能，并使 libgcc 依赖于 libwinpthreads。而使用 win32 线程则不会启用 C++11 多线程功能。</p>
+<p>如果在 Windows 下开发 Linux 应用程序，则选择 posix；如果开发 Windows 平台下的应用程序，就需要选择 Win32。<br />
+这个你自己选择吧，你偏向于原生的C标准就选posix，面向Windows编程就选win32，如果你还是选择困难的话，毕竟我们最常用的还是Windows，选win32也没什么问题。</p>
+</blockquote>
+<p>运行MinGW-W64-install.exe会安装失败。<br />
+<img src="/post-images/1693322904391.png" alt="" /></p>
+<p>下载 x86_64-win32-seh 的7z文件后解压。<br />
+添加环境变量，变量路径替换为解压路径。<br />
+环境变量内容如下：</p>
+<pre><code class="language-cmd">- 变量名 变量值
+- C_INCLUDEDE_PATH C:\MinGW\include
+- LIBRARY_PATH C:\MinGW\lib
+- Path C:\MinGW\bin
+</code></pre>
+<h2 id="-sublime-text-gcc">配置 Sublime Text 编辑器（GCC）</h2>
+<p>在已安装好 GCC 编译器的基础上，接下来开始正式配置 Sublime Text 编辑器。</p>
+<p>在菜单栏中依次点击“Tools -&gt; Build System -&gt; New Build System”，由此即可在 Sublime Text 打开一个临时文件，如下所示：<br />
+<img src="/post-images/1693323400390.png" alt="" /><br />
+删除其所有内容，并将如下内容完整地复制到该文件中：</p>
+<pre><code class="language-sublime-build">{
+    &quot;cmd&quot;: [&quot;gcc&quot;,&quot;${file}&quot;,&quot;-o&quot;, &quot;${file_path}/${file_base_name}&quot;],
+    &quot;file_regex&quot;:&quot;^(..[^:]*):([0-9]+):?([0-9]+)?:? (.*)$&quot;,
+    &quot;working_dir&quot;:&quot;${file_path}&quot;,
+    &quot;selector&quot;: &quot;source.c&quot;,
+    &quot;encoding&quot;:&quot;cp936&quot;,
+    &quot;variants&quot;:
+    [
+        {
+            &quot;name&quot;: &quot;C_Run&quot;,
+            &quot;cmd&quot;: [&quot;cmd&quot;,&quot;/c&quot;, &quot;gcc&quot;, &quot;${file}&quot;, &quot;-o&quot;, &quot;${file_path}/${file_base_name}&quot;,&quot;&amp;&amp;&quot;, &quot;cmd&quot;, &quot;/c&quot;,&quot;${file_path}/${file_base_name}&quot;]
+        },
+        {
+            &quot;name&quot;:&quot;C_RunInCommand&quot;,
+            &quot;cmd&quot;: [&quot;cmd&quot;,&quot;/c&quot;, &quot;gcc&quot;, &quot;${file}&quot;,&quot;-o&quot;,&quot;${file_path}/${file_base_name}&quot;, &quot;&amp;&amp;&quot;,&quot;start&quot;, &quot;cmd&quot;, &quot;/c&quot;,&quot;${file_path}/${file_base_name} &amp; pause&quot;]
+         }
+    ]
+}
+</code></pre>
+<p>按住Ctrl + S保存上述文件，并将文件取名为 <strong>gcc.sublime-build</strong> ，点击保存。</p>
+<p>重新打开 Sublime Text，并依次在菜单栏中选择“Tools -&gt; Build System”， 在该选项中就可以看到上一步创建好的 gcc_sublime-build 的文件名 gcc。<br />
+<img src="/post-images/1693323580971.png" alt="" /><br />
+通过勾选 gcc 编译选项，我们就可以直接在 Sublime Text 运行写好的 C 语言程序。<br />
+编写一个 Hellow Word 程序， 选择“Tools -&gt; Build With&hellip;”选项（Ctrl+Shift+B ）编译运行。<br />
+<img src="/post-images/1693323866566.png" alt="" /><br />
+这里有 gcc、gcc-C_Run 和 gcc-RunInCommand 3 个选项，其中 gcc 用于编译程序（读者可自行查看执行结果），gcc-C_Run 用于在 Sublime Text 内部调用 GCC 编译器并显示程序的执行结果，gcc_RunInCommand 用于在命令行窗口中借助 gcc 指令运行该程序并输出执行结果。</p>
+<p><strong>同样</strong>，如果想搭建 C++ 开发环境，只需再建立一个 <strong>g++.sublime-build</strong> 配置文件，并将如下内容拷贝到该文件中：</p>
+<pre><code class="language-sublime-build">{
+    &quot;cmd&quot;: [&quot;g++&quot;,&quot;-Wall&quot;, &quot;${file}&quot;, &quot;-o&quot;, &quot;${file_path}/${file_base_name}&quot;],
+    &quot;file_regex&quot;: &quot;^(..[^:]*):([0-9]+):?([0-9]+)?:? (.*)$&quot;,
+    &quot;working_dir&quot;: &quot;${file_path}&quot;,
+    &quot;selector&quot;: &quot;source.c, source.c++&quot;,
+    &quot;encoding&quot;:&quot;cp936&quot;,
+    &quot;variants&quot;:
+    [
+        {
+            &quot;name&quot;: &quot;C++_Run&quot;,
+            &quot;cmd&quot;: [&quot;cmd&quot;, &quot;/c&quot;, &quot;g++&quot;, &quot;-Wall&quot;,&quot;${file}&quot;, &quot;-o&quot;, &quot;${file_path}/${file_base_name}&quot;, &quot;&amp;&amp;&quot;, &quot;cmd&quot;, &quot;/c&quot;, &quot;${file_path}/${file_base_name}&quot;]
+        },  
+        {
+            &quot;name&quot;: &quot;C++_RunInCommand&quot;,
+            &quot;cmd&quot;: [&quot;cmd&quot;, &quot;/c&quot;, &quot;g++&quot;, &quot;-Wall&quot;,&quot;${file}&quot;, &quot;-o&quot;, &quot;${file_path}/${file_base_name}&quot;, &quot;&amp;&amp;&quot;, &quot;start&quot;, &quot;cmd&quot;, &quot;/c&quot;, &quot;${file_path}/${file_base_name} &amp; echo.&amp;pause&quot;]
+        }
+    ]
+}
+</code></pre>
+<h2 id="tcc-">配置TCC 编译环境</h2>
+<p>Tiny C Compiler（简称TCC, 或Tiny CC）是一个超小、超快的标准C语言编译器。<br />
+<a href="https://www.bellard.org/tcc/">TCC Official Website</a> <a href="http://download.savannah.gnu.org/releases/tinycc/">Download Link</a><br />
+Windows 用户请下载 tcc-0.9.27-win64-bin.zip ，将下载好的文件，解压到某一文件夹即可。<br />
+在系统环境变量中双击Path，点击新建，添加tcc文件夹路径。<br />
+命令行窗口输入<code>tcc</code>检查是否配置完成。</p>
+<pre><code class="language-cmd">C:\Users\Administrator&gt;tcc
+Tiny C Compiler 0.9.27 - Copyright (C) 2001-2006 Fabrice Bellard
+Usage: tcc [options...] [-o outfile] [-c] infile(s)...
+       tcc [options...] -run infile [arguments...]
+General options:
+  -c          compile only - generate an object file
+  -o outfile  set output filename
+  -run        run compiled source
+  -fflag      set or reset (with 'no-' prefix) 'flag' (see tcc -hh)
+  -Wwarning   set or reset (with 'no-' prefix) 'warning' (see tcc -hh)
+  -w          disable all warnings
+  -v -vv      show version, show search paths or loaded files
+  -h -hh      show this, show more help
+  -bench      show compilation statistics
+  -           use stdin pipe as infile
+  @listfile   read arguments from listfile
+Preprocessor options:
+  -Idir       add include path 'dir'
+  -Dsym[=val] define 'sym' with value 'val'
+  -Usym       undefine 'sym'
+  -E          preprocess only
+Linker options:
+  -Ldir       add library path 'dir'
+  -llib       link with dynamic or static library 'lib'
+  -r          generate (relocatable) object file
+  -shared     generate a shared library/dll
+  -rdynamic   export all global symbols to dynamic linker
+  -soname     set name for shared library to be used at runtime
+  -Wl,-opt[=val]  set linker option (see tcc -hh)
+Debugger options:
+  -g          generate runtime debug info
+  -b          compile with built-in memory and bounds checker (implies -g)
+  -bt N       show N callers in stack traces
+Misc. options:
+  -x[c|a|n]   specify type of the next infile
+  -nostdinc   do not use standard system include paths
+  -nostdlib   do not link with standard crt and libraries
+  -Bdir       set tcc's private include/library dir
+  -MD         generate dependency file for make
+  -MF file    specify dependency file name
+  -m32/64     defer to i386/x86_64 cross compiler
+Tools:
+  create library  : tcc -ar [rcsv] lib.a files
+  create def file : tcc -impdef lib.dll [-v] [-o lib.def]
+</code></pre>
+<h3 id="heading">使用方法</h3>
+<p>方法1. 打开命令行，转到源代码目录，输入： tcc 源代码文件名 即可。<br />
+此时，会在文件夹内生成.exe文件，双击即可运行。<br />
+方法2. 此方法为常用方法<br />
+打开命令行，转到源代码目录，输入： tcc -run 源代码文件名。</p>
+<h2 id="-sublime-text-tcc">配置 Sublime Text 编辑器（TCC)</h2>
+<p>在已安装好 GCC 编译器的基础上，接下来开始正式配置 Sublime Text 编辑器。</p>
+<p>在菜单栏中依次点击“Tools -&gt; Build System -&gt; New Build System”，由此即可在 Sublime Text 打开一个临时文件。<br />
+删除其所有内容，并将如下内容完整地复制到该文件中：</p>
+<pre><code class="language-sublime-build">{
+    &quot;file_regex&quot;: &quot;^(..[^:]*):([0-9]+):?([0-9]+)?:? (.*)$&quot;,
+    &quot;working_dir&quot;: &quot;${file_path}&quot;,
+    &quot;selector&quot;: &quot;source.c&quot;,
+    &quot;encoding&quot;: &quot;gbk&quot;,
+
+    &quot;linux&quot;:    {&quot;shell_cmd&quot;: &quot;tcc -o ${file_path}/${file_base_name} ${file}&quot;},
+    &quot;osx&quot;:      {&quot;shell_cmd&quot;: &quot;tcc -o ${file_path}/${file_base_name} ${file}&quot;},
+    &quot;windows&quot;:  {&quot;shell_cmd&quot;: &quot;tcc -o ${file_path}/${file_base_name}.exe ${file}&quot;},
+
+    &quot;variants&quot;: [
+        {
+            &quot;name&quot;: &quot;Run&quot;,
+            &quot;linux&quot;:    {&quot;shell_cmd&quot;: &quot;tcc -run ${file}&quot;},
+            &quot;osx&quot;:      {&quot;shell_cmd&quot;: &quot;tcc -run ${file}&quot;},
+            &quot;windows&quot;:  {&quot;cmd&quot;: [&quot;tcc&quot;, &quot;-run&quot;, &quot;${file}&quot;]},
+        },
+        {
+            &quot;name&quot;: &quot;Run(CMD)&quot;,
+            &quot;linux&quot;: {
+                &quot;shell_cmd&quot;: &quot;gnome-terminal -e 'bash -c \&quot;echo tcc -run ${file};echo;time tcc -run \\\&quot;${file}\\\&quot;;echo ;echo Press any key to exit...;read -n 1;exit;\&quot;'&quot;
+            },
+            &quot;windows&quot;: {
+                // &quot;shell_cmd&quot;: &quot;git-bash -c \&quot;echo tcc -run ${file_name};echo;time winpty tcc -run ${file_name};echo;echo Press any key to exit...;read -n 1;exit;\&quot;&quot;,
+                &quot;cmd&quot;: [
+                    &quot;cmd&quot;, &quot;/c&quot;,
+                    &quot;start&quot;, &quot;cmd&quot;, &quot;/c&quot;, &quot;tcc -run ${file} &amp;echo.&amp;pause&quot;
+                ],
+            },
+            &quot;osx&quot;: {}
+        }
+    ]
+}
+</code></pre>
+<h2 id="heading-1">解决中文乱码</h2>
+<p><code>ConvertToUTF8: Reload With Encoding</code>解决的是 Sublime Text 显示的编码问题，不能解决编译生成打开的cmd窗口文字乱码问题。<br />
+应该在保存程序文件前先<code>File</code>→<code>Set File Encoding To</code>→<code>GBK</code>或<code>BIG5</code>。</p>
+<h2 id="heading-2">参考</h2>
+<p><a href="https://zhuanlan.zhihu.com/p/76613134">MinGW-w64安装教程——著名C/C++编译器GCC的Windows版本</a><br />
+<a href="https://blog.csdn.net/qq_41905795/article/details/113623038">如何使用Sublime Text3搭建C语言开发环境_sublime c语言_LOVE_SCENARIO的博客</a><br />
+<a href="https://www.cnblogs.com/chuqianyu/p/15792207.html">Sublime Text运行C和C++程序 - 楚千羽</a><br />
+<a href="https://www.cnblogs.com/hcs1923049636/p/15098172.html">【cpp 开发工具】MingGW 各版本区别及安装说明 - isanthree</a><br />
+<a href="https://blog.negoces.top/posts/f1d8b9f4">Windows 下 MinGW 的选择与安装 - NEGOCES</a><br />
+<a href="https://blog.csdn.net/BjarneCpp/article/details/131614026">MingW-W64-builds那么多版本，他们的区别是什么呢？_Ha-Ha-Interesting的博客</a><br />
+<a href="https://www.jianshu.com/p/be47dc9d526c">Sublime Text 配置C语言开发环境 - 简书</a><br />
+<a href="https://blog.csdn.net/Cuixinyang19_/article/details/83514424">TCC(Tiny C Compiler)安装及使用方法-CSDN博客</a></p>
+<h2 id="heading-3">推荐</h2>
+<p><a href="https://zhuanlan.zhihu.com/p/586687010">【全网最新、最详细】如何使用 Sublime Text 4 优雅地写C++？ - 知乎</a></p>
+</span></div>
+                        </div>
+                        
+                        <div class="post-container">
+                            <p class="post-title">
                                 <a href="/post/windows-ping-tai-sublimelatex-pei-zhi-jiao-cheng/">Windows平台Sublime+LaTex配置教程</a>
                             </p>
                             <p class="post-meta">
@@ -2938,401 +3730,6 @@ pre {
 <blockquote>
 <p><strong>Download:</strong> This blog post is available as a convenient and portable PDF that you can take anywhere. <a href="https://www.fluentu.com/">Click here to get a copy. (Download) </a></p>
 </blockquote>
-</span></div>
-                        </div>
-                        
-                        <div class="post-container">
-                            <p class="post-title">
-                                <a href="/post/python-chu-li-pdf-wen-jian-zi-dong-hua/">Python处理PDF文件自动化</a>
-                            </p>
-                            <p class="post-meta">
-                                <span class="date meta-item">Posted at&nbsp;2023-07-04</span>
-                                
-                                
-                                <span class="meta-item">
-                                    <i class="fa fa-comment-o"></i>
-                                    <span>&nbsp;</span>
-                                    <a href="/post/python-chu-li-pdf-wen-jian-zi-dong-hua/#comments">Comments</a>
-                                </span>
-                                
-                                
-                                
-                                
-                                
-                                <span class="meta-item">
-                                    <i class="fa fa-tag"></i>
-                                    <span>&nbsp;</span>
-                                    
-                                    <a class="a-tag" href="/tag/technology/" title="Technology">Technology</a>
-                                    <span>&nbsp;</span>
-                                    
-                                </span>
-                                
-                            </p>
-                            
-                            
-
-                            <div class="post-abstract" v-pre><span class="post-summary-fallback" data-truncate="160" style="visibility: hidden;" v-pre><h2 id="heading">场景和模块</h2>
-<p>对应的模块安装：</p>
-<pre><code class="language-bash">pip install docx2pdf
-pip install pdf2docx
-pip install pdfminer3k
-pip install pyinstaller
-</code></pre>
-<h2 id="wordpdf">Word转PDF</h2>
-<p>全自动化，支持doc、docx。<br />
-创建word2pdf.py文件，输入以下代码：</p>
-<pre><code class="language-bash">from win32com import client
-import os
-
-'''
-代码描述：
-用来实现word文档转pdf的一个软件
-
-特色：
-可穿透指定路径下的所有文件，对找到的所有word文档进行操作
-并把结果输出到指定路径中
-
-注意事项：
-请确认没有同名文件，否则文件会覆盖
-'''
-
-
-# 转换doc为pdf
-def doc2pdf(fn):
-    word = client.Dispatch(&quot;Word.Application&quot;)  # 打开word应用程序
-    doc = word.Documents.Open(fn)  # 打开word文件
-
-    a = os.path.split(fn)  # 分离路径和文件
-    b = os.path.splitext(a[-1])[0]  # 拿到文件名
-
-    doc.SaveAs(&quot;{}\\{}.pdf&quot;.format(path1, b), 17)  # 另存为后缀为&quot;.pdf&quot;的文件，其中参数17表示为pdf
-    doc.Close()  # 关闭原来word文件
-    word.Quit()
-
-
-# 转换docx为pdf
-def docx2pdf(fn):
-    word = client.Dispatch(&quot;Word.Application&quot;)  # 打开word应用程序
-    doc = word.Documents.Open(fn)  # 打开word文件
-
-    a = os.path.split(fn)  # 分离路径和文件
-    b = os.path.splitext(a[-1])[0]  # 拿到文件名
-
-    doc.SaveAs(&quot;{}\\{}.pdf&quot;.format(path1, b), 17)  # 另存为后缀为&quot;.pdf&quot;的文件，其中参数17表示为pdf
-    doc.Close()  # 关闭原来word文件
-    word.Quit()
-
-
-# 获取指定路径下的所有word文件
-# 可以穿透指定路径下的所有文件
-def getfile(path):
-    word_list = []  # 用来存储所有的word文件路径
-    for current_folder, list_folders, files in os.walk(path):
-        for f in files:  # 用来遍历所有的文件，只取文件名，不取路径名
-            if f.endswith('doc') or f.endswith('docx'):  # 判断word文档
-                word_list.append(current_folder + '\\' + f)  # 把路径添加到列表中
-    return word_list  # 返回这个word文档的路径
-
-
-if __name__ == '__main__':
-    word_path = input('[+] 请给出word文档所在路径：')
-
-    # 设置一个路径path1，保存输出结果
-    print(&quot;[+] 请输入一个路径，用来存放所有的处理结果&quot;)
-    print(&quot;[+] 或者按回车键，我将自动把处理之后的文件存放在你的桌面&quot;)
-    path1 = input('')  # path1 用来存放所有的处理结果
-    if len(path1):
-        pass
-    else:
-        desktop_path = os.path.join(os.path.expanduser(&quot;~&quot;), 'Desktop')  # 获取桌面路径
-        path1 = os.path.join(desktop_path, '所有的处理结果')
-        os.makedirs(path1)
-
-    print('[+] 转换中，请稍等……')
-    words = getfile(word_path)
-    for word in words:
-        if word.endswith('doc'):
-            doc2pdf(word)
-        else:
-            docx2pdf(word)
-    print('[+] 转换完毕')
-
-</code></pre>
-<p>使用pyinstaller打包，EXE文件在dist文件夹中：</p>
-<pre><code class="language-bash">pyinstaller -F word2pdf.py
-</code></pre>
-<h2 id="docdocx">doc与docx互转</h2>
-<p>请确认没有同名文件，否则文件会覆盖，或者使用Everything过滤出word文档之后，再进行互转。<br />
-创建 doc与docx互转.py文件，输入以下代码：</p>
-<pre><code class="language-bash">from win32com import client
-import os
-'''
-代码描述：
-用来实现doc与docx互转的一个软件
-
-特色：
-可穿透指定路径下的所有文件，对找到的所有word文档进行操作
-并把结果输出到指定路径中
-
-注意事项：
-请确认没有同名文件，否则文件会覆盖
-'''
-
-# 转换doc为docx
-def doc2docx(fn):
-    word = client.Dispatch(&quot;Word.Application&quot;)  # 打开word应用程序
-    doc = word.Documents.Open(fn)  # 打开word文件
-
-    a = os.path.split(fn)  # 分离路径和文件
-    b = os.path.splitext(a[-1])[0]  # 拿到文件名
-
-    doc.SaveAs(&quot;{}\\{}.docx&quot;.format(path1, b), 12)  # 另存为后缀为&quot;.docx&quot;的文件，其中参数12或16指docx文件
-    doc.Close()  # 关闭原来word文件
-    word.Quit()
-
-
-# 转换docx为doc
-def docx2doc(fn):
-    word = client.Dispatch(&quot;Word.Application&quot;)  # 打开word应用程序
-    doc = word.Documents.Open(fn)  # 打开word文件
-
-    a = os.path.split(fn)  # 分离路径和文件
-    b = os.path.splitext(a[-1])[0]  # 拿到文件名
-
-    doc.SaveAs(&quot;{}\\{}.doc&quot;.format(path1, b), 0)  # 另存为后缀为&quot;.docx&quot;的文件，其中参数0指doc
-    doc.Close()  # 关闭原来word文件
-    word.Quit()
-
-
-# 获取指定路径下的所有word文件
-# 可以穿透指定路径下的所有文件
-def getfile(path):
-    word_list = []  # 用来存储所有的word文件路径
-    for current_folder, list_folders, files in os.walk(path):
-        for f in files:  # 用来遍历所有的文件，只取文件名，不取路径名
-            if f.endswith('doc') or f.endswith('docx'):  # 判断word文档
-                word_list.append(current_folder + '\\' + f)  # 把路径添加到列表中
-    return word_list  # 返回这个word文档的路径
-
-
-# 用户选择的转换模式
-def choice():
-    num_list = ['1', '2', '3']
-    a = 1
-    print('请选择转换模式：')
-    while a:
-        print('doc与docx互转请输入：\t1')
-        print('doc转docx请输入：\t2')
-        print('docx转doc请输入：\t3')
-        user_choice = input('我选择：')
-        if user_choice in num_list:
-            a = 0
-            return user_choice
-        else:
-            print('请输入正确的选项')
-
-
-if __name__ == '__main__':
-    word_path = input('请给出word文档所在路径：')
-    words = getfile(word_path)
-
-    # 设置一个路径path1，保存输出结果
-    print(&quot;[+] 请输入一个路径，用来存放所有的处理结果&quot;)
-    print(&quot;[+] 或者按回车键，我将自动把处理之后的文件存放在你的桌面&quot;)
-    path1 = input('')  # path1 用来存放所有的处理结果
-    if len(path1):
-        pass
-    else:
-        desktop_path = os.path.join(os.path.expanduser(&quot;~&quot;), 'Desktop')  # 获取桌面路径
-        path1 = os.path.join(desktop_path, '所有的处理结果')
-        os.makedirs(path1)
-
-    user_choice = choice()
-    print('转换中，请稍等……')
-    if user_choice == '1':
-        for word in words:
-            if word.endswith('doc'):
-                doc2docx(word)
-            else:
-                docx2doc(word)
-    if user_choice == '2':
-        for word in words:
-            if word.endswith('doc'):
-                doc2docx(word)
-    if user_choice == '3':
-        for word in words:
-            if word.endswith('docx'):
-                docx2doc(word)
-    print('转换完毕')
-
-</code></pre>
-<p>使用pyinstaller打包，EXE文件在dist文件夹中：</p>
-<pre><code class="language-bash">pyinstaller -F doc与docx互转.py
-</code></pre>
-<h2 id="heading-1">参考</h2>
-<p><a href="https://blog.csdn.net/weixin_44288604/article/details/117109361">python实现——doc与docx互转（终极版）_doc转docx python</a><br />
-<a href="https://blog.csdn.net/weixin_44288604/article/details/117110298">python实现——WORD转PDF（全自动化，支持doc、docx）_python doc转pdf</a><br />
-推荐书目：让工作化繁为简：用Python实现办公自动化-李杰臣编著</p>
-</span></div>
-                        </div>
-                        
-                        <div class="post-container">
-                            <p class="post-title">
-                                <a href="/post/zai-windows-fu-wu-qi-shang-an-zhuang-oracle-shu-ju-ku-jiao-cheng/">在Windows服务器上安装Oracle数据库教程</a>
-                            </p>
-                            <p class="post-meta">
-                                <span class="date meta-item">Posted at&nbsp;2023-06-05</span>
-                                
-                                
-                                <span class="meta-item">
-                                    <i class="fa fa-comment-o"></i>
-                                    <span>&nbsp;</span>
-                                    <a href="/post/zai-windows-fu-wu-qi-shang-an-zhuang-oracle-shu-ju-ku-jiao-cheng/#comments">Comments</a>
-                                </span>
-                                
-                                
-                                
-                                
-                                
-                                <span class="meta-item">
-                                    <i class="fa fa-tag"></i>
-                                    <span>&nbsp;</span>
-                                    
-                                    <a class="a-tag" href="/tag/technology/" title="Technology">Technology</a>
-                                    <span>&nbsp;</span>
-                                    
-                                </span>
-                                
-                            </p>
-                            
-                            
-                            <div class="post-feature-image">
-                                <a href="/post/zai-windows-fu-wu-qi-shang-an-zhuang-oracle-shu-ju-ku-jiao-cheng/">
-                                    <img src="/post-images/zai-windows-fu-wu-qi-shang-an-zhuang-oracle-shu-ju-ku-jiao-cheng.jpg" alt="在Windows服务器上安装Oracle数据库教程" loading="lazy" style="max-width: 100%; height: auto; margin: 15px 0;">
-                                </a>
-                            </div>
-                            
-
-                            <div class="post-abstract" v-pre><span class="post-summary-fallback" data-truncate="160" style="visibility: hidden;" v-pre><h2 id="oracle">安装Oracle</h2>
-<p>解压Oracle安装包时两个压缩包都要解压，否则安装时会缺失各种文件。</p>
-<p>Oracle服务端11g\win64_11gR2_database_2of2.zip</p>
-<p>Oracle服务端11g\win64_11gR2_database_1of2.zip</p>
-<p><img src="/post-images/1685974556739.png" alt="" /></p>
-<p>打开../database/stage/cvu/cvu_prereq</p>
-<p><img src="/post-images/1685974702632.png" alt="" /></p>
-<p>在&lt;CERTIFIED_SYSTEMS&gt;之后添加：</p>
-<pre><code class="language-bash">&lt;OPERATING_SYSTEM RELEASE=&quot;6.2&quot;&gt;
-    &lt;VERSION VALUE=&quot;3&quot;/&gt;
-    &lt;ARCHITECTURE VALUE=&quot;64-bit&quot;/&gt;
-    &lt;NAME VALUE=&quot;Windows 8&quot;/&gt;
-    &lt;ENV_VAR_LIST&gt;
-        &lt;ENV_VAR NAME=&quot;PATH&quot; MAX_LENGTH=&quot;1023&quot; /&gt;
-    &lt;/ENV_VAR_LIST&gt;
-&lt;/OPERATING_SYSTEM&gt;
-</code></pre>
-<p><img src="/post-images/1685974826548.png" alt="" /></p>
-<p>NAME VALUE填写系统名称，如果在Windows 10上安装就填“Windows 10”；</p>
-<p>ARCHITECTURE VALUE=&ldquo;64-bit&quot;对应的是多少位系统就填多少位；</p>
-<p>如果 cvu_prereq文件配置为OPERATING_SYSTEM RELEASE=“6.1”，可能会遇到：</p>
-<p>[INS-13001]此环境不满足最低配置”</p>
-<p><img src="/post-images/1685974882568.png" alt="" /></p>
-<p>改成OPERATING_SYSTEM RELEASE=“6.2”</p>
-<p>ENV_VAR NAME=&ldquo;PATH&rdquo; MAX_LENGTH=&ldquo;1023&rdquo;</p>
-<p>启动setup.exe，会出现cmd程序：</p>
-<pre><code class="language-bash">正在启动 Oracle Universal Installer...
-
-检查监视器: 监视器配置至少必须显示 256 种颜色 高于 256 。    实际为 4294967296     通过
- 准备从以下地址启动 Oracle Universal Installer C:\Users\aijia\AppData\Local\Temp\OraInstall2023-05-30_10-21-25PM. 请稍候...
-</code></pre>
-<p>不必管它。</p>
-<p>取消勾选“我希望通过 My Oracle Support 接收安全更新)。”</p>
-<p><img src="/post-images/1685974936885.png" alt="" /></p>
-<p>出现尚未提供电子邮件地址，选择是。</p>
-<p><img src="/post-images/1685974979077.png" alt="" /></p>
-<p>继续。</p>
-<p><img src="/post-images/1685975005386.png" alt="" /></p>
-<p>选桌面。不要急多等一会。</p>
-<p><img src="/post-images/1685975012378.png" alt="" /></p>
-<p>建议在Windows及Windows虚拟机上安装时不要安装到C盘。</p>
-<p>填写管理口令，注意提示。</p>
-<p><img src="/post-images/1685975028727.png" alt="" /></p>
-<p>点击保存响应文件，完成。</p>
-<p><img src="/post-images/1685975087752.png" alt="" /></p>
-<p>接下来会跳出防火墙警告，选择允许访问。</p>
-<p><img src="/post-images/1685975157128.png" alt="" /></p>
-<p><img src="/post-images/1685975170247.png" alt="" /></p>
-<p>安装.NET Framework 3.5。</p>
-<p><img src="/post-images/1685975247598.png" alt="" /></p>
-<p><img src="/post-images/1685975259303.png" alt="" /></p>
-<p>等待安装程序完成，这里如果安装压缩包未全部解压，会出现大量缺失文件提示。</p>
-<p><img src="/post-images/1685975376322.png" alt="" /></p>
-<p>安装进度条100%后会跳出该界面，重点内容如下：</p>
-<p><img src="/post-images/1685975427930.png" alt="" /></p>
-<pre><code class="language-bash">Database Control URL 为 https://localhost:1158/em
-
-管理资料档案库已置于安全模式下, 在此模式下将对 Enterprise Manager 数据进行加密。加密密钥已放置在文件 D:/Oracle/Oracle11g/product/11.2.0/dbhome_1/localhost_orcl/sysman/config/emkey.ora 中。请务必备份此文件, 因为如果此文件丢失, 则加密数据将不可用。
-</code></pre>
-<p>点击<code>口令管理…</code>，进行如下设置：</p>
-<p>1.解锁scott并修改口令</p>
-<p>2.选择“口令管理”，查看并修改以下用户</p>
-<p>取消勾选是否锁定账户（这是设置完成后再打开的样子）</p>
-<p>（1）普通用户：SCOTT（密码：tiger）</p>
-<p>（2）普通管理员：SYSTEM（密码：manager）</p>
-<p>（3）超级管理员：SYS（密码：manager）</p>
-<p>（4）普通用户：HR（密码：hr）</p>
-<p>设置完成之后会有警告，点击继续，即可</p>
-<p>修改完成之后单击确定。</p>
-<p>Enterprise Manager Database Control URL - (orcl) :</p>
-<p>https://localhost:1158/em</p>
-<p>口令管理修改后再进入界面就是这个样子。</p>
-<p><img src="/post-images/1685975590403.png" alt="" /></p>
-<p>最后我们完成了安装。</p>
-<p><img src="/post-images/1685975627372.png" alt="" /></p>
-<pre><code class="language-bash">数据库配置文件已经安装到 D:\Oracle\Oracle11g,同时其他选定的安装组件也已经安装到 D:\Oracle\Oracle11g\product\11.2.0\dbhome_1。
-</code></pre>
-<p>最后一步打开网址：https://localhost:1158/em</p>
-<p>edge显示：</p>
-<p><img src="/post-images/1685975650289.png" alt="" /></p>
-<p>点击帮助出现“完成 此对话框显示 Oracle 数据库的安装已成功。 单击关闭。 版权所有 © 2007, 2009, Oracle 和/或其子公司。保留所有权利。”</p>
-<p>说明安装成功。</p>
-<p><img src="/post-images/1685975678847.png" alt="" /></p>
-<h2 id="plsql-developer">PL/SQL developer的下载、安装、使用、破解</h2>
-<p>PL/SQL Developer是一个集成开发环境，专门开发面向Oracle数据库的应用。PL/SQL也是一种程序语言，叫做过程化SQL语言（Procedural Language/SQL）。PL/SQL是Oracle数据库对SQL语句的扩展。在普通SQL语句的使用上增加了编程语言的特点，所以PL/SQL把数据操作和查询语句组织在PL/SQL代码的过程性单元中，通过逻辑判断、循环等操作实现复杂的功能或者计算。PL/SQL 只有 Oracle 数据库有。 MySQL 目前不支持 PL/SQL 的，但支持Navicat Premium。</p>
-<h3 id="-plsql-developer">下载 PL/SQL developer</h3>
-<p>直接进入官网下载网址：https://www.allroundautomations.com/registered-plsqldev/</p>
-<p>或者进入官网，自己寻找下载</p>
-<p>进入PL/SQL developer官网https://www.allroundautomations.com/</p>
-<p><img src="/post-images/1685978459282.png" alt="" /></p>
-<p>找到下载完的安装包，双击打开。</p>
-<p><img src="/post-images/1685978556398.png" alt="" /></p>
-<p>选择enter license information，</p>
-<p><img src="/post-images/1685978687936.png" alt="" /></p>
-<p>在<a href="https://www.jb51.net/softs/820654.html#downintro2">本站</a>下载并解压，</p>
-<p><img src="/post-images/1685978706594.png" alt="" /></p>
-<p>运行keygen注册机，将注册机中的注册信息对应复制到软件中，点击next，</p>
-<p><img src="/post-images/1685978735020.png" alt="" /></p>
-<p>安装中，稍等一会儿，安装完成，点击finish退出向导</p>
-<h3 id="plsql-developer-1">运行PL/SQL developer</h3>
-<p>打开软件后，</p>
-<p><img src="/post-images/1685979521022.png" alt="" /></p>
-<p><img src="/post-images/1685979528675.png" alt="" /></p>
-<p><img src="/post-images/1685979538762.png" alt="" /></p>
-<h2 id="heading">参考</h2>
-<p><a href="https://cloud.tencent.com/developer/article/2091762">Oracle 11g安装及配置详解</a></p>
-<p><a href="https://blog.csdn.net/qq_40036754/article/details/83379042">PL/SQL developer的下载、安装、使用、破解，亲自测试。安全使用。</a></p>
-<p><a href="https://www.jb51.net/softs/820654.html#downintro2">PL/SQL Developer v15.0.3.2059 中文激活版(附补丁+安装教程) 32位/64位</a></p>
-<p><a href="https://blog.csdn.net/xggbest/article/details/104422421">Oracle 11g+PLSQL Developer+SQL Developer+JDK 详细安装教程</a></p>
-<p><a href="https://blog.csdn.net/qq_36173194/article/details/79104171">win10安装Oracle11g常见问题</a></p>
-<p><a href="https://blog.csdn.net/Mrchai521/article/details/108988119">Windows下Oracle安装图解&mdash;-oracle-win-64-11g 详细安装步骤</a></p>
-<p><a href="https://blog.csdn.net/weixin_45740811/article/details/125841798">（保姆级）Oracle的下载及安装详细教程</a></p>
-<p><a href="https://max.book118.com/html/2016/0815/51565194.shtm">oracle-解决httpslocalhost1158em页面无法打开的问题.docx</a></p>
-<p><a href="https://www.dandelioncloud.cn/article/details/1481351682306166786">Win10下安装Oracle11g 不满足配置解决方法</a></p>
-<p><a href="https://blog.csdn.net/qyfx123456/article/details/129767271">win11&amp;win7下安装oracle11g数据库全过程</a></p>
-<p><a href="https://blog.csdn.net/haojian855/article/details/99869451">oracle-安装系统报：Environment variable: &ldquo;PATH&rdquo; 预期值  : 1023 实际值  : 1090，解决方案</a></p>
-<p><a href="https://www.cnblogs.com/jinxiuze/p/7986590.html">安装ORACLE服务出现Oracle Net Configuration Assistant 失败问题</a></p>
-<p><a href="https://blog.csdn.net/u011200959/article/details/125718954">Windows10安装出现Oracle Net Configuration Assistant 失败</a></p>
-<p><a href="https://www.dbs724.com/35835.html">Oracle 11g安装错误提示未找到wfmlrsvcapp.ear的解决方法</a></p>
 </span></div>
                         </div>
                         

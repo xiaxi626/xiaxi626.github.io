@@ -6,8 +6,59 @@
     <description>Welcome to Gridea Pro</description>
     <language>zh-cn</language>
     <generator>Gridea Pro</generator>
-    <lastBuildDate>Thu, 29 Oct 2026 21:32:25 +0800</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 14:36:47 +0800</lastBuildDate>
     <atom:link href="https://xiaxi626.github.io/feed.xml" rel="self" type="application/rss+xml"></atom:link>
+    <item>
+      <title>知识产权相关事项交流研讨会议笔记</title>
+      <link>https://xiaxi626.github.io/post/zhi-shi-chan-quan-xiang-guan-shi-xiang-jiao-liu-yan-tao-hui-yi-bi-ji/</link>
+      <guid isPermaLink="true">https://xiaxi626.github.io/post/zhi-shi-chan-quan-xiang-guan-shi-xiang-jiao-liu-yan-tao-hui-yi-bi-ji/</guid>
+      <pubDate>Fri, 04 Dec 2026 22:40:05 +0800</pubDate>
+      <description><![CDATA[<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>会议时间</td>
+<td>2026年12月4日 10:07—11:25</td>
+</tr>
+<tr>
+<td>会议形式</td>
+<td>现场交流，专项培训加实操答疑</td>
+</tr>
+<tr>
+<td>主讲人员</td>
+<td>法务，专利代理机构代理师</td>
+</tr>
+<tr>
+<td>会议议题</td>
+<td>技术秘密保护与反向工程合规、核聚变领域专利挖掘与撰写、专利服务协作流程优化</td>
+</tr>
+</tbody>
+</table>
+<h2 id="heading">会议概览</h2>
+<p>本次会议前半场由法务从合规角度讲技术秘密保护与反向工程边界，后半场由代理机构从实操角度讲创新&hellip;</p>
+]]></description>
+      <category>Study</category>
+    </item>
+    <item>
+      <title>螺旋线取点与旋转角计算说明</title>
+      <link>https://xiaxi626.github.io/post/luo-xuan-xian-qu-dian-yu-xuan-zhuan-jiao-ji-suan/</link>
+      <guid isPermaLink="true">https://xiaxi626.github.io/post/luo-xuan-xian-qu-dian-yu-xuan-zhuan-jiao-ji-suan/</guid>
+      <pubDate>Thu, 03 Dec 2026 15:29:14 +0800</pubDate>
+      <description><![CDATA[<h2 id="1-">1. 概述</h2>
+<p>本文档描述两条螺旋线在给定 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span> 轴坐标 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">t_1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7651em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 时的目标点位置与旋转角计算方法，并附上可直接使用的 Python 程序。</p>
+<p>两条曲线分别是：</p>
+<ul>
+<li><strong>V1 螺旋线</strong>：由直径、圈数参数和 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span> 轴总跨度 <code>height</code> 定义，参数从 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v=0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span> 累计到 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mtext>height</mtext></mrow><annotation encoding="application/x-tex">v=\text{height}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">height</span></span></span></span></span>；</li>
+<li><strong>新曲线螺旋线</strong>：由直径、圈数 <code>N</code>、起始坐标 `&hellip;</li>
+</ul>
+]]></description>
+      <category>Technology</category>
+    </item>
     <item>
       <title>CST STUDIO SUITE操作备忘录（其一）</title>
       <link>https://xiaxi626.github.io/post/cst-studio-suitecao-zuo-bei-wang-luqi-yi/</link>
@@ -135,32 +186,6 @@ cd &lt;仓库目录&gt;
 </code></pre>
 ]]></description>
       <category>Git</category>
-    </item>
-    <item>
-      <title>如何在Gridea Pro主题中实现giscus 评论</title>
-      <link>https://xiaxi626.github.io/post/ru-he-zai-gridea-prozhu-ti-zhong-shi-xian-giscus-ping-lun/</link>
-      <guid isPermaLink="true">https://xiaxi626.github.io/post/ru-he-zai-gridea-prozhu-ti-zhong-shi-xian-giscus-ping-lun/</guid>
-      <pubDate>Thu, 13 Aug 2026 22:36:19 +0800</pubDate>
-      <description><![CDATA[<h3 id="1">1、仓库准备</h3>
-<p>随便建一个仓库，或者直接用博客仓库也行，但更建议单开一个仓库，这不仅有利于评论系统测试，也利用数据分开存放。</p>
-<h4 id="-discussions">开启 Discussions</h4>
-<p>进入评论存储仓库，Settings → General → Features 勾选 Discussions。</p>
-<h4 id="-giscus-app">安装 giscus App</h4>
-<p>打开 github.com/apps/giscus → Install&hellip;</p>
-]]></description>
-      <category>Gridea Pro</category>
-      <category>Technology</category>
-    </item>
-    <item>
-      <title>对主题迁移的高效后处理分析</title>
-      <link>https://xiaxi626.github.io/post/dui-zhu-ti-qian-yi-de-gao-xiao-hou-chu-li-fen-xi/</link>
-      <guid isPermaLink="true">https://xiaxi626.github.io/post/dui-zhu-ti-qian-yi-de-gao-xiao-hou-chu-li-fen-xi/</guid>
-      <pubDate>Thu, 13 Aug 2026 04:58:09 +0800</pubDate>
-      <description><![CDATA[<p>最近几个月就博客主题模板从一个平台迁移到另一个平台做了深入研究，并在以往的经验基础上使用AI大模型辅助分析、创建和修改主题。<br />
-一开始，我并不熟悉很多技术栈，只了解过node.js、html、js、css、JavaScript的一点皮毛。得益于之前为了学习epub电子书编写方法，自己制作与他人合作翻译的轻小说的epub书籍，以及搜集资料创建GitHub上的epub-study仓库，我能够看懂别人写&hellip;</p>
-]]></description>
-      <category>Gridea Pro</category>
-      <category>AI</category>
     </item>
   </channel>
 </rss>

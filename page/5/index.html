@@ -160,6 +160,705 @@
                         
                         <div class="post-container">
                             <p class="post-title">
+                                <a href="/post/python-pip-an-zhuang-xie-zai-ming-ling-chang-yong-xuan-xiang-andchang-jian-wen-ti/">python Pip安装卸载，命令，常用选项&amp;常见问题</a>
+                            </p>
+                            <p class="post-meta">
+                                <span class="date meta-item">Posted at&nbsp;2023-03-12</span>
+                                
+                                
+                                <span class="meta-item">
+                                    <i class="fa fa-comment-o"></i>
+                                    <span>&nbsp;</span>
+                                    <a href="/post/python-pip-an-zhuang-xie-zai-ming-ling-chang-yong-xuan-xiang-andchang-jian-wen-ti/#comments">Comments</a>
+                                </span>
+                                
+                                
+                                
+                                
+                                
+                                <span class="meta-item">
+                                    <i class="fa fa-tag"></i>
+                                    <span>&nbsp;</span>
+                                    
+                                    <a class="a-tag" href="/tag/technology/" title="Technology">Technology</a>
+                                    <span>&nbsp;</span>
+                                    
+                                </span>
+                                
+                            </p>
+                            
+                            
+                            <div class="post-feature-image">
+                                <a href="/post/python-pip-an-zhuang-xie-zai-ming-ling-chang-yong-xuan-xiang-andchang-jian-wen-ti/">
+                                    <img src="/post-images/python-pip-an-zhuang-xie-zai-ming-ling-chang-yong-xuan-xiang-andchang-jian-wen-ti.png" alt="python Pip安装卸载，命令，常用选项&amp;常见问题" loading="lazy" style="max-width: 100%; height: auto; margin: 15px 0;">
+                                </a>
+                            </div>
+                            
+
+                            <div class="post-abstract" v-pre><span class="post-summary-fallback" data-truncate="160" style="visibility: hidden;" v-pre><p>PIP是通用的Python包管理工具，可以方便安装、列出，卸载python的模块/库/包等。</p>
+<p>注意：在Python3.4（一说是3.6）及更新的版本中，PIP已经捆绑安装了，不需要再单独安装（应该需要更新）。</p>
+<h2 id="heading">安装卸载</h2>
+<p>常见使用, 例如:<br />
+cmd下:<br />
+安装<code>pycurl</code>包</p>
+<pre><code class="language-bash">pip install pycurl
+</code></pre>
+<p>列出已经安装的<code>python</code>包</p>
+<pre><code class="language-bash">pip list
+</code></pre>
+<p>输出<code>pycurl</code>包的信息</p>
+<pre><code class="language-bash">pip show pycurl
+</code></pre>
+<p>卸载<code>pycurl</code>包</p>
+<pre><code class="language-bash">pip uninstall pycurl
+</code></pre>
+<p>导出包名到</p>
+<pre><code class="language-bash">pip freeze &gt; package20210627.txt
+</code></pre>
+<p>pip国内位置</p>
+<pre><code class="language-bash">-i https://mirrors.aliyun.com/pypi/simple/
+</code></pre>
+<p>批量安装和卸载</p>
+<pre><code class="language-bash">pip install -r package.txt
+pip uninstall -r package.txt
+pip install -r “F:\Program Project\python\packages\packages.txt”
+</code></pre>
+<p>添加环境变量</p>
+<pre><code class="language-bash">path=%path%;C:\Python27
+</code></pre>
+<p>安装<code>pip</code></p>
+<pre><code class="language-bash">python -m pip install pip
+上代码提示：No module named pip
+py2 -m ensurepip
+</code></pre>
+<p>升级<code>pip</code></p>
+<pre><code class="language-bash">python37 -m pip install --upgrade pip
+</code></pre>
+<p>查看可更新包：</p>
+<pre><code class="language-bash">pip list --outdated --format=columns
+</code></pre>
+<p>安装批量更新命令</p>
+<pre><code class="language-bash">pip install pip-review
+</code></pre>
+<p>依次更新所有包</p>
+<pre><code class="language-bash">pip -review --local --interactive
+</code></pre>
+<pre><code class="language-bash">pip list --outdated #列出所有过期的库
+pip install --upgrade 库名
+</code></pre>
+<p><code>python pip</code> 删除所有包</p>
+<pre><code class="language-bash">导出所有包
+pip freeze &gt; requirements.txt
+删除所有包
+pip uninstall -r requirements.txt
+or
+pip uninstall -r requirements.txt -y
+</code></pre>
+<h2 id="heading-1">命令</h2>
+<pre><code class="language-bash">Commands:
+  install                     Install packages.
+  download                    Download packages.
+  uninstall                   Uninstall packages.
+  freeze                      Output installed packages in requirements format.
+  inspect                     Inspect the python environment.
+  list                        List installed packages.
+  show                        Show information about installed packages.
+  check                       Verify installed packages have compatible dependencies.
+  config                      Manage local and global configuration.
+  search                      Search PyPI for packages.
+  cache                       Inspect and manage pip's wheel cache.
+  index                       Inspect information available from package indexes.
+  wheel                       Build wheels from your requirements.
+  hash                        Compute hashes of package archives.
+  completion                  A helper command used for command completion.
+  debug                       Show information useful for debugging.
+  help                        Show help for commands.
+</code></pre>
+<h2 id="heading-2">常用选项</h2>
+<pre><code class="language-bash">General Options:
+  -h, --help                  Show help.
+  --debug                     Let unhandled exceptions propagate outside the
+                              main subroutine, instead of logging them to
+                              stderr.
+  --isolated                  Run pip in an isolated mode, ignoring
+                              environment variables and user configuration.
+  --require-virtualenv        Allow pip to only run in a virtual environment;
+                              exit with an error otherwise.
+  --python &lt;python&gt;           Run pip with the specified Python interpreter.
+  -v, --verbose               Give more output. Option is additive, and can be
+                              used up to 3 times.
+  -V, --version               Show version and exit.
+  -q, --quiet                 Give less output. Option is additive, and can be
+                              used up to 3 times (corresponding to WARNING,
+                              ERROR, and CRITICAL logging levels).
+  --log &lt;path&gt;                Path to a verbose appending log.
+  --no-input                  Disable prompting for input.
+  --proxy &lt;proxy&gt;             Specify a proxy in the form
+                              scheme://[user:passwd@]proxy.server:port.
+  --retries &lt;retries&gt;         Maximum number of retries each connection should
+                              attempt (default 5 times).
+  --timeout &lt;sec&gt;             Set the socket timeout (default 15 seconds).
+  --exists-action &lt;action&gt;    Default action when a path already exists:
+                              (s)witch, (i)gnore, (w)ipe, (b)ackup, (a)bort.
+  --trusted-host &lt;hostname&gt;   Mark this host or host:port pair as trusted,
+                              even though it does not have valid or any HTTPS.
+  --cert &lt;path&gt;               Path to PEM-encoded CA certificate bundle. If
+                              provided, overrides the default. See 'SSL
+                              Certificate Verification' in pip documentation
+                              for more information.
+  --client-cert &lt;path&gt;        Path to SSL client certificate, a single file
+                              containing the private key and the certificate
+                              in PEM format.
+  --cache-dir &lt;dir&gt;           Store the cache data in &lt;dir&gt;.
+  --no-cache-dir              Disable the cache.
+  --disable-pip-version-check
+                              Don't periodically check PyPI to determine
+                              whether a new version of pip is available for
+                              download. Implied with --no-index.
+  --no-color                  Suppress colored output.
+  --no-python-version-warning
+                              Silence deprecation warnings for upcoming
+                              unsupported Pythons.
+  --use-feature &lt;feature&gt;     Enable new functionality, that may be backward
+                              incompatible.
+  --use-deprecated &lt;feature&gt;  Enable deprecated functionality, that will be
+                              removed in the future.
+</code></pre>
+<h2 id="heading-3">常见问题</h2>
+<h3 id="heading-4">问题一</h3>
+<blockquote>
+<p>ERROR: pip&rsquo;s dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.</p>
+</blockquote>
+<p>pip 的依赖项解析器当前未考虑安装的所有包。此行为是以下依赖项冲突的根源。</p>
+<pre><code class="language-bash">Installing collected packages: mpmath, sympy, pillow, numpy, networkx, MarkupSafe, idna, filelock, charset-normalizer, certifi, requests, jinja2, torch, torchvision, torchaudio
+  Attempting uninstall: torchvision
+    Found existing installation: torchvision 0.14.1
+    Uninstalling torchvision-0.14.1:
+      Successfully uninstalled torchvision-0.14.1
+  Attempting uninstall: torchaudio
+    Found existing installation: torchaudio 0.13.1
+    Uninstalling torchaudio-0.13.1:
+      Successfully uninstalled torchaudio-0.13.1
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+transformers 4.26.1 requires huggingface-hub&lt;1.0,&gt;=0.11.0, which is not installed.
+transformers 4.26.1 requires packaging&gt;=20.0, which is not installed.
+transformers 4.26.1 requires pyyaml&gt;=5.1, which is not installed.
+transformers 4.26.1 requires regex!=2019.12.17, which is not installed.
+transformers 4.26.1 requires tokenizers!=0.11.3,&lt;0.14,&gt;=0.11.1, which is not installed.
+Successfully installed MarkupSafe-2.1.2 certifi-2022.12.7 charset-normalizer-2.1.1 filelock-3.9.0 idna-3.4 jinja2-3.1.2 mpmath-1.2.1 networkx-3.0rc1 numpy-1.24.1 pillow-9.3.0 requests-2.28.1 sympy-1.11.1 torch-2.1.0.dev20230312+cpu torchaudio-2.0.0.dev20230312+cpu torchvision-0.15.0.dev20230312+cpu
+</code></pre>
+<center>实例</center>
+<p>重新安装这几个包</p>
+<h3 id="heading-5">问题二</h3>
+<blockquote>
+<p>Read timed out 超时问题<br />
+<img src="/post-images/1678633653016.png" alt="" /><br />
+一般windows系统出现这个问题，可以在命令后面加上&ndash;user参数，类似：</p>
+</blockquote>
+<pre><code class="language-bash">pip install pyinstaller 
+# 上句报超时错误
+pip install pyinstaller --user
+</code></pre>
+<p>使用–help去查看–user的作用<br />
+<img src="/post-images/1678634498524.png" alt="" /><br />
+大意就是：把这个包换个地方安装</p>
+<h3 id="heading-6">问题三</h3>
+<blockquote>
+<p>你想要安装一个第三方包，但是没有权限将它安装到系统Python库中去。 或者，你可能想要安装一个供自己使用的包，而不是系统上面所有用户。</p>
+</blockquote>
+<p>Python有一个用户安装目录，通常类似”~/.local/lib/python3.3/site-packages”。 要强制在这个目录中安装包，可使用安装选项“–user”。例如：</p>
+<pre><code class="language-bash">python3 setup.py install --user
+</code></pre>
+<p>或者</p>
+<pre><code class="language-bash">pip install --user packagename
+</code></pre>
+<p>在sys.path中用户的“site-packages”目录位于系统的“site-packages”目录之前。 因此，你安装在里面的包就比系统已安装的包优先级高 （尽管并不总是这样，要取决于第三方包管理器，比如distribute或pip）。</p>
+<h4 id="heading-7">讨论</h4>
+<p>通常包会被安装到系统的site-packages目录中去，路径类似“/usr/local/lib/python3.3/site-packages”。 不过，这样做需要有管理员权限并且使用sudo命令。 就算你有这样的权限去执行命令，使用sudo去安装一个新的，可能没有被验证过的包有时候也不安全。</p>
+<p>安装包到用户目录中通常是一个有效的方案，它允许你创建一个自定义安装。</p>
+<p>另外，你还可以创建一个虚拟环境。</p>
+<h3 id="heading-8">问题四</h3>
+<blockquote>
+<p>Installing build dependencies error安装构建依赖错误</p>
+</blockquote>
+<p><img src="/post-images/1678634550342.png" alt="" /><br />
+一般这种都是因为缺乏一些依赖包导致的，可以考虑直接使用conda安装，</p>
+<pre><code class="language-bash">conda install -c conda-forge pyinstaller
+</code></pre>
+<h3 id="heading-9">问题五</h3>
+<blockquote>
+<p>pip install 没反应怎么办<br />
+<img src="/post-images/1678634749364.png" alt="" /><br />
+用<code>python -m pip install</code>便可</p>
+</blockquote>
+<h2 id="heading-10">参考</h2>
+<p><a href="https://python3-cookbook.readthedocs.io/zh_CN/latest/c10/p13_installing_packages_just_for_yourself.html">10.13 安装私有的包</a><br />
+<a href="https://cloud.tencent.com/developer/article/1743446">python用pip install时安装失败的一系列问题及解决方法</a></p>
+</span></div>
+                        </div>
+                        
+                        <div class="post-container">
+                            <p class="post-title">
+                                <a href="/post/zai-ben-di-windowscong-ling-kai-shi-xun-lian-vits-cai-keng-ji-lu-er/">在本地（Windows）从零开始训练VITS踩坑记录（二）</a>
+                            </p>
+                            <p class="post-meta">
+                                <span class="date meta-item">Posted at&nbsp;2023-03-08</span>
+                                
+                                
+                                <span class="meta-item">
+                                    <i class="fa fa-comment-o"></i>
+                                    <span>&nbsp;</span>
+                                    <a href="/post/zai-ben-di-windowscong-ling-kai-shi-xun-lian-vits-cai-keng-ji-lu-er/#comments">Comments</a>
+                                </span>
+                                
+                                
+                                
+                                
+                                
+                                <span class="meta-item">
+                                    <i class="fa fa-tag"></i>
+                                    <span>&nbsp;</span>
+                                    
+                                    <a class="a-tag" href="/tag/technology/" title="Technology">Technology</a>
+                                    <span>&nbsp;</span>
+                                    
+                                </span>
+                                
+                            </p>
+                            
+                            
+                            <div class="post-feature-image">
+                                <a href="/post/zai-ben-di-windowscong-ling-kai-shi-xun-lian-vits-cai-keng-ji-lu-er/">
+                                    <img src="/post-images/zai-ben-di-windowscong-ling-kai-shi-xun-lian-vits-cai-keng-ji-lu-er.png" alt="在本地（Windows）从零开始训练VITS踩坑记录（二）" loading="lazy" style="max-width: 100%; height: auto; margin: 15px 0;">
+                                </a>
+                            </div>
+                            
+
+                            <div class="post-abstract" v-pre><span class="post-summary-fallback" data-truncate="160" style="visibility: hidden;" v-pre><h1 id="heading">前期准备</h1>
+<h2 id="heading-1">准备过程</h2>
+<blockquote>
+<p>Visit our <a href="https://jaywalnut310.github.io/vits-demo/index.html">demo</a> for audio samples.<br />
+We also provide the <a href="https://drive.google.com/drive/folders/1ksarh-cJf3F5eKJjLVWY0X1j1qsQqiS2?usp=sharing">pretrained models</a>.<br />
+** Update note: Thanks to <a href="https://github.com/jaywalnut310/vits/issues/1">Rishikesh (ऋषिकेश)</a>, our interactive TTS demo is now available on <a href="https://colab.research.google.com/drive/1CO61pZizDj7en71NQG_aqqKdGaA_SaBf?usp=sharing">Colab Notebook</a>.</p>
+</blockquote>
+<p>预训练模型在Google Drive上，需要科学上网</p>
+<ol>
+<li>下载数据集<br />
+i. 下载并解压缩 LJ Speech 数据集，然后重命名或创建指向数据集文件夹的链接： <code>ln -s /path/to/LJSpeech-1.1/wavs DUMMY1</code><br />
+ii. 对于 mult-speaker 设置，下载并提取VCTK数据集，并将wav文件降采样至22050 Hz。然后重命名或创建指向数据集文件夹的链接： <code>ln -s /path/to/VCTK-Corpus/downsampled_wavs DUMMY2</code><br />
+在Linux系统中存在两种链接文件方式
+<ul>
+<li>软链接（类似windows下的快捷方式）</li>
+</ul>
+<pre><code class="language-bash">ln -s 原文件名 链接文件名
+</code></pre>
+<ul>
+<li>硬链接（类似复制文件）</li>
+</ul>
+<pre><code class="language-bash">ln 原文件名 链接文件名
+</code></pre>
+如果文件被删除，则软链接文件失去指向，变为不可用<br />
+如果文件被删除，由于硬链接文件直接指向内容，因此不受影响<br />
+详解：<a href="https://zhuanlan.zhihu.com/p/370883288">深度剖析 Linux 的 3 种“拷贝”命令</a></li>
+</ol>
+<pre><code class="language-bash">Administrator@AUTOBVT-Q90417J MINGW64 /e/vits (main)
+$ ln -s &quot;E:\vits\LJSpeech-1.1\wavs&quot; DUMMY1
+/*请用上面的命令,生成的 DUMMY1 文件夹里是 wavs 文件夹中的文件，没有 wavs 文件夹*/
+Administrator@AUTOBVT-Q90417J MINGW64 /e/vits (main)
+$ ln -s &quot;E:\vits\LJSpeech-1.1\wavs&quot; DUMMY1
+/*如果删掉 DUMMY1 文件夹中 wavs 文件，输入上面的命令 DUMMY1 文件夹中会出现 wavs 文件夹*/
+Administrator@AUTOBVT-Q90417J MINGW64 /e/vits (main)
+$ ln -s E:\vits\LJSpeech-1.1\wavs DUMMY1
+/*如果删掉 DUMMY1 文件夹中 wavs 文件，输入上面的命令会出现*/
+ln: failed to create symbolic link 'DUMMY1/vitsLJSpeech-1.1wavs': No such file or directory
+/*创建一个 DUMMY1 空白文件夹，使用下面的命令*/
+Administrator@AUTOBVT-Q90417J MINGW64 /e/vits (main)
+$ ln -s E:\vits\LJSpeech-1.1\wavs DUMMY1
+ln: failed to create symbolic link 'DUMMY1/vitsLJSpeech-1.1wavs': No such file or directory
+/*不创建 DUMMY1 空白文件夹，使用下面的命令*/
+Administrator@AUTOBVT-Q90417J MINGW64 /e/vits (main)
+$ ln -s E:\vits\LJSpeech-1.1\wavs DUMMY1
+ln: failed to create symbolic link 'DUMMY1': No such file or directory
+</code></pre>
+<ol start="4">
+<li>如果您使用自己的数据集，请构建单调对齐搜索并运行预处理。</li>
+</ol>
+<pre><code class="language-bash"># Cython-version Monotonoic Alignment Search
+cd monotonic_align
+python setup.py build_ext --inplace
+
+# Preprocessing (g2p) for your own datasets. Preprocessed phonemes for LJ Speech and VCTK have been already provided.
+# python preprocess.py --text_index 1 --filelists filelists/ljs_audio_text_train_filelist.txt filelists/ljs_audio_text_val_filelist.txt filelists/ljs_audio_text_test_filelist.txt 
+# python preprocess.py --text_index 2 --filelists filelists/vctk_audio_sid_text_train_filelist.txt filelists/vctk_audio_sid_text_val_filelist.txt filelists/vctk_audio_sid_text_test_filelist.txt
+</code></pre>
+<p>翻回头我们看看数据集</p>
+<h3 id="ljspeech">LJspeech数据集</h3>
+<p><strong>描述</strong>：<br />
+这是一个公共领域的语音数据集，由13,100个简短的音频剪辑组成，这些音频剪辑是单个说话者阅读7本非小说类书籍中的段落。为每个剪辑提供转录。短片的长度从1秒到10秒不等，总长度约为24小时。</p>
+<p>这些文本出版于1884年至1964年，属于公有领域。该音频于2016-17年由LibriVox项目录制，也属于公有领域。</p>
+<p>Homepage: <a href="https://keithito.com/LJ-Speech-Dataset/">The LJ Speech Dataset</a></p>
+<p><strong>介绍</strong>：<br />
+<a href="https://tensorflow.google.cn/datasets/catalog/ljspeech?hl=en">ljspeech</a></p>
+<p>在网上翻了翻——<br />
+LJspeech数据集 1.0版<br />
+链接：<a href="https://pan.baidu.com/s/1OGDXtmNtKn-5258HfabTGA">https://pan.baidu.com/s/1OGDXtmNtKn-5258HfabTGA</a><br />
+提取码：jkre<br />
+LJspeech数据集 1.1版<br />
+数据集：<a href="http://data.keithito.com/data/speech/LJSpeech-1.1.tar.bz2">http://data.keithito.com/data/speech/LJSpeech-1.1.tar.bz2</a> （用迅雷下载很快）<br />
+百度网盘地址：链接：<a href="https://pan.baidu.com/s/197LRZLNBb5gyREpYsMpkCg">https://pan.baidu.com/s/197LRZLNBb5gyREpYsMpkCg</a> 提取码：7o1a</p>
+<p>现在我没下载官方提供的预训练模型，</p>
+<h3 id="vctk">VCTK数据集</h3>
+<p><strong>描述</strong>：<br />
+CSTR VCTK语料库包括110名英语使用者使用不同口音发出的语音数据。每个演讲者朗读大约400个句子，这些句子选自一份报纸、rainbow文章和一段用于语音重音档案的启发段落。<br />
+文本是根据贪婪算法选择的，贪婪算法可以增加上下文和语音覆盖率。<br />
+所有语音数据均使用相同的录音设置进行录音：一个全向麦克风（DPA 4035）和一个小振膜电容麦克风，带宽非常宽（Sennheiser MKH 800），采样频率为96kHz，24位，位于爱丁堡大学的半消声室中。<br />
+所有记录均转换为16位，降采样至48 kHz<br />
+该语料库最初用于基于HMM的文本到语音合成系统，尤其是基于说话人自适应HMM的语音合成，该合成使用多个说话人的平均语音模型和说话人自适应技术。该语料库也适用于基于DNN的多说话人文语合成系统和波形建模。<strong>这里的思想和PCA提取人脸特征加上平均人脸来合成指定人脸的思想类似</strong></p>
+<p>Homepage: <a href="https://doi.org/10.7488/ds/2645">CSTR VCTK Corpus: English Multi-speaker Corpus for CSTR Voice Cloning Toolkit (version 0.92)</a></p>
+<p><strong>介绍</strong>：<br />
+<a href="https://blog.csdn.net/weixin_45647721/article/details/125546132">关于VCTK数据集</a><br />
+<a href="https://datasets.activeloop.ai/docs/ml/datasets/vctk-dataset/">-MNIST dataset</a><br />
+<a href="https://tensorflow.google.cn/datasets/catalog/vctk">vctk</a></p>
+<h2 id="heading-2">训练示例</h2>
+<pre><code class="language-bash"># LJ Speech
+python train.py -c configs/ljs_base.json -m ljs_base
+
+# VCTK
+python train_ms.py -c configs/vctk_base.json -m vctk_base
+</code></pre>
+<h1 id="heading-3">训练测试</h1>
+<h2 id="-ljspeech--vctk-">用 LJspeech 和 VCTK 数据集测试</h2>
+<p>已下载 LJspeech 数据集并创建指向数据集文件夹的链接，没有下载预训练模型，直接运行</p>
+<pre><code class="language-bash"># LJ Speech
+python train.py -c configs/ljs_base.json -m ljs_base
+</code></pre>
+<p>cmd运行结果——</p>
+<pre><code class="language-bash">Administrator@AUTOBVT-Q90417J MINGW64 /e/vits (main)
+$ python train.py -c configs/ljs_base.json -m ljs_base
+DEBUG:numba.core.byteflow:bytecode dump:
+&gt;          0    NOP(arg=None, lineno=1054)
+           2    LOAD_FAST(arg=0, lineno=1054)
+           4    LOAD_CONST(arg=1, lineno=1054)
+           6    BINARY_SUBSCR(arg=None, lineno=1054)
+           8    LOAD_FAST(arg=0, lineno=1054)
+          10    LOAD_CONST(arg=2, lineno=1054)
+          12    BINARY_SUBSCR(arg=None, lineno=1054)
+          14    COMPARE_OP(arg=4, lineno=1054)
+          16    LOAD_FAST(arg=0, lineno=1054)
+          18    LOAD_CONST(arg=1, lineno=1054)
+          20    BINARY_SUBSCR(arg=None, lineno=1054)
+          22    LOAD_FAST(arg=0, lineno=1054)
+          24    LOAD_CONST(arg=3, lineno=1054)
+          26    BINARY_SUBSCR(arg=None, lineno=1054)
+          28    COMPARE_OP(arg=5, lineno=1054)
+          30    BINARY_AND(arg=None, lineno=1054)
+          32    RETURN_VALUE(arg=None, lineno=1054)
+DEBUG:numba.core.byteflow:pending: deque([State(pc_initial=0 nstack_initial=0)])
+DEBUG:numba.core.byteflow:stack: []
+DEBUG:numba.core.byteflow:dispatch pc=0, inst=NOP(arg=None, lineno=1054)
+DEBUG:numba.core.byteflow:stack []
+DEBUG:numba.core.byteflow:dispatch pc=2, inst=LOAD_FAST(arg=0, lineno=1054)
+DEBUG:numba.core.byteflow:stack []
+DEBUG:numba.core.byteflow:dispatch pc=4, inst=LOAD_CONST(arg=1, lineno=1054)
+DEBUG:numba.core.byteflow:stack ['$x2.0']
+DEBUG:numba.core.byteflow:dispatch pc=6, inst=BINARY_SUBSCR(arg=None, lineno=1054)
+DEBUG:numba.core.byteflow:stack ['$x2.0', '$const4.1']
+DEBUG:numba.core.byteflow:dispatch pc=8, inst=LOAD_FAST(arg=0, lineno=1054)
+DEBUG:numba.core.byteflow:stack ['$6binary_subscr.2']
+DEBUG:numba.core.byteflow:dispatch pc=10, inst=LOAD_CONST(arg=2, lineno=1054)
+DEBUG:numba.core.byteflow:stack ['$6binary_subscr.2', '$x8.3']
+DEBUG:numba.core.byteflow:dispatch pc=12, inst=BINARY_SUBSCR(arg=None, lineno=1054)
+DEBUG:numba.core.byteflow:stack ['$6binary_subscr.2', '$x8.3', '$const10.4']
+DEBUG:numba.core.byteflow:dispatch pc=14, inst=COMPARE_OP(arg=4, lineno=1054)
+DEBUG:numba.core.byteflow:stack ['$6binary_subscr.2', '$12binary_subscr.5']
+DEBUG:numba.core.byteflow:dispatch pc=16, inst=LOAD_FAST(arg=0, lineno=1054)
+DEBUG:numba.core.byteflow:stack ['$14compare_op.6']
+DEBUG:numba.core.byteflow:dispatch pc=18, inst=LOAD_CONST(arg=1, lineno=1054)
+DEBUG:numba.core.byteflow:stack ['$14compare_op.6', '$x16.7']
+DEBUG:numba.core.byteflow:dispatch pc=20, inst=BINARY_SUBSCR(arg=None, lineno=1054)
+DEBUG:numba.core.byteflow:stack ['$14compare_op.6', '$x16.7', '$const18.8']
+DEBUG:numba.core.byteflow:dispatch pc=22, inst=LOAD_FAST(arg=0, lineno=1054)
+DEBUG:numba.core.byteflow:stack ['$14compare_op.6', '$20binary_subscr.9']
+DEBUG:numba.core.byteflow:dispatch pc=24, inst=LOAD_CONST(arg=3, lineno=1054)
+DEBUG:numba.core.byteflow:stack ['$14compare_op.6', '$20binary_subscr.9', '$x22.10']
+DEBUG:numba.core.byteflow:dispatch pc=26, inst=BINARY_SUBSCR(arg=None, lineno=1054)
+DEBUG:numba.core.byteflow:stack ['$14compare_op.6', '$20binary_subscr.9', '$x22.10', '$const24.11']
+DEBUG:numba.core.byteflow:dispatch pc=28, inst=COMPARE_OP(arg=5, lineno=1054)
+DEBUG:numba.core.byteflow:stack ['$14compare_op.6', '$20binary_subscr.9', '$26binary_subscr.12']
+DEBUG:numba.core.byteflow:dispatch pc=30, inst=BINARY_AND(arg=None, lineno=1054)
+DEBUG:numba.core.byteflow:stack ['$14compare_op.6', '$28compare_op.13']
+DEBUG:numba.core.byteflow:dispatch pc=32, inst=RETURN_VALUE(arg=None, lineno=1054)
+DEBUG:numba.core.byteflow:stack ['$30binary_and.14']
+DEBUG:numba.core.byteflow:end state. edges=[]
+DEBUG:numba.core.byteflow:-------------------------Prune PHIs-------------------------
+DEBUG:numba.core.byteflow:Used_phis: defaultdict(&lt;class 'set'&gt;, {State(pc_initial=0 nstack_initial=0): set()})
+DEBUG:numba.core.byteflow:defmap: {}
+DEBUG:numba.core.byteflow:phismap: defaultdict(&lt;class 'set'&gt;, {})
+DEBUG:numba.core.byteflow:changing phismap: defaultdict(&lt;class 'set'&gt;, {})
+DEBUG:numba.core.byteflow:keep phismap: {}
+DEBUG:numba.core.byteflow:new_out: defaultdict(&lt;class 'dict'&gt;, {})
+DEBUG:numba.core.byteflow:----------------------DONE Prune PHIs-----------------------
+DEBUG:numba.core.byteflow:block_infos State(pc_initial=0 nstack_initial=0):
+AdaptBlockInfo(insts=((0, {}), (2, {'res': '$x2.0'}), (4, {'res': '$const4.1'}), (6, {'index': '$const4.1', 'target': '$x2.0', 'res': '$6binary_subscr.2'}), (8, {'res': '$x8.3'}), (10, {'res': '$const10.4'}), (12, {'index': '$const10.4', 'target': '$x8.3', 'res': '$12binary_subscr.5'}), (14, {'lhs': '$6binary_subscr.2', 'rhs': '$12binary_subscr.5', 'res': '$14compare_op.6'}), (16, {'res': '$x16.7'}), (18, {'res': '$const18.8'}), (20, {'index': '$const18.8', 'target': '$x16.7', 'res': '$20binary_subscr.9'}), (22, {'res': '$x22.10'}), (24, {'res': '$const24.11'}), (26, {'index': '$const24.11', 'target': '$x22.10', 'res': '$26binary_subscr.12'}), (28, {'lhs': '$20binary_subscr.9', 'rhs': '$26binary_subscr.12', 'res': '$28compare_op.13'}), (30, {'lhs': '$14compare_op.6', 'rhs': '$28compare_op.13', 'res': '$30binary_and.14'}), (32, {'retval': '$30binary_and.14', 'castval': '$32return_value.15'})), outgoing_phis={}, blockstack=(), active_try_block=None, outgoing_edgepushed={})
+DEBUG:numba.core.interpreter:label 0:
+    x = arg(0, name=x)                       ['x']
+    $const4.1 = const(int, 0)                ['$const4.1']
+    $6binary_subscr.2 = getitem(value=x, index=$const4.1, fn=&lt;built-in function getitem&gt;) ['$6binary_subscr.2', '$const4.1', 'x']
+    $const10.4 = const(int, -1)              ['$const10.4']
+    $12binary_subscr.5 = getitem(value=x, index=$const10.4, fn=&lt;built-in function getitem&gt;) ['$12binary_subscr.5', '$const10.4', 'x']
+    $14compare_op.6 = $6binary_subscr.2 &gt; $12binary_subscr.5 ['$12binary_subscr.5', '$14compare_op.6', '$6binary_subscr.2']
+    $const18.8 = const(int, 0)               ['$const18.8']
+    $20binary_subscr.9 = getitem(value=x, index=$const18.8, fn=&lt;built-in function getitem&gt;) ['$20binary_subscr.9', '$const18.8', 'x']
+    $const24.11 = const(int, 1)              ['$const24.11']
+    $26binary_subscr.12 = getitem(value=x, index=$const24.11, fn=&lt;built-in function getitem&gt;) ['$26binary_subscr.12', '$const24.11', 'x']
+    $28compare_op.13 = $20binary_subscr.9 &gt;= $26binary_subscr.12 ['$20binary_subscr.9', '$26binary_subscr.12', '$28compare_op.13']
+    $30binary_and.14 = $14compare_op.6 &amp; $28compare_op.13 ['$14compare_op.6', '$28compare_op.13', '$30binary_and.14']
+    $32return_value.15 = cast(value=$30binary_and.14) ['$30binary_and.14', '$32return_value.15']
+    return $32return_value.15                ['$32return_value.15']
+
+DEBUG:numba.core.byteflow:bytecode dump:
+&gt;          0    NOP(arg=None, lineno=1060)
+           2    LOAD_FAST(arg=0, lineno=1060)
+           4    LOAD_CONST(arg=1, lineno=1060)
+           6    BINARY_SUBSCR(arg=None, lineno=1060)
+           8    LOAD_FAST(arg=0, lineno=1060)
+          10    LOAD_CONST(arg=2, lineno=1060)
+          12    BINARY_SUBSCR(arg=None, lineno=1060)
+          14    COMPARE_OP(arg=0, lineno=1060)
+          16    LOAD_FAST(arg=0, lineno=1060)
+          18    LOAD_CONST(arg=1, lineno=1060)
+          20    BINARY_SUBSCR(arg=None, lineno=1060)
+          22    LOAD_FAST(arg=0, lineno=1060)
+          24    LOAD_CONST(arg=3, lineno=1060)
+          26    BINARY_SUBSCR(arg=None, lineno=1060)
+          28    COMPARE_OP(arg=1, lineno=1060)
+          30    BINARY_AND(arg=None, lineno=1060)
+          32    RETURN_VALUE(arg=None, lineno=1060)
+DEBUG:numba.core.byteflow:pending: deque([State(pc_initial=0 nstack_initial=0)])
+DEBUG:numba.core.byteflow:stack: []
+DEBUG:numba.core.byteflow:dispatch pc=0, inst=NOP(arg=None, lineno=1060)
+DEBUG:numba.core.byteflow:stack []
+DEBUG:numba.core.byteflow:dispatch pc=2, inst=LOAD_FAST(arg=0, lineno=1060)
+DEBUG:numba.core.byteflow:stack []
+DEBUG:numba.core.byteflow:dispatch pc=4, inst=LOAD_CONST(arg=1, lineno=1060)
+DEBUG:numba.core.byteflow:stack ['$x2.0']
+DEBUG:numba.core.byteflow:dispatch pc=6, inst=BINARY_SUBSCR(arg=None, lineno=1060)
+DEBUG:numba.core.byteflow:stack ['$x2.0', '$const4.1']
+DEBUG:numba.core.byteflow:dispatch pc=8, inst=LOAD_FAST(arg=0, lineno=1060)
+DEBUG:numba.core.byteflow:stack ['$6binary_subscr.2']
+DEBUG:numba.core.byteflow:dispatch pc=10, inst=LOAD_CONST(arg=2, lineno=1060)
+DEBUG:numba.core.byteflow:stack ['$6binary_subscr.2', '$x8.3']
+DEBUG:numba.core.byteflow:dispatch pc=12, inst=BINARY_SUBSCR(arg=None, lineno=1060)
+DEBUG:numba.core.byteflow:stack ['$6binary_subscr.2', '$x8.3', '$const10.4']
+DEBUG:numba.core.byteflow:dispatch pc=14, inst=COMPARE_OP(arg=0, lineno=1060)
+DEBUG:numba.core.byteflow:stack ['$6binary_subscr.2', '$12binary_subscr.5']
+DEBUG:numba.core.byteflow:dispatch pc=16, inst=LOAD_FAST(arg=0, lineno=1060)
+DEBUG:numba.core.byteflow:stack ['$14compare_op.6']
+DEBUG:numba.core.byteflow:dispatch pc=18, inst=LOAD_CONST(arg=1, lineno=1060)
+DEBUG:numba.core.byteflow:stack ['$14compare_op.6', '$x16.7']
+DEBUG:numba.core.byteflow:dispatch pc=20, inst=BINARY_SUBSCR(arg=None, lineno=1060)
+DEBUG:numba.core.byteflow:stack ['$14compare_op.6', '$x16.7', '$const18.8']
+DEBUG:numba.core.byteflow:dispatch pc=22, inst=LOAD_FAST(arg=0, lineno=1060)
+DEBUG:numba.core.byteflow:stack ['$14compare_op.6', '$20binary_subscr.9']
+DEBUG:numba.core.byteflow:dispatch pc=24, inst=LOAD_CONST(arg=3, lineno=1060)
+DEBUG:numba.core.byteflow:stack ['$14compare_op.6', '$20binary_subscr.9', '$x22.10']
+DEBUG:numba.core.byteflow:dispatch pc=26, inst=BINARY_SUBSCR(arg=None, lineno=1060)
+DEBUG:numba.core.byteflow:stack ['$14compare_op.6', '$20binary_subscr.9', '$x22.10', '$const24.11']
+DEBUG:numba.core.byteflow:dispatch pc=28, inst=COMPARE_OP(arg=1, lineno=1060)
+DEBUG:numba.core.byteflow:stack ['$14compare_op.6', '$20binary_subscr.9', '$26binary_subscr.12']
+DEBUG:numba.core.byteflow:dispatch pc=30, inst=BINARY_AND(arg=None, lineno=1060)
+DEBUG:numba.core.byteflow:stack ['$14compare_op.6', '$28compare_op.13']
+DEBUG:numba.core.byteflow:dispatch pc=32, inst=RETURN_VALUE(arg=None, lineno=1060)
+DEBUG:numba.core.byteflow:stack ['$30binary_and.14']
+DEBUG:numba.core.byteflow:end state. edges=[]
+DEBUG:numba.core.byteflow:-------------------------Prune PHIs-------------------------
+DEBUG:numba.core.byteflow:Used_phis: defaultdict(&lt;class 'set'&gt;, {State(pc_initial=0 nstack_initial=0): set()})
+DEBUG:numba.core.byteflow:defmap: {}
+DEBUG:numba.core.byteflow:phismap: defaultdict(&lt;class 'set'&gt;, {})
+DEBUG:numba.core.byteflow:changing phismap: defaultdict(&lt;class 'set'&gt;, {})
+DEBUG:numba.core.byteflow:keep phismap: {}
+DEBUG:numba.core.byteflow:new_out: defaultdict(&lt;class 'dict'&gt;, {})
+DEBUG:numba.core.byteflow:----------------------DONE Prune PHIs-----------------------
+DEBUG:numba.core.byteflow:block_infos State(pc_initial=0 nstack_initial=0):
+AdaptBlockInfo(insts=((0, {}), (2, {'res': '$x2.0'}), (4, {'res': '$const4.1'}), (6, {'index': '$const4.1', 'target': '$x2.0', 'res': '$6binary_subscr.2'}), (8, {'res': '$x8.3'}), (10, {'res': '$const10.4'}), (12, {'index': '$const10.4', 'target': '$x8.3', 'res': '$12binary_subscr.5'}), (14, {'lhs': '$6binary_subscr.2', 'rhs': '$12binary_subscr.5', 'res': '$14compare_op.6'}), (16, {'res': '$x16.7'}), (18, {'res': '$const18.8'}), (20, {'index': '$const18.8', 'target': '$x16.7', 'res': '$20binary_subscr.9'}), (22, {'res': '$x22.10'}), (24, {'res': '$const24.11'}), (26, {'index': '$const24.11', 'target': '$x22.10', 'res': '$26binary_subscr.12'}), (28, {'lhs': '$20binary_subscr.9', 'rhs': '$26binary_subscr.12', 'res': '$28compare_op.13'}), (30, {'lhs': '$14compare_op.6', 'rhs': '$28compare_op.13', 'res': '$30binary_and.14'}), (32, {'retval': '$30binary_and.14', 'castval': '$32return_value.15'})), outgoing_phis={}, blockstack=(), active_try_block=None, outgoing_edgepushed={})
+DEBUG:numba.core.interpreter:label 0:
+    x = arg(0, name=x)                       ['x']
+    $const4.1 = const(int, 0)                ['$const4.1']
+    $6binary_subscr.2 = getitem(value=x, index=$const4.1, fn=&lt;built-in function getitem&gt;) ['$6binary_subscr.2', '$const4.1', 'x']
+    $const10.4 = const(int, -1)              ['$const10.4']
+    $12binary_subscr.5 = getitem(value=x, index=$const10.4, fn=&lt;built-in function getitem&gt;) ['$12binary_subscr.5', '$const10.4', 'x']
+    $14compare_op.6 = $6binary_subscr.2 &lt; $12binary_subscr.5 ['$12binary_subscr.5', '$14compare_op.6', '$6binary_subscr.2']
+    $const18.8 = const(int, 0)               ['$const18.8']
+    $20binary_subscr.9 = getitem(value=x, index=$const18.8, fn=&lt;built-in function getitem&gt;) ['$20binary_subscr.9', '$const18.8', 'x']
+    $const24.11 = const(int, 1)              ['$const24.11']
+    $26binary_subscr.12 = getitem(value=x, index=$const24.11, fn=&lt;built-in function getitem&gt;) ['$26binary_subscr.12', '$const24.11', 'x']
+    $28compare_op.13 = $20binary_subscr.9 &lt;= $26binary_subscr.12 ['$20binary_subscr.9', '$26binary_subscr.12', '$28compare_op.13']
+    $30binary_and.14 = $14compare_op.6 &amp; $28compare_op.13 ['$14compare_op.6', '$28compare_op.13', '$30binary_and.14']
+    $32return_value.15 = cast(value=$30binary_and.14) ['$30binary_and.14', '$32return_value.15']
+    return $32return_value.15                ['$32return_value.15']
+
+Traceback (most recent call last):
+  File &quot;train.py&quot;, line 23, in &lt;module&gt;
+    from models import (
+  File &quot;E:\vits\models.py&quot;, line 10, in &lt;module&gt;
+    import monotonic_align
+  File &quot;E:\vits\monotonic_align\__init__.py&quot;, line 3, in &lt;module&gt;
+    from .monotonic_align.core import maximum_path_c
+ModuleNotFoundError: No module named 'monotonic_align.monotonic_align'
+</code></pre>
+<p>创建了<code>E:\vits\monotonic_align\__pycache__</code>和<code>E:\vits\__pycache__</code>。<br />
+ModuleNotFoundError：没有名为“monotonic_align.monotonic_align”的模块<br />
+构建单调对齐搜索并运行预处理</p>
+<pre><code class="language-bash"># Cython-version Monotonoic Alignment Search
+cd monotonic_align
+python setup.py build_ext --inplace
+</code></pre>
+<p>cmd运行结果——</p>
+<pre><code class="language-bash">Administrator@AUTOBVT-Q90417J MINGW64 /e/vits (main)
+$ cd monotonic_align
+
+Administrator@AUTOBVT-Q90417J MINGW64 /e/vits/monotonic_align (main)
+$ python setup.py build_ext --inplace
+Compiling core.pyx because it changed.
+[1/1] Cythonizing core.pyx
+running build_ext
+building 'monotonic_align.core' extension
+C:\Program Files\Python38\lib\site-packages\Cython\Compiler\Main.py:369: FutureWarning: Cython directive 'language_level' not set, using 2 for now (Py2). This will change in a later release! File: E:\vits\monotonic_align\core.pyx
+  tree = Parsing.p_module(s, pxd, full_module_name)
+error: Unable to find vcvarsall.bat
+</code></pre>
+<p>报告了两个错误<br />
+1、<code>C:\Program Files\Python38\lib\site-packages\Cython\Compiler\Main.py:369: FutureWarning: Cython directive 'language_level' not set, using 2 for now (Py2). This will change in a later release!</code></p>
+<p>如果你期望编译的版本不是python2，那就指定自己要用哪个版本编译，或者在每个要编译的版本 .py 文件顶上添加一行指定cython版本，即<code># cython: language_level=3</code>，但如果有成千上成个 .py 或 .pyx 文件，就不好处理了，在 setup.py 中添加：</p>
+<pre><code class="language-bash">cythonize(module_item,compiler_directives={'language_level': '3'})
+</code></pre>
+<blockquote>
+<p>此处摘自<a href="https://www.cnblogs.com/nanfei/p/16888555.html">Cython directive &rsquo;language_level&rsquo; not set, using 2 for now (Py2)</a><br />
+<a href="https://blog.csdn.net/weixin_43272781/article/details/112757469">Cython——[FutureWarning: Cython directive ‘language_level’ not set, using 2 for now (Py2)]解决方案</a><br />
+2、在运行带Cython模块的py文件时，有可能输出如下报错信息：</p>
+</blockquote>
+<pre><code class="language-bash">error: Unable to find vcvarsall.bat
+</code></pre>
+<p>原因是没有找到vcvarsall.bat指定的vc++编译器进行编译。大多数解决方案都要求安装Visual Studio。<br />
+当前主流Python版本与VC和VS的版本对应关系及各版本VS下载地址：</p>
+<table>
+<thead>
+<tr>
+<th align="center">CPython</th>
+<th align="center">Visual C++</th>
+<th align="center">Visual Studio</th>
+<th align="center">Visual Studio下载地址</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center">2.6, 2.7, 3.0, 3.1, 3.2</td>
+<td align="center">9.0</td>
+<td align="center">Visual Studio 2008</td>
+<td align="center"><a href="http://www.microsoft.com/en-us/download/details.aspx?id=29">x86下载</a> <a href="http://www.microsoft.com/en-us/download/details.aspx?id=15336">x64下载</a></td>
+</tr>
+<tr>
+<td align="center">3.3, 3.4</td>
+<td align="center">10.0</td>
+<td align="center">Visual Studio 2010</td>
+<td align="center"><a href="https://www.microsoft.com/en-us/download/details.aspx?id=5555">x86下载</a> <a href="http://www.microsoft.com/en-us/download/details.aspx?id=14632">x64下载</a></td>
+</tr>
+<tr>
+<td align="center">3.5</td>
+<td align="center">14.0</td>
+<td align="center">Visual Studio 2015</td>
+<td align="center"><a href="http://www.microsoft.com/en-us/download/details.aspx?id=53840">下载</a></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>上表摘自<a href="https://blog.csdn.net/wengduke/article/details/85331706">Cython出现错误：Unable to find vcvarsall.bat</a><br />
+<a href="https://blog.csdn.net/Draymond_666/article/details/85091235">无需安装VS，一行命令解决&quot;Unable to find vcvarsall.bat&quot;</a>提供了另一种解决方法</p>
+</blockquote>
+<p>运行环境</p>
+<ul>
+<li>Windows 10 (64-bit)</li>
+<li>Python 3.7</li>
+</ul>
+<p>1、安装anaconda。Anaconda强大的包管理和环境管理可以帮助我们节省大量时间与精力，让我们能更专注于代码，而不是把精力花在各种莫名其妙的环境或依赖问题上。<br />
+2、在anaconda的命令行中输入命令：<code>conda install libpython</code></p>
+<p>我用pip安装它：<code>pip install libpython</code><br />
+cmd运行结果——</p>
+<pre><code class="language-bash">$ pip install libpython
+Collecting libpython
+  Downloading libpython-0.2.tar.gz (15 kB)
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Requirement already satisfied: requests in c:\program files\python38\lib\site-packages (from libpython) (2.28.2)
+Requirement already satisfied: idna&lt;4,&gt;=2.5 in c:\program files\python38\lib\site-packages (from requests-&gt;libpython) (3.4)
+Requirement already satisfied: urllib3&lt;1.27,&gt;=1.21.1 in c:\program files\python38\lib\site-packages (from requests-&gt;libpython) (1.26.14)
+Requirement already satisfied: certifi&gt;=2017.4.17 in c:\program files\python38\lib\site-packages (from requests-&gt;libpython) (2022.12.7)
+Requirement already satisfied: charset-normalizer&lt;4,&gt;=2 in c:\program files\python38\lib\site-packages (from requests-&gt;libpython) (3.0.1)
+Building wheels for collected packages: libpython
+  Building wheel for libpython (setup.py): started
+  Building wheel for libpython (setup.py): finished with status 'done'
+  Created wheel for libpython: filename=libpython-0.2-py3-none-any.whl size=14410 sha256=c8c0bf0dbd5502f14e73d0da51314ce2507c4e118dc866d6722720c3f5c8c743
+  Stored in directory: c:\users\administrator\appdata\local\pip\cache\wheels\f8\0e\ae\9a8610c41be91787c7899e435d6bcb161fa8df32ea3d371ecf
+Successfully built libpython
+Installing collected packages: libpython
+Successfully installed libpython-0.2
+</code></pre>
+<p>回到「构建单调对齐搜索并运行预处理」，看看会发生什么</p>
+<pre><code class="language-bash">Administrator@AUTOBVT-Q90417J MINGW64 /e/vits (main)
+$ cd monotonic_align
+
+Administrator@AUTOBVT-Q90417J MINGW64 /e/vits/monotonic_align (main)
+$ python setup.py build_ext --inplace
+running build_ext
+building 'monotonic_align.core' extension
+error: Unable to find vcvarsall.bat
+</code></pre>
+<p>即便卸载 libpython 也不再出现</p>
+<pre><code class="language-bash">C:\Program Files\Python38\lib\site-packages\Cython\Compiler\Main.py:369: FutureWarning: Cython directive 'language_level' not set, using 2 for now (Py2). This will change in a later release! File: E:\vits\monotonic_align\core.pyx
+  tree = Parsing.p_module(s, pxd, full_module_name)
+</code></pre>
+<p>删掉本地仓库重来方重现报错<br />
+看来在Windows 7 上安装 libpython 可能解决不了问题……</p>
+<pre><code class="language-bash"># Preprocessing (g2p) for your own datasets. Preprocessed phonemes for LJ Speech and VCTK have been already provided.
+# python preprocess.py --text_index 1 --filelists filelists/ljs_audio_text_train_filelist.txt filelists/ljs_audio_text_val_filelist.txt filelists/ljs_audio_text_test_filelist.txt 
+# python preprocess.py --text_index 2 --filelists filelists/vctk_audio_sid_text_train_filelist.txt filelists/vctk_audio_sid_text_val_filelist.txt filelists/vctk_audio_sid_text_test_filelist.txt
+</code></pre>
+<p>cmd运行结果——</p>
+<pre><code class="language-bash">$ python preprocess.py --text_index 1 --filelists filelists/ljs_audio_text_train_filelist.txt filelists/ljs_audio_text_val_filelist.txt filelists/ljs_audio_text_test_filelist.txt
+START: filelists/ljs_audio_text_train_filelist.txt
+Traceback (most recent call last):
+  File &quot;preprocess.py&quot;, line 20, in &lt;module&gt;
+    cleaned_text = text._clean_text(original_text, args.text_cleaners)
+  File &quot;E:\vits\text\__init__.py&quot;, line 53, in _clean_text
+    text = cleaner(text)
+  File &quot;E:\vits\text\cleaners.py&quot;, line 98, in english_cleaners2
+    phonemes = phonemize(text, language='en-us', backend='espeak', strip=True, preserve_punctuation=True, with_stress=True)
+  File &quot;C:\Program Files\Python38\lib\site-packages\phonemizer\phonemize.py&quot;, line 206, in phonemize
+    phonemizer = BACKENDS[backend](
+  File &quot;C:\Program Files\Python38\lib\site-packages\phonemizer\backend\espeak\espeak.py&quot;, line 45, in __init__
+    super().__init__(
+  File &quot;C:\Program Files\Python38\lib\site-packages\phonemizer\backend\espeak\base.py&quot;, line 39, in __init__
+    super().__init__(
+  File &quot;C:\Program Files\Python38\lib\site-packages\phonemizer\backend\base.py&quot;, line 77, in __init__
+    raise RuntimeError(  # pragma: nocover
+RuntimeError: espeak not installed on your system
+</code></pre>
+<p>创建了<code>E:\vits\text\__pycache__</code>和<code>E:\vits\__pycache__</code>。<br />
+<strong>解决方法</strong>：<br />
+<a href="https://www.bilibili.com/read/cv19743844">RuntimeError: espeak not installed on your system【已解决】</a><br />
+<a href="https://github.com/bootphon/phonemizer/issues/44"> RuntimeError: espeak not installed on your system #44 </a></p>
+<h1 id="heading-4">未完待续</h1>
+<p><a href="https://kgithub.com/jaywalnut310/vits">jaywalnut310/vits</a>坑就踩到这里，安装的依赖库严重影响Whisper正常使用。以后用Linux再试。<br />
+与<a href="https://kgithub.com/jaywalnut310/vits">jaywalnut310/vits</a>相关的「端到端语音合成模型VITS，日语数据训练」<a href="https://gitee.com/ikaros-521/vits-japanese">Ikaros/vits-japanese</a></p>
+<p><strong>下一篇开始学习</strong><br />
+<a href="https://kgithub.com/CjangCjengh/vits">CjangCjengh/vits</a><br />
+<a href="https://www.bilibili.com/video/BV1i24y1i7JY/">下江小春也能看懂的语音模型训练教程</a><br />
+<a href="https://www.bilibili.com/video/BV1yj411N7rt">【VITS/语音合成】使用『预训练模型』快速拟合你的语音模型</a></p>
+</span></div>
+                        </div>
+                        
+                        <div class="post-container">
+                            <p class="post-title">
                                 <a href="/post/ge-ren-vits-cai-keng-ji-lu/">在本地（Windows）从零开始训练VITS踩坑记录（一）</a>
                             </p>
                             <p class="post-meta">
@@ -2202,297 +2901,6 @@ o xxx.html命令将输出放入xxx.html文件中。<br />
 <a href="https://juejin.cn/post/6844903713417461768">在命令行使用 Pandoc 进行文件转换</a><br />
 <a href="https://zhuanlan.zhihu.com/p/49752930">在命令行使用 Pandoc 进行文件转换​</a><br />
 <a href="https://zhuanlan.zhihu.com/p/463379520">Windows下Pandoc使用指南</a></p>
-</span></div>
-                        </div>
-                        
-                        <div class="post-container">
-                            <p class="post-title">
-                                <a href="/post/latex-xin-shou-jiao-cheng-cong-ru-men-dao-ru-tu/">LaTeX新手教程：安装和配置</a>
-                            </p>
-                            <p class="post-meta">
-                                <span class="date meta-item">Posted at&nbsp;2023-02-02</span>
-                                
-                                
-                                <span class="meta-item">
-                                    <i class="fa fa-comment-o"></i>
-                                    <span>&nbsp;</span>
-                                    <a href="/post/latex-xin-shou-jiao-cheng-cong-ru-men-dao-ru-tu/#comments">Comments</a>
-                                </span>
-                                
-                                
-                                
-                                
-                                
-                                <span class="meta-item">
-                                    <i class="fa fa-tag"></i>
-                                    <span>&nbsp;</span>
-                                    
-                                    <a class="a-tag" href="/tag/technology/" title="Technology">Technology</a>
-                                    <span>&nbsp;</span>
-                                    
-                                </span>
-                                
-                            </p>
-                            
-                            
-                            <div class="post-feature-image">
-                                <a href="/post/latex-xin-shou-jiao-cheng-cong-ru-men-dao-ru-tu/">
-                                    <img src="/post-images/latex-xin-shou-jiao-cheng-cong-ru-men-dao-ru-tu.jpg" alt="LaTeX新手教程：安装和配置" loading="lazy" style="max-width: 100%; height: auto; margin: 15px 0;">
-                                </a>
-                            </div>
-                            
-
-                            <div class="post-abstract" v-pre><span class="post-summary-fallback" data-truncate="160" style="visibility: hidden;" v-pre><h1 id="latex">LaTeX介绍</h1>
-<p>LaTeX（LATEX，音译“拉泰赫”）是一种基于ΤΕΧ的排版系统，由美国计算机学家莱斯利·兰伯特（Leslie Lamport）在20世纪80年代初期开发，利用这种格式，即使使用者没有排版和程序设计的知识也可以充分发挥由TeX所提供的强大功能，能在几天、甚至几小时内生成很多具有书籍质量的印刷品。对于生成复杂表格和数学公式，这一点表现得尤为突出。因此它非常适用于生成高印刷质量的科技和数学类文档。这个系统同样适用于生成从简单的信件到完整书籍的所有其他种类的文档。</p>
-<p>LaTeX是一种“非所见即所得”的排版系统，用户需要输入特定的代码，保存在后缀为.tex的文件中，通过编译得到所需的pdf文件，例如以下代码：</p>
-<pre><code>\documentclass{article}
-\begin{document}
-Hello, world!
-\end{document}
-</code></pre>
-<p>最后输出的结果是一个pdf文件，内容是”Hello, world!“。</p>
-<h1 id="latex-1">安装LaTeX与配置环境</h1>
-<p>LaTeX的使用主要需要安装两个东西： 1. 根据平台选择一个TeX发行版进行安装，建议选择最全功能最多的版本。TeX发行版的概念相当于Linux及其发行版，Linux内核虽然只有一个，但是有很多基于内核的不同特色的Linux发行版，比如Ubuntu，Fedora等等不胜枚举。这里我们选择TeXlive。 2. 选择一个合适的LaTex编辑器。在安装好LaTeX环境以后，通常都会有一个自带的编辑器，比如CTex的WinEdt，MacTeX的TeXShop，不过功能并不强大，好比 Windows 记事本，只有一些基本的文本编辑功能。这里我们选择比较强大的TeXstudio。</p>
-<h2 id="tex-live">一、安装TeX Live</h2>
-<h3 id="1-">1. 下载</h3>
-<p>每个平台的简明操作指南：<br />
-<a href="https://tug.org/texlive/quickinstall.html">在Unix/GNU/Linux上安装</a><br />
-<a href="https://tug.org/texlive/windows.html">在Windows上安装</a><br />
-<a href="https://tug.org/mactex/">在MacOS上安装：MacTeX发行版</a><br />
-您可以阅读<a href="https://tug.org/texlive/doc.html">完整手册</a>了解所有可能性，包括自动安装和使用自定义存储库。<br />
-推荐下载离线安装包，然后安装的方式。可以使用<a href="http://www.tug.org/texlive/">官方</a>的镜像下载，也可以利用国内的镜像下载。<br />
-<img src="/post-images/1675346864859.png" alt="" /><br />
-<img src="/post-images/1675346872512.png" alt="" /><br />
-<img src="/post-images/1675346881015.png" alt="" /><br />
-<img src="/post-images/1675346962099.png" alt="" /><br />
-官网下载比较慢，我们可以利用国内的镜像网站来下载。<br />
-清华大学：https://mirrors.tuna.tsinghua.edu.cn/CTAN/systems/texlive/Images/texlive2022.iso；<br />
-北京交通大学：https://mirror.bjtu.edu.cn/ctan/systems/texlive/Images/<br />
-选择 texlive2022.iso（以此类推）；<br />
-上海交通大学：https://mirrors.sjtug.sjtu.edu.cn/ctan/systems/texlive/Images/<br />
-选择 texlive2022.iso（以此类推）；<br />
-中国科技大学：https://mirrors.ustc.edu.cn/CTAN/systems/texlive/Images/<br />
-选择 texlive2022.iso（以此类推）；<br />
-重庆大学：https://mirrors.cqu.edu.cn/CTAN/systems/texlive/Images/<br />
-选择 texlive2022.iso（以此类推）；<br />
-腾讯云：https://mirrors.cloud.tencent.com/CTAN/systems/texlive/Images/<br />
-选择 texlive2022.iso（以此类推）。<br />
-下载Torrent文件使用BT下载也是个不错的选择，试了一下下载速度还行，有公网的可以用BT下载。<br />
-<img src="/post-images/1675347109007.png" alt="" /></p>
-<h3 id="2-">2. 安装</h3>
-<p>将texlive2022.iso 文件解压，然后右键“以管理员身份运行”打开其中的install-tl-advanced.bat文件。<br />
-点击Advanced。<br />
-修改Directories TEXDIR: Installation root 为C://texlive/2022，安装。<br />
-安装完成，用时56分钟。<br />
-<img src="/post-images/1675523607120.PNG" alt="" /><br />
-验证是否安装成功，打开cmd，输入tex -version，如果出现版本号即说明安装成功。</p>
-<pre><code>Microsoft Windows [版本 6.1.7601]
-版权所有 (c) 2009 Microsoft Corporation。保留所有权利。
-
-C:\Users\Administrator&gt;tex -version
-TeX 3.141592653 (TeX Live 2022)
-kpathsea version 6.3.4
-Copyright 2022 D.E. Knuth.
-There is NO warranty.  Redistribution of this software is
-covered by the terms of both the TeX copyright and
-the Lesser GNU General Public License.
-For more information about these matters, see the file
-named COPYING and the TeX source.
-Primary author of TeX: D.E. Knuth.
-</code></pre>
-<p><strong>latex2021安装失败</strong></p>
-<p>1、运行install-tl-windows.bat批处理程序之后出现了No such file or directory&hellip;.</p>
-<p>是操作系统用户名是中文的原因，使用win + R打开命令行即可看见自己的操作系统的用户名，这个时候可以使用下面的方法解决：<br />
-右键桌面我的电脑（或者是计算机）图标，找到属性&ndash;&gt;高级系统设置&ndash;&gt;环境变量，在最上面一栏可以看到用户变量这个时候找到TEMP，TMP的属性值修改为：%SystemRoot%\TEMP，对于下面一栏中的系统变量也是一样修改为%SystemRoot%\TEMP，修改完成之后运行之后就可以正常安装latex了，可以修改latex安装到任意一个盘<br />
-————————————————<br />
-版权声明：本文为CSDN博主「yuzhang_zy」的原创文章，遵循CC 4.0 BY-SA版权协议，转载请附上原文出处链接及本声明。<br />
-原文链接：https://blog.csdn.net/qq_39445165/article/details/116561117</p>
-<p>2、texlive2021安装不成功（windows10），关于报错“Cannot open c&quot;\Users...”</p>
-<p>系统先前安装了ctex在C盘，根据官网（https://ctan.org/pkg/install-latex-guide-zh-cn ） 的安装介绍，已排查环境变量中【存在mingw，jdk的相关内容】或【缺失C:WIndowssystem32】的问题，但安装texlive2021时会出现如下报错</p>
-<pre><code>（...省略正常安装代码）
-Installing [0092/4151, time/total: 03:01/02:18:44]: alkalami [125k]
-Installing [0093/4151, time/total: 03:03/02:20:03]: allrunes [8078k]
-tar: Cannot open C:UsersSONGSH~1LOCALS~1TempaSp7tkKDBEqgXEYiSL2c/allrunes.r42221.tar: Permission denied
-TLUtils::untar: F:tlpkginstallertar.exe xmf C:UsersSONGSH~1LOCALS~1TempaSp7tkKDBEqgXEYiSL2c/allrunes.r42221.tar failed (in D:/texlive/2021/texmf-dist)
-TLPDB::_install_data: untar failed for F:/archive/allrunes.r42221.tar.xz
-TLUtils::install_packages: Failed to install allrunes
-Installation failed.
-Rerunning the installer will try to restart the installation.
-Or you can restart by running the installer with:
-install-tl-windows.bat --profile installation.profile [YOUR-EXTRA-ARGS]
-or
-install-tl-advanced.bat --profile installation.profile [YOUR-EXTRA-ARGS]
-F:install-tl: Writing log in current directory: C:/WINDOWS/system32/install-tl.log
-Wide character in print at F:install-tl line 2486, &lt;STDIN&gt; line 6.
-Wide character in print at F:install-tl line 2486, &lt;STDIN&gt; line 6.
-Wide character in print at F:install-tl line 2486, &lt;STDIN&gt; line 6.
-Wide character in print at F:install-tl line 2486, &lt;STDIN&gt; line 6.
-</code></pre>
-<p>install-latex 最新版写了<a href="https://ctan.org/pkg/install-latex-guide-zh-cn">『如何在中文用户名下安装』</a><br />
-————————————————<br />
-原文链接：https://ask.latexstudio.net/ask/question/3809.html</p>
-<h3 id="3-">3. 卸载</h3>
-<p>Windows下Tex Live的安装目录，如C:\texlive\2022\tlpkg\installer，然后运行里边的uninst.bat文件。</p>
-<h2 id="texstudio">二、安装TeXstudio</h2>
-<h3 id="1--1">1. 下载及安装</h3>
-<p>直接去<a href="https://www.texstudio.org/">官网</a>下载，有时会上不去，可以到Github搜索<a href="https://github.com/texstudio-org/texstudio/releases">texstudio-org/texstudio</a>下载，也可以去<a href="https://texstudio.sourceforge.net/">这里</a>下载。下载后直接点击安装，一样选择安装路径，然后进行一些简单的设置。这里我选择“texstudio-4.4.1-win-qt6.exe”。<br />
-<img src="/post-images/1675350137103.png" alt="" /></p>
-<h3 id="2--1">2. 配置</h3>
-<p>依次找到Options→Configure TeXstudio→Commands，指定Commands命令的执行程序，将BibTeX、BibTeX 8-Bit、Biber的路径设置为TeXlive安装路径下对应EXE文件。<br />
-<img src="/post-images/1675350661854.webp" alt="" /><br />
-设置中文界面：安装结束后，一开始的打开界面是英文的，这里我们可以切换成中文。 依次点击：Options→Configure Texstudio→General→Language→zh_CN<br />
-<img src="/post-images/1675350629453.webp" alt="" /><br />
-添加行号：添加段落行号，这样可以很方便查看段落的某句话所在的位置，尤其是在运行报错时，有行号就非常方便查看错误的位置了。 依次点击：选项→设置Texstudio→显示高级选项→编辑器→显示行号→所有行号<br />
-<img src="/post-images/1675350555386.webp" alt="" /><br />
-设置编译器与编码：为了正常的输出中文，我们需要把默认编译器改成xelatex，utf-8编码。如果是为了编写英文论文，要用“pdflatex”。<br />
-<img src="/post-images/1675350580871.webp" alt="" /></p>
-<h3 id="3">3.测试</h3>
-<p>输入下述代码，运行，得到下述结果即代表安装配置成功。</p>
-<pre><code>\documentclass[11pt]{ctexart}  
-\usepackage[top=2cm, bottom=2cm, left=2cm, right=2cm]{geometry}  
-\usepackage{algorithm}  
-\usepackage{algorithmicx}  
-\usepackage{algpseudocode}  
-\usepackage{amsmath}  
-
-\floatname{algorithm}{算法}  
-\renewcommand{\algorithmicrequire}{\textbf{输入:}}  
-\renewcommand{\algorithmicensure}{\textbf{输出:}}  
-
-\begin{document}  
-    \begin{algorithm}  
-        \caption{用归并排序求逆序数}  
-        \begin{algorithmic}[1] %每行显示行号  
-            \Require $Array$数组，$n$数组大小  
-            \Ensure 逆序数  
-            \Function {MergerSort}{$Array, left, right$}  
-            \State $result \gets 0$  
-            \If {$left &lt; right$}  
-            \State $middle \gets (left + right) / 2$  
-            \State $result \gets result +$ \Call{MergerSort}{$Array, left, middle$}  
-            \State $result \gets result +$ \Call{MergerSort}{$Array, middle, right$}  
-            \State $result \gets result +$ \Call{Merger}{$Array,left,middle,right$}  
-            \EndIf  
-            \State \Return{$result$}  
-            \EndFunction  
-            \State  
-            \Function{Merger}{$Array, left, middle, right$}  
-            \State $i\gets left$  
-            \State $j\gets middle$  
-            \State $k\gets 0$  
-            \State $result \gets 0$  
-            \While{$i&lt;middle$ \textbf{and} $j&lt;right$}  
-            \If{$Array[i]&lt;Array[j]$}  
-            \State $B[k++]\gets Array[i++]$  
-            \Else  
-            \State $B[k++] \gets Array[j++]$  
-            \State $result \gets result + (middle - i)$  
-            \EndIf  
-            \EndWhile  
-            \While{$i&lt;middle$}  
-            \State $B[k++] \gets Array[i++]$  
-            \EndWhile  
-            \While{$j&lt;right$}  
-            \State $B[k++] \gets Array[j++]$  
-            \EndWhile  
-            \For{$i = 0 \to k-1$}  
-            \State $Array[left + i] \gets B[i]$  
-            \EndFor  
-            \State \Return{$result$}  
-            \EndFunction  
-        \end{algorithmic}  
-    \end{algorithm}  
-\end{document}
-</code></pre>
-<p><img src="/post-images/1675350508640.webp" alt="" /><br />
-————————————————<br />
-版权声明：本文为知乎博主「一个努力吃胖的小瘦子」「Dylaaan」的原创文章，遵循CC 4.0 BY-SA版权协议，转载请附上原文出处链接及本声明。<br />
-原文链接：<br />
-<a href="https://zhuanlan.zhihu.com/p/138586028">https://zhuanlan.zhihu.com/p/138586028</a><br />
-<a href="https://zhuanlan.zhihu.com/p/456055339">https://zhuanlan.zhihu.com/p/456055339</a></p>
-<h3 id="texstudio-1">Texstudio无法运行</h3>
-<p>双击启动提示<br />
-<code>“无法定位程序输入点CreateEventW于动态链接库api-ms-win-core-synch-l1-2-0.dll”</code></p>
-<p>windows 7 不支持Qt6，使用Qt5的平台能解决问题。也就是说，Windows 7 用户要么选择Qt5平台旧版本，要么弃用选择其他编辑器。</p>
-</span></div>
-                        </div>
-                        
-                        <div class="post-container">
-                            <p class="post-title">
-                                <a href="/post/gridea-ruo-gan-wen-ti-de-jie-jue-fang-fa/">Gridea若干问题的解决方法</a>
-                            </p>
-                            <p class="post-meta">
-                                <span class="date meta-item">Posted at&nbsp;2023-01-29</span>
-                                
-                                
-                                <span class="meta-item">
-                                    <i class="fa fa-comment-o"></i>
-                                    <span>&nbsp;</span>
-                                    <a href="/post/gridea-ruo-gan-wen-ti-de-jie-jue-fang-fa/#comments">Comments</a>
-                                </span>
-                                
-                                
-                                
-                                
-                                
-                                <span class="meta-item">
-                                    <i class="fa fa-tag"></i>
-                                    <span>&nbsp;</span>
-                                    
-                                    <a class="a-tag" href="/tag/technology/" title="Technology">Technology</a>
-                                    <span>&nbsp;</span>
-                                    
-                                </span>
-                                
-                            </p>
-                            
-                            
-                            <div class="post-feature-image">
-                                <a href="/post/gridea-ruo-gan-wen-ti-de-jie-jue-fang-fa/">
-                                    <img src="/post-images/gridea-ruo-gan-wen-ti-de-jie-jue-fang-fa.png" alt="Gridea若干问题的解决方法" loading="lazy" style="max-width: 100%; height: auto; margin: 15px 0;">
-                                </a>
-                            </div>
-                            
-
-                            <div class="post-abstract" v-pre><span class="post-summary-fallback" data-truncate="160" style="visibility: hidden;" v-pre><h3 id="heading">为什么检测远程链接失败？</h3>
-<p>远程连接失败说明你填错了，仔细检查各个配置内容</p>
-<h3 id="heading-1">提示同步成功，但是网站内容没有变化</h3>
-<p>域名配置要输入正确，ｇｉｔｈｈｕｂ博客格式为（用户名）．ｇｉｔｕｂ．ｉｏ</p>
-<h3 id="heading-2">ＣＮＡＭＥ是什么？</h3>
-<p>博客绑定的域名，没有就不填，填（用户名）．ｇｉｔｕｂ．ｉｏ没用</p>
-<h3 id="heading-3">每次同步不了是真难受</h3>
-<p>挂个梯子设置一下代理就可以了,HTTP代理选择Ｐｒｏｘｙ</p>
-<h3 id="heading-4">主题无法渲染</h3>
-<p>表现为ｃｓｓ样式无法加载<br />
-这并不是Ｇｒｉｄｅａ同步的问题，实际上即便选择本地output（C:\Users\Administrator.gridea\output） + Github Desktop（Ｇｉｔ工具）作为工作流依然无法渲染<br />
-实测Ｇｒｉｄｅａ本地打开状态下网页加载正常，但实际上读取的是本地　localhost:4000/　链接，点开任意一篇博文地址栏都会跳到　localhost:4000/……　链接，而关闭软件主题就会渲染失败。<br />
-推测为跳转链接的问题，打开html文件，搜索　localhost:4000/　，果然文件夹读取多为　localhost:4000/　开头，而不是　（用户名）.github.io/　，这应该是为了预览本地修改而设置的，我们只要把这些　localhost:4000/　替换成　（用户名）.github.io/　就能加载云端资源了。</p>
-<h3 id="gitalkissue-error-network-error">关于Gitalk找不到Issue Error: Network Error</h3>
-<pre><code>Gitalk 加载中 ...
-Error: Network Error
-F12 网络
-状态 已拦截
-方法 POST
-域名 https://cors-anywhere.azm.workers.dev/https://github.com/login/oauth/access_token
-文件 access_token
-发起者 gitalk.min.js:1(xhr)
-传输 NS_ERROR_DOM_BAD_URL
-</code></pre>
-<p>Gitalk Network Error问题处理 - 腾讯云开发者社区-腾讯云<br />
-<a href="https://cloud.tencent.com/developer/article/2093779">https://cloud.tencent.com/developer/article/2093779</a></p>
-<p>记录一次 Gitalk 问题排查过程 - 知乎<br />
-<a href="https://zhuanlan.zhihu.com/p/350735142">https://zhuanlan.zhihu.com/p/350735142</a><br />
-（Ｈｅｘｏ博客的解决方法）</p>
-<h3 id="valine">Valine评论系统</h3>
-<p>调不好咱还可以换Valine评论系统，教程如下——<br />
-<a href="https://valine.js.org/">Valine官网</a><br />
-<a href="https://kveln.cn/post/qE678A4ce">为你的Gridea博客加上Valine评论系统 | kveln&rsquo;s blog</a><br />
-<a href="https://blog.csdn.net/qq_43040688/article/details/106948388">搭建Gridea+gitee+Valine评论+Valine-Admin评论后台的个人博客</a><br />
-<a href="https://deserts.io/diy-a-comment-system/">Valine: 独立博客评论系统</a><br />
-<a href="https://draveness.me/git-comments-initialize/">自动初始化 Gitalk 和 Gitment 评论</a><br />
-简单粗暴的评论清空（测试的时候可以这么干）：<br />
-1、打开 <a href="https://console.leancloud.cn/apps">LeanCloud</a> ，重新创建应用，生成新的应用凭证<br />
-2、数据存储-结构化数据-删除Comment所有数据</p>
 </span></div>
                         </div>
                         
