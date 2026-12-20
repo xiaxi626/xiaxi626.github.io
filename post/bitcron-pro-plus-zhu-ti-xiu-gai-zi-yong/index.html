@@ -4,7 +4,7 @@
     <meta charset="utf-8">
 <meta name="X-UA-Compatible" content="IE=edge">
 <meta name="author" content="飞爱碧玉">
-<meta name="generator" content="Gridea Pro 0.0.0-dev">
+<meta name="generator" content="Gridea Pro 1.4.0">
 <title>vigourpine</title>
 
 
@@ -48,19 +48,19 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.10.0/katex.min.css">
 <meta name="description" content="修改的主题为gridea-theme-bitcron-pro-plus post.ejs 修改 找到—— &amp;lt;% if(typeof site.customConfig['valine']!=='undefined' &amp;amp;&amp;amp; site.customCon...">
 <link rel="canonical" href="https://xiaxi626.github.io/post/bitcron-pro-plus-zhu-ti-xiu-gai-zi-yong/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Bitcron Pro Plus主题修改（自用）","url":"https://xiaxi626.github.io/post/bitcron-pro-plus-zhu-ti-xiu-gai-zi-yong/","description":"修改的主题为gridea-theme-bitcron-pro-plus post.ejs 修改 找到—— \u0026lt;% if(typeof site.customConfig['valine']!=='undefined' \u0026amp;\u0026amp; site.customCon...","datePublished":"2023-08-03T19:16:12+08:00","dateModified":"2026-05-15T22:34:46+08:00","author":{"@type":"Person","name":"vigourpine"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/media/images/avatar.jpg"},"name":"vigourpine"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Bitcron Pro Plus主题修改（自用）","url":"https://xiaxi626.github.io/post/bitcron-pro-plus-zhu-ti-xiu-gai-zi-yong/","description":"修改的主题为gridea-theme-bitcron-pro-plus post.ejs 修改 找到—— \u0026lt;% if(typeof site.customConfig['valine']!=='undefined' \u0026amp;\u0026amp; site.customCon...","datePublished":"2023-08-03T19:16:12+08:00","dateModified":"2026-05-15T22:34:46+08:00","author":{"@type":"Person","name":"飞爱碧玉","url":"https://xiaxi626.github.io/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://xiaxi626.github.io/media/images/avatar.jpg"},"name":"vigourpine"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://xiaxi626.github.io","name":"vigourpine","position":1},{"@type":"ListItem","item":"https://xiaxi626.github.io/post/bitcron-pro-plus-zhu-ti-xiu-gai-zi-yong/","name":"Bitcron Pro Plus主题修改（自用）","position":2}]}</script>
 <meta property="og:title" content="Bitcron Pro Plus主题修改（自用）">
 <meta property="og:description" content="修改的主题为gridea-theme-bitcron-pro-plus post.ejs 修改 找到—— &amp;lt;% if(typeof site.customConfig['valine']!=='undefined' &amp;amp;&amp;amp; site.customCon...">
 <meta property="og:url" content="https://xiaxi626.github.io/post/bitcron-pro-plus-zhu-ti-xiu-gai-zi-yong/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="vigourpine">
-<meta property="og:image" content="/media/images/avatar.jpg">
+<meta property="og:image" content="https://xiaxi626.github.io/media/images/avatar.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://xiaxi626.github.io/post/bitcron-pro-plus-zhu-ti-xiu-gai-zi-yong/">
 <meta name="twitter:title" content="Bitcron Pro Plus主题修改（自用）">
 <meta name="twitter:description" content="修改的主题为gridea-theme-bitcron-pro-plus post.ejs 修改 找到—— &amp;lt;% if(typeof site.customConfig['valine']!=='undefined' &amp;amp;&amp;amp; site.customCon...">
-<meta name="twitter:image" content="/media/images/avatar.jpg">
+<meta name="twitter:image" content="https://xiaxi626.github.io/media/images/avatar.jpg">
 </head>
 <body>
     <div id="stage" class="container">
@@ -199,7 +199,7 @@
     
     
     <div class="post-content" v-pre><p>修改的主题为<a href="https://kgithub.com/Wu-jiyan/gridea-theme-bitcron-pro-plus">gridea-theme-bitcron-pro-plus</a></p>
-<h2 id="postejs-">post.ejs 修改</h2>
+<h2 id="postejs-修改">post.ejs 修改</h2>
 <p>找到——</p>
 <pre><code class="language-ejs">&lt;% if(typeof site.customConfig['valine']!=='undefined' &amp;&amp; site.customConfig['valine']) { %&gt;
 </code></pre>
@@ -221,8 +221,8 @@
 
 &lt;% } %&gt;
 </code></pre>
-<h2 id="valineejs-">Valine.ejs 修改</h2>
-<h3 id="1valine">1、替换Valine核心代码库</h3>
+<h2 id="valineejs-修改">Valine.ejs 修改</h2>
+<h3 id="1替换valine核心代码库">1、替换Valine核心代码库</h3>
 <pre><code class="language-ejs">&lt;!--Valine 的核心代码库--&gt;
 &lt;script src=&quot;//cdn.jsdelivr.net/npm/valine@1.4.4/dist/Valine.min.js&quot;&gt;&lt;/script&gt;
 </code></pre>
@@ -230,7 +230,7 @@
 <pre><code class="language-ejs">&lt;!--Valine 的核心代码库--&gt;
 &lt;script src=&quot;//cdnjs.cloudflare.com/ajax/libs/valine/1.5.1/Valine.min.js&quot;&gt;&lt;/script&gt;
 </code></pre>
-<h3 id="2">2、添加回复评论设置</h3>
+<h3 id="2添加回复评论设置">2、添加回复评论设置</h3>
 <pre><code class="language-ejs">&lt;script&gt;
     // 点击回复直接评论,官方版本点击回复时都是跳回到页面上方的评论框进行回复，评论框是固定不动的
     // 参考https://immmmm.com/valine-diy,用到jQuery
@@ -243,21 +243,21 @@
     })
 &lt;/script&gt;
 </code></pre>
-<h3 id="3qqqq">3、自动获取QQ昵称和QQ头像</h3>
+<h3 id="3自动获取qq昵称和qq头像">3、自动获取QQ昵称和QQ头像</h3>
 <p><code>new Valine</code>下添加</p>
 <pre><code class="language-ejs">enableQQ: 'true',
 </code></pre>
-<h3 id="4">4、评论列表分页</h3>
+<h3 id="4评论列表分页">4、评论列表分页</h3>
 <pre><code class="language-ejs">pageSize: '10',
 </code></pre>
-<h3 id="5ip">5、记录评论者IP</h3>
+<h3 id="5记录评论者ip">5、记录评论者IP</h3>
 <pre><code class="language-ejs">recordIP: 'true',
 </code></pre>
-<h3 id="6">6、必填字段</h3>
+<h3 id="6必填字段">6、必填字段</h3>
 <p>默认提示“昵称不能少于3个字符”、“请填写正确的邮件地址”</p>
 <pre><code class="language-ejs">requiredFields: ['nick','mail'],
 </code></pre>
-<h3 id="7">7、自定义表情</h3>
+<h3 id="7自定义表情">7、自定义表情</h3>
 <p>添加CDN和Maps，来源<a href="https://github.com/lrhtony/BiliEmoji/">BiliEmoji</a>。</p>
 <p>记得在<code>avatar:''</code>后加逗号“<code>,</code>”。</p>
 <pre><code class="language-ejs">        emojiCDN: '//i0.hdslb.com/bfs/emote/',
@@ -391,7 +391,7 @@
     }
 </code></pre>
 <p>bilibili的emojiCDN<code>emote/</code>可以塞到emojiMaps的文件名前，这样可以容纳<code>//i0.hdslb.com/bfs/emote/</code>链接下更多表情包，像【贴吧 | 哔哩哔哩动画 | Acfun | …】评论系统的多套表情切换功能需要魔改Valine代码，就不介绍了。</p>
-<h3 id="8valine">8、Valine添加一言</h3>
+<h3 id="8valine添加一言">8、Valine添加一言</h3>
 <p>修改<code>config.json</code>，<code>&quot;type&quot;: &quot;input&quot;,</code>改为<code>&quot;type&quot;: false,</code>。</p>
 <p>或者将<code>&quot;value&quot;: &quot;Just Go Go&quot;,</code>中的 Just Go Go 删去，再删掉Gridea软件主题设置中填写的 Just Go Go，这样看上去加载占位提示符会有点延迟。</p>
 <pre><code class="language-json">    {
@@ -414,7 +414,7 @@
     .catch(console.error)
 &lt;/script&gt;
 </code></pre>
-<h3 id="9valine">9、Valine添加每日诗句（可选）</h3>
+<h3 id="9valine添加每日诗句可选">9、Valine添加每日诗句（可选）</h3>
 <p>添加方法同上，加进去就行了。</p>
 <pre><code class="language-ejs">&lt;script src=&quot;https://sdk.jinrishici.com/v2/browser/jinrishici.js&quot; charset=&quot;utf-8&quot;&gt;&lt;/script&gt;
 &lt;script type=&quot;text/javascript&quot;&gt;
@@ -424,7 +424,7 @@
  })
 &lt;/script&gt;
 </code></pre>
-<h3 id="valineejs">我的<code>valine.ejs</code>代码</h3>
+<h3 id="我的valineejs代码">我的<code>valine.ejs</code>代码</h3>
 <style>
 
 pre {
@@ -630,8 +630,8 @@ pre {
 &lt;/script&gt;
 
 </code></pre>
-<h2 id="mainless-">main.less 修改</h2>
-<h3 id="1-veditor-">1、在 veditor 输入界面增加背景图</h3>
+<h2 id="mainless-修改">main.less 修改</h2>
+<h3 id="1在-veditor-输入界面增加背景图">1、在 veditor 输入界面增加背景图</h3>
 <p>将 CSS 加到你的博客样式文件中，图片改成你喜欢的。</p>
 <pre><code class="language-css">#veditor {
     background-image: url(https://cdn.jsdelivr.net/gh/drew233/cdn/20200409110727.webp);
@@ -643,44 +643,44 @@ pre {
 }
 </code></pre>
 <p>如果使用主题文件夹中的文件，url改为本地路径即可，如<code>../media/images/veditor-bg.gif</code>。</p>
-<h3 id="2-valine-powered-by">2、隐藏评论系统 Valine Powered By信息</h3>
+<h3 id="2隐藏评论系统-valine-powered-by信息">2、隐藏评论系统 Valine Powered By信息</h3>
 <p>main.less 中添加</p>
 <pre><code class="language-css">.vpower.txt-right {
   display: none;
 }
 </code></pre>
-<h3 id="3">3、评论头像旋转</h3>
+<h3 id="3评论头像旋转">3、评论头像旋转</h3>
 <p>main.less 中添加</p>
 <pre><code class="language-css">img.vimg:hover {
   transform: rotateZ(360deg);/*图像旋转360度*/
   transition: all 1.5s ease-in-out;/*给所有规定以慢速开始和结束的过渡效果1.5s*/
 }
 </code></pre>
-<h2 id="friendsejs-">friends.ejs 修改</h2>
+<h2 id="friendsejs-修改">friends.ejs 修改</h2>
 <p>Gridea软件菜单添加“友情链接 Internal /friends”，启用主题内置的友情链接，自定义配置编辑友链。</p>
-<h3 id="logo">友链LOGO</h3>
+<h3 id="友链logo">友链LOGO</h3>
 <p>LOGO采用<a href="https://api.iowen.cn/">api.iowen.cn</a>，根据URL地址获取网站 Favicon。</p>
 <p>需要获取图标的URL地址，如：<code>www.iowen.cn</code>，确保URL能够正常打开。</p>
 <p><strong>不需要 <code>http(s)://</code> ，且结尾必须填 <code>.png</code>。</strong></p>
 <p><strong>请求示例：</strong></p>
 <pre><code class="language-css">https://api.iowen.cn/favicon/www.iowen.cn.png
 </code></pre>
-<h3 id="1">1、移除友链以外内容（可选）</h3>
+<h3 id="1移除友链以外内容可选">1、移除友链以外内容（可选）</h3>
 <p>用<code>&lt;!--</code> <code>--&gt;</code>注释掉以下区域。</p>
 <pre><code class="language-html">&lt;div class=&quot;main&quot;&gt;&lt;div class=&quot;main-inner&quot;&gt;&lt;div class=&quot;content&quot;&gt;
 …
 &lt;/div&gt;&lt;/section&gt;
             &lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
 </code></pre>
-<h3 id="2-1">2、打开评论系统</h3>
+<h3 id="2打开评论系统">2、打开评论系统</h3>
 <p>同上，添加<code>&lt;% } else { %&gt;</code>。</p>
-<h3 id="3friends-desc">3、屏蔽friends-desc</h3>
+<h3 id="3屏蔽friends-desc">3、屏蔽friends-desc</h3>
 <p>注释掉friends-desc。</p>
 <pre><code class="language-ejs">&lt;!-- &lt;div class=&quot;friends-desc&quot;&gt; --&gt;
 &lt;!-- &lt;/div&gt; --&gt;
 </code></pre>
-<h2 id="friendsless-">friends.less 修改</h2>
-<h3 id="heading">友链部分居中</h3>
+<h2 id="friendsless-修改">friends.less 修改</h2>
+<h3 id="友链部分居中">友链部分居中</h3>
 <p>找到<code>friend-container</code>区域，添加<code>post-content</code>代码如下，</p>
 <pre><code class="language-css">.friend-container {
   display: flex;
@@ -706,7 +706,7 @@ pre {
       display: grid;grid-template-columns: repeat(2, 1fr);justify-items: center;
     }
 </code></pre>
-<h2 id="darkmodeless-">darkmode.less 修改</h2>
+<h2 id="darkmodeless-修改">darkmode.less 修改</h2>
 <p>添加暗黑模式背景图片，代码如下：</p>
 <pre><code class="language-less">//设置背景图片
 .darkmode {
@@ -718,7 +718,7 @@ pre {
 </code></pre>
 <p>本来想改成这样的，需要改<code>header.ejs</code>。</p>
 <p><img src="/post-images/1693490580879.png" alt="" /></p>
-<h2 id="footerejs-">footer.ejs 修改</h2>
+<h2 id="footerejs-修改">footer.ejs 修改</h2>
 <pre><code class="language-ejs">&lt;span style=&quot;display: inline;margin-right:15px;&quot;&gt;👁&lt;strong&gt;&lt;span id=&quot;busuanzi_value_site_pv&quot;&gt;&lt;/span&gt;&lt;/strong&gt;&lt;/span&gt;
 </code></pre>
 <p>前面添加——</p>
@@ -768,10 +768,10 @@ pre {
     font-size: .9em
 }
 </code></pre>
-<h2 id="xiaxi626gridea-theme-bitcron-pro-plushttpsgithubcomxiaxi626gridea-theme-bitcron-pro-plus">根据<a href="https://github.com/xiaxi626/gridea-theme-bitcron-pro-plus">xiaxi626/gridea-theme-bitcron-pro-plus</a>微调</h2>
+<h2 id="根据xiaxi626gridea-theme-bitcron-pro-plus微调">根据<a href="https://github.com/xiaxi626/gridea-theme-bitcron-pro-plus">xiaxi626/gridea-theme-bitcron-pro-plus</a>微调</h2>
 <p>想加载本地评论框背景图片，原<code>../media/images/veditor-bg.gif</code>前要加<code>/</code>。</p>
-<h2 id="heading-1">持续更新中</h2>
-<h3 id="heading-2">参考</h3>
+<h2 id="持续更新中">持续更新中</h2>
+<h3 id="参考">参考</h3>
 <p><a href="https://blog.csdn.net/wugenqiang/article/details/105744843">Hexo NexT 评论系统 Valine 的使用_valine.min.js_WuGenQiang的博客</a><br />
 <a href="https://blog.wittoy.com/archives/valine-custom/">Valine自定义表情与QQ邮箱头像支持 | Wittoy&rsquo;s Blog @ 篱落闲栈</a><br />
 <a href="https://kveln.cn/post/qE678A4ce/">为你的Gridea博客加上Valine评论系统 | kveln&rsquo;s blog</a><br />
@@ -982,6 +982,6 @@ pre {
       document.body.appendChild(s);
     })();
     </script>
-<script>console.log("\n%c ✦ Gridea Pro v0.0.0-dev %c · Theme: gridea-pro-theme-typography v1.2.3 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: gridea-pro-theme-typography v1.2.3 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

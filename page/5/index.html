@@ -4,7 +4,7 @@
     <meta charset="utf-8">
 <meta name="X-UA-Compatible" content="IE=edge">
 <meta name="author" content="飞爱碧玉">
-<meta name="generator" content="Gridea Pro 0.0.0-dev">
+<meta name="generator" content="Gridea Pro 1.4.0">
 <title>vigourpine</title>
 
 
@@ -47,13 +47,13 @@
 <meta property="og:url" content="https://xiaxi626.github.io/page/5/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="vigourpine">
-<meta property="og:image" content="/media/images/avatar.jpg">
+<meta property="og:image" content="https://xiaxi626.github.io/media/images/avatar.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://xiaxi626.github.io/page/5/">
 <meta name="twitter:title" content="vigourpine">
 <meta name="twitter:description" content="Welcome to Gridea Pro">
-<meta name="twitter:image" content="/media/images/avatar.jpg">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" crossorigin="anonymous">
+<meta name="twitter:image" content="https://xiaxi626.github.io/media/images/avatar.jpg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" crossorigin="anonymous">
 </head>
 <body>
     <div id="stage" class="container">
@@ -160,6 +160,102 @@
                         
                         <div class="post-container">
                             <p class="post-title">
+                                <a href="/post/com-surrogate-yi-ting-zhi-gong-zuo-zen-me-jie-jue/">Com Surrogate 已停止工作，怎么解决？</a>
+                            </p>
+                            <p class="post-meta">
+                                <span class="date meta-item">Posted at&nbsp;2023-03-17</span>
+                                
+                                
+                                <span class="meta-item">
+                                    <i class="fa fa-comment-o"></i>
+                                    <span>&nbsp;</span>
+                                    <a href="/post/com-surrogate-yi-ting-zhi-gong-zuo-zen-me-jie-jue/#comments">Comments</a>
+                                </span>
+                                
+                                
+                                
+                                
+                                
+                                <span class="meta-item">
+                                    <i class="fa fa-tag"></i>
+                                    <span>&nbsp;</span>
+                                    
+                                    <a class="a-tag" href="/tag/technology/" title="Technology">Technology</a>
+                                    <span>&nbsp;</span>
+                                    
+                                </span>
+                                
+                            </p>
+                            
+                            
+
+                            <div class="post-abstract" v-pre><span class="post-summary-fallback" data-truncate="160" style="visibility: hidden;" v-pre><h2 id="故障">故障</h2>
+<p>最近频繁遇到“Com Surrogate 已停止工作”</p>
+<pre><code class="language-error">  应用程序名:    DllHost.exe
+  应用程序版本:    6.1.7600.16385
+  应用程序时间戳:    4a5bca54
+  故障模块名称:    DL180pdfl.dll
+  故障模块版本:    18.0.0.2
+  故障模块时间戳:    5e4e9f10
+  异常代码:    c0000005
+  异常偏移:    000000000010c045
+  OS 版本:    6.1.7601.2.1.0.256.1
+  区域设置 ID:    2052
+  其他信息 1:    2d77
+  其他信息 2:    2d77fd4d485c292455d4611a06bf410b
+  其他信息 3:    480d
+  其他信息 4:    480dc49c94a08920f82ec978d8269db2
+
+联机阅读隐私声明:
+  http://go.microsoft.com/fwlink/?linkid=104288&amp;clcid=0x0804
+
+如果无法获取联机隐私声明，请脱机阅读我们的隐私声明:
+  C:\Windows\system32\zh-CN\erofflps.txt
+</code></pre>
+<h2 id="解决办法">解决办法</h2>
+<p><strong>第一种</strong></p>
+<p>找到 故障模块 文件，删除；</p>
+<p><strong>第二种</strong></p>
+<ol>
+<li>
+<p>点击“计算机” →“ 属性” → “高级系统设置” → “高级” → “性能 ”→ “设置”</p>
+</li>
+<li>
+<p>进入设置后，再点击进入“数据执行保护”</p>
+</li>
+<li>
+<p>选下面的“单选按钮为除下列选定程序之外的所有程序和服务启用DEP” 点添加，路径是C:\Windows\System32\dllhost.exe，其实默认就是 System32目录，直接输入 dllhost.exe 点打开，这样会弹出一个警告窗口，不要理，直接点确定</p>
+</li>
+<li>
+<p>点击确定后，然后重启计算机，这时你就会发现com surrogate已停止工作的故障已经解决了</p>
+</li>
+</ol>
+<p><strong>注</strong>：经测试，Windows 7 SP1 上数据执行保护提示“您不能在64-位可执行文件上设置 DEP 属性”。</p>
+<p><strong>第三种</strong></p>
+<p>1.Win+R调出运行框，输入Eventvwr.msc【注意大小写】打开事件查看器。</p>
+<p>2.展开Windows日志，应用程序，找到对应的Application Error日志，查看崩溃模块。</p>
+<p>3.如果崩溃模块属于第三方软件，则考虑卸载重装对应的软件。</p>
+<pre><code class="language-error">EventData 
+
+   DllHost.exe 
+   6.1.7600.16385 
+   4a5bca54 
+   DL180pdfl.dll 
+   18.0.0.2 
+   5e4e9f10 
+   c0000005 
+   000000000010c045 
+   5254 
+   01d958ce0149ceca 
+   C:\Windows\system32\DllHost.exe 
+   C:\Program Files (x86)\ABBYY FineReader 15\x64\DL180pdfl.dll 
+   435714bb-c4c1-11ed-b98c-f4b7e25ae2ec 
+</code></pre>
+</span></div>
+                        </div>
+                        
+                        <div class="post-container">
+                            <p class="post-title">
                                 <a href="/post/python-pip-an-zhuang-xie-zai-ming-ling-chang-yong-xuan-xiang-andchang-jian-wen-ti/">python Pip安装卸载，命令，常用选项&amp;常见问题</a>
                             </p>
                             <p class="post-meta">
@@ -197,7 +293,7 @@
 
                             <div class="post-abstract" v-pre><span class="post-summary-fallback" data-truncate="160" style="visibility: hidden;" v-pre><p>PIP是通用的Python包管理工具，可以方便安装、列出，卸载python的模块/库/包等。</p>
 <p>注意：在Python3.4（一说是3.6）及更新的版本中，PIP已经捆绑安装了，不需要再单独安装（应该需要更新）。</p>
-<h2 id="heading">安装卸载</h2>
+<h2 id="安装卸载">安装卸载</h2>
 <p>常见使用, 例如:<br />
 cmd下:<br />
 安装<code>pycurl</code>包</p>
@@ -254,7 +350,7 @@ pip uninstall -r requirements.txt
 or
 pip uninstall -r requirements.txt -y
 </code></pre>
-<h2 id="heading-1">命令</h2>
+<h2 id="命令">命令</h2>
 <pre><code class="language-bash">Commands:
   install                     Install packages.
   download                    Download packages.
@@ -274,7 +370,7 @@ pip uninstall -r requirements.txt -y
   debug                       Show information useful for debugging.
   help                        Show help for commands.
 </code></pre>
-<h2 id="heading-2">常用选项</h2>
+<h2 id="常用选项">常用选项</h2>
 <pre><code class="language-bash">General Options:
   -h, --help                  Show help.
   --debug                     Let unhandled exceptions propagate outside the
@@ -324,8 +420,8 @@ pip uninstall -r requirements.txt -y
   --use-deprecated &lt;feature&gt;  Enable deprecated functionality, that will be
                               removed in the future.
 </code></pre>
-<h2 id="heading-3">常见问题</h2>
-<h3 id="heading-4">问题一</h3>
+<h2 id="常见问题">常见问题</h2>
+<h3 id="问题一">问题一</h3>
 <blockquote>
 <p>ERROR: pip&rsquo;s dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.</p>
 </blockquote>
@@ -349,7 +445,7 @@ Successfully installed MarkupSafe-2.1.2 certifi-2022.12.7 charset-normalizer-2.1
 </code></pre>
 <center>实例</center>
 <p>重新安装这几个包</p>
-<h3 id="heading-5">问题二</h3>
+<h3 id="问题二">问题二</h3>
 <blockquote>
 <p>Read timed out 超时问题<br />
 <img src="/post-images/1678633653016.png" alt="" /><br />
@@ -362,7 +458,7 @@ pip install pyinstaller --user
 <p>使用–help去查看–user的作用<br />
 <img src="/post-images/1678634498524.png" alt="" /><br />
 大意就是：把这个包换个地方安装</p>
-<h3 id="heading-6">问题三</h3>
+<h3 id="问题三">问题三</h3>
 <blockquote>
 <p>你想要安装一个第三方包，但是没有权限将它安装到系统Python库中去。 或者，你可能想要安装一个供自己使用的包，而不是系统上面所有用户。</p>
 </blockquote>
@@ -373,11 +469,11 @@ pip install pyinstaller --user
 <pre><code class="language-bash">pip install --user packagename
 </code></pre>
 <p>在sys.path中用户的“site-packages”目录位于系统的“site-packages”目录之前。 因此，你安装在里面的包就比系统已安装的包优先级高 （尽管并不总是这样，要取决于第三方包管理器，比如distribute或pip）。</p>
-<h4 id="heading-7">讨论</h4>
+<h4 id="讨论">讨论</h4>
 <p>通常包会被安装到系统的site-packages目录中去，路径类似“/usr/local/lib/python3.3/site-packages”。 不过，这样做需要有管理员权限并且使用sudo命令。 就算你有这样的权限去执行命令，使用sudo去安装一个新的，可能没有被验证过的包有时候也不安全。</p>
 <p>安装包到用户目录中通常是一个有效的方案，它允许你创建一个自定义安装。</p>
 <p>另外，你还可以创建一个虚拟环境。</p>
-<h3 id="heading-8">问题四</h3>
+<h3 id="问题四">问题四</h3>
 <blockquote>
 <p>Installing build dependencies error安装构建依赖错误</p>
 </blockquote>
@@ -385,13 +481,13 @@ pip install pyinstaller --user
 一般这种都是因为缺乏一些依赖包导致的，可以考虑直接使用conda安装，</p>
 <pre><code class="language-bash">conda install -c conda-forge pyinstaller
 </code></pre>
-<h3 id="heading-9">问题五</h3>
+<h3 id="问题五">问题五</h3>
 <blockquote>
 <p>pip install 没反应怎么办<br />
 <img src="/post-images/1678634749364.png" alt="" /><br />
 用<code>python -m pip install</code>便可</p>
 </blockquote>
-<h2 id="heading-10">参考</h2>
+<h2 id="参考">参考</h2>
 <p><a href="https://python3-cookbook.readthedocs.io/zh_CN/latest/c10/p13_installing_packages_just_for_yourself.html">10.13 安装私有的包</a><br />
 <a href="https://cloud.tencent.com/developer/article/1743446">python用pip install时安装失败的一系列问题及解决方法</a></p>
 </span></div>
@@ -434,8 +530,8 @@ pip install pyinstaller --user
                             </div>
                             
 
-                            <div class="post-abstract" v-pre><span class="post-summary-fallback" data-truncate="160" style="visibility: hidden;" v-pre><h1 id="heading">前期准备</h1>
-<h2 id="heading-1">准备过程</h2>
+                            <div class="post-abstract" v-pre><span class="post-summary-fallback" data-truncate="160" style="visibility: hidden;" v-pre><h1 id="前期准备">前期准备</h1>
+<h2 id="准备过程">准备过程</h2>
 <blockquote>
 <p>Visit our <a href="https://jaywalnut310.github.io/vits-demo/index.html">demo</a> for audio samples.<br />
 We also provide the <a href="https://drive.google.com/drive/folders/1ksarh-cJf3F5eKJjLVWY0X1j1qsQqiS2?usp=sharing">pretrained models</a>.<br />
@@ -492,7 +588,7 @@ python setup.py build_ext --inplace
 # python preprocess.py --text_index 2 --filelists filelists/vctk_audio_sid_text_train_filelist.txt filelists/vctk_audio_sid_text_val_filelist.txt filelists/vctk_audio_sid_text_test_filelist.txt
 </code></pre>
 <p>翻回头我们看看数据集</p>
-<h3 id="ljspeech">LJspeech数据集</h3>
+<h3 id="ljspeech数据集">LJspeech数据集</h3>
 <p><strong>描述</strong>：<br />
 这是一个公共领域的语音数据集，由13,100个简短的音频剪辑组成，这些音频剪辑是单个说话者阅读7本非小说类书籍中的段落。为每个剪辑提供转录。短片的长度从1秒到10秒不等，总长度约为24小时。</p>
 <p>这些文本出版于1884年至1964年，属于公有领域。该音频于2016-17年由LibriVox项目录制，也属于公有领域。</p>
@@ -507,7 +603,7 @@ LJspeech数据集 1.1版<br />
 数据集：<a href="http://data.keithito.com/data/speech/LJSpeech-1.1.tar.bz2">http://data.keithito.com/data/speech/LJSpeech-1.1.tar.bz2</a> （用迅雷下载很快）<br />
 百度网盘地址：链接：<a href="https://pan.baidu.com/s/197LRZLNBb5gyREpYsMpkCg">https://pan.baidu.com/s/197LRZLNBb5gyREpYsMpkCg</a> 提取码：7o1a</p>
 <p>现在我没下载官方提供的预训练模型，</p>
-<h3 id="vctk">VCTK数据集</h3>
+<h3 id="vctk数据集">VCTK数据集</h3>
 <p><strong>描述</strong>：<br />
 CSTR VCTK语料库包括110名英语使用者使用不同口音发出的语音数据。每个演讲者朗读大约400个句子，这些句子选自一份报纸、rainbow文章和一段用于语音重音档案的启发段落。<br />
 文本是根据贪婪算法选择的，贪婪算法可以增加上下文和语音覆盖率。<br />
@@ -519,15 +615,15 @@ CSTR VCTK语料库包括110名英语使用者使用不同口音发出的语音�
 <a href="https://blog.csdn.net/weixin_45647721/article/details/125546132">关于VCTK数据集</a><br />
 <a href="https://datasets.activeloop.ai/docs/ml/datasets/vctk-dataset/">-MNIST dataset</a><br />
 <a href="https://tensorflow.google.cn/datasets/catalog/vctk">vctk</a></p>
-<h2 id="heading-2">训练示例</h2>
+<h2 id="训练示例">训练示例</h2>
 <pre><code class="language-bash"># LJ Speech
 python train.py -c configs/ljs_base.json -m ljs_base
 
 # VCTK
 python train_ms.py -c configs/vctk_base.json -m vctk_base
 </code></pre>
-<h1 id="heading-3">训练测试</h1>
-<h2 id="-ljspeech--vctk-">用 LJspeech 和 VCTK 数据集测试</h2>
+<h1 id="训练测试">训练测试</h1>
+<h2 id="用-ljspeech-和-vctk-数据集测试">用 LJspeech 和 VCTK 数据集测试</h2>
 <p>已下载 LJspeech 数据集并创建指向数据集文件夹的链接，没有下载预训练模型，直接运行</p>
 <pre><code class="language-bash"># LJ Speech
 python train.py -c configs/ljs_base.json -m ljs_base
@@ -773,7 +869,7 @@ error: Unable to find vcvarsall.bat
 </table>
 <blockquote>
 <p>上表摘自<a href="https://blog.csdn.net/wengduke/article/details/85331706">Cython出现错误：Unable to find vcvarsall.bat</a><br />
-<a href="https://blog.csdn.net/Draymond_666/article/details/85091235">无需安装VS，一行命令解决&quot;Unable to find vcvarsall.bat&quot;</a>提供了另一种解决方法</p>
+<a href="https://blog.csdn.net/Draymond_666/article/details/85091235">无需安装VS，一行命令解决“Unable to find vcvarsall.bat”</a>提供了另一种解决方法</p>
 </blockquote>
 <p>运行环境</p>
 <ul>
@@ -847,7 +943,7 @@ RuntimeError: espeak not installed on your system
 <strong>解决方法</strong>：<br />
 <a href="https://www.bilibili.com/read/cv19743844">RuntimeError: espeak not installed on your system【已解决】</a><br />
 <a href="https://github.com/bootphon/phonemizer/issues/44"> RuntimeError: espeak not installed on your system #44 </a></p>
-<h1 id="heading-4">未完待续</h1>
+<h1 id="未完待续">未完待续</h1>
 <p><a href="https://kgithub.com/jaywalnut310/vits">jaywalnut310/vits</a>坑就踩到这里，安装的依赖库严重影响Whisper正常使用。以后用Linux再试。<br />
 与<a href="https://kgithub.com/jaywalnut310/vits">jaywalnut310/vits</a>相关的「端到端语音合成模型VITS，日语数据训练」<a href="https://gitee.com/ikaros-521/vits-japanese">Ikaros/vits-japanese</a></p>
 <p><strong>下一篇开始学习</strong><br />
@@ -898,12 +994,12 @@ RuntimeError: espeak not installed on your system
 <p><strong>论文地址</strong>：<a href="http://proceedings.mlr.press/v139/kim21f/kim21f.pdf">Conditional Variational Autoencoder with Adversarial Learning for End-to-End Text-to-Speech</a></p>
 <p><strong>细读论文</strong>：<a href="https://zhuanlan.zhihu.com/p/419883319">细读经典：VITS，用于语音合成带有对抗学习的条件变分自编码器</a></p>
 <p><strong>VITS Github 仓库</strong>：<a href="https://github.com/jaywalnut310/vits">jaywalnut310/vits</a></p>
-<h1 id="heading">前期准备</h1>
+<h1 id="前期准备">前期准备</h1>
 <p><strong>硬件要求</strong>：<br />
 内存最好在16G以上。<br />
 显存最好在12G以上，最低也得6G，而且必须是支持CUDA的N卡。A卡目前理论上也有办法跑torch，但是非常复杂且麻烦。<br />
 中文互联网上没找到小白能用的VITS本地训练教程（注：特指jaywalnut310/vits）。目前我的电脑无法完成本地训练，又无法长时间科学上网（学习jaywalnut310/vits仓库对应的云端训练），只能尝试一下是否可以完成模型训练前的所有操作。</p>
-<h2 id="vitsreadme">VITS仓库README原文</h2>
+<h2 id="vits仓库readme原文">VITS仓库README原文</h2>
 <ol>
 <li>
 <p>Python &gt;= 3.6</p>
@@ -932,7 +1028,7 @@ python setup.py build_ext --inplace
 # python preprocess.py --text_index 1 --filelists filelists/ljs_audio_text_train_filelist.txt filelists/ljs_audio_text_val_filelist.txt filelists/ljs_audio_text_test_filelist.txt 
 # python preprocess.py --text_index 2 --filelists filelists/vctk_audio_sid_text_train_filelist.txt filelists/vctk_audio_sid_text_val_filelist.txt filelists/vctk_audio_sid_text_test_filelist.txt
 </code></pre>
-<h2 id="heading-1">准备过程</h2>
+<h2 id="准备过程">准备过程</h2>
 <ol start="0">
 <li>Windows 7 用户选择 Python 3.8</li>
 <li>克隆仓库</li>
@@ -954,7 +1050,7 @@ torchvision==0.7.0
 Unidecode==1.1.1
 </code></pre>
 <p>您可能需要先安装espeak：<code>apt-get install espeak</code></p>
-<h3 id="espeak">安装espeak</h3>
+<h3 id="安装espeak">安装espeak</h3>
 <p>Windows下的 apt-get 官网地址如下:https://chocolatey.org/<br />
 在Win7中尝试装chocolatey时挺折腾人的，可以看这两篇文章——<br />
 <a href="https://blog.csdn.net/u013253924/article/details/83149821">Windows7下的包管理器Chocolatey的安装</a><br />
@@ -1048,7 +1144,7 @@ espeak --compile=ru
 or python setup.py build to get the library in the build without installation.
 </code></pre>
 <p>至此，eSpeak安装完成，没有按照官方建议 <code>apt-get install espeak</code> 可能会出错。</p>
-<h3 id="-requirementstxt-">安装 requirements.txt 中相关包</h3>
+<h3 id="安装-requirementstxt-中相关包">安装 requirements.txt 中相关包</h3>
 <p>首先命令行输入 <code>pip list</code> 查看已安装的库或第三方包信息。</p>
 <pre><code class="language-bash">C:\Users\Administrator&gt;pip list
 Package            Version
@@ -1090,7 +1186,7 @@ scipy==1.5.2
 tensorboard==2.3.0
 Unidecode==1.1.1
 </code></pre>
-<h4 id="cython"><strong>安装Cython</strong></h4>
+<h4 id="安装cython"><strong>安装Cython</strong></h4>
 <p>安装Cython的最简单方法是使用pip：</p>
 <pre><code class="language-bash">pip install Cython
 </code></pre>
@@ -1119,7 +1215,7 @@ pip install torch-1.4.0+cpu-cp36-cp36m-win_amd64.whl (直接安装）
 <p>对于一次性构建，例如用于CI /测试，在PyPI上提供的一个轮组件未涵盖的平台上，它比完全源构建快得多，以安装未编译（较慢）的Cython版本</p>
 <pre><code class="language-bash">pip install Cython --install-option=&quot;--no-cython-compile&quot;
 </code></pre>
-<h4 id="librosa"><strong>安装librosa</strong></h4>
+<h4 id="安装librosa"><strong>安装librosa</strong></h4>
 <p>安装librosa的最简单方法是使用pip：</p>
 <pre><code class="language-bash">pip install librosa
 </code></pre>
@@ -1252,7 +1348,7 @@ Installing collected packages: msgpack, zipp, threadpoolctl, pycparser, platform
 Successfully installed audioread-3.0.0 cffi-1.15.1 decorator-5.1.1 importlib-metadata-6.0.0 joblib-1.2.0 lazy-loader-0.1 librosa-0.10.0 llvmlite-0.39.1 msgpack-1.0.4 numba-0.56.4 numpy-1.23.5 platformdirs-3.1.0 pooch-1.7.0 pycparser-2.21 scikit-learn-1.2.1 scipy-1.10.1 soundfile-0.12.1 soxr-0.3.4 threadpoolctl-3.1.0 zipp-3.15.0
 </code></pre>
 <p><a href="https://blog.csdn.net/zzc15806/article/details/79603994">librosa常用功能介绍</a></p>
-<h4 id="matplotlib"><strong>安装matplotlib</strong></h4>
+<h4 id="安装matplotlib"><strong>安装matplotlib</strong></h4>
 <p><a href="https://matplotlib.net/stable/users/index.html">matplotlib用户指南</a>——<a href="https://matplotlib.net/stable/users/installing/index.html">安装</a></p>
 <ol start="0">
 <li>安装matplotlib的最简单方法是使用pip：</li>
@@ -1352,7 +1448,7 @@ Successfully installed contourpy-1.0.7 cycler-0.11.0 fonttools-4.38.0 importlib-
 </ol>
 <blockquote>
 <p>python3.8下载matplotlib模块时，总是出现以下错误<br />
-ERROR: Command errored out with exit status 1: &lsquo;c:\users\air\python\python38\python.exe&rsquo; -u -c &lsquo;import sys, setuptools, tokenize; sys.argv[0] = &lsquo;&quot;&rsquo;&quot;&lsquo;C:\Users\air\AppData\Local\Temp\pip-install-5ntug3if\matplotlib\setup.py&rsquo;&quot;&rsquo;&quot;&rsquo;; file=&rsquo;&quot;&rsquo;&quot;&lsquo;C:\Users\air\AppData\Local\Temp\pip-install-5ntug3if\matplotlib\setup.py&rsquo;&quot;&rsquo;&quot;&rsquo;;f=getattr(tokenize, &lsquo;&quot;&rsquo;&quot;&lsquo;open&rsquo;&quot;&rsquo;&quot;&rsquo;, open)(<strong>file</strong>);code=f.read().replace(&rsquo;&quot;&rsquo;&quot;&rsquo;\r\n&rsquo;&quot;&rsquo;&quot;&rsquo;, &lsquo;&quot;&rsquo;&quot;&rsquo;\n&rsquo;&quot;&rsquo;&quot;&rsquo;);f.close();exec(compile(code, file, &lsquo;&quot;&rsquo;&quot;&rsquo;exec&rsquo;&quot;&rsquo;&quot;&rsquo;))&rsquo; install &ndash;record &lsquo;C:\Users\air\AppData\Local\Temp\pip-record-rp63qqyg\install-record.txt&rsquo; &ndash;single-version-externally-managed &ndash;compile Check the logs for full command output.</p>
+ERROR: Command errored out with exit status 1: &lsquo;c:\users\air\python\python38\python.exe&rsquo; -u -c &lsquo;import sys, setuptools, tokenize; sys.argv[0] = &lsquo;“&rsquo;”&lsquo;C:\Users\air\AppData\Local\Temp\pip-install-5ntug3if\matplotlib\setup.py&rsquo;“&rsquo;”&rsquo;; file=&rsquo;“&rsquo;”&lsquo;C:\Users\air\AppData\Local\Temp\pip-install-5ntug3if\matplotlib\setup.py&rsquo;“&rsquo;”&rsquo;;f=getattr(tokenize, &lsquo;“&rsquo;”&lsquo;open&rsquo;“&rsquo;”&rsquo;, open)(<strong>file</strong>);code=f.read().replace(&rsquo;“&rsquo;”&rsquo;\r\n&rsquo;“&rsquo;”&rsquo;, &lsquo;“&rsquo;”&rsquo;\n&rsquo;“&rsquo;”&rsquo;);f.close();exec(compile(code, file, &lsquo;“&rsquo;”&rsquo;exec&rsquo;“&rsquo;”&rsquo;))&rsquo; install &ndash;record &lsquo;C:\Users\air\AppData\Local\Temp\pip-record-rp63qqyg\install-record.txt&rsquo; &ndash;single-version-externally-managed &ndash;compile Check the logs for full command output.</p>
 </blockquote>
 <p>在cmd里输入下面的语句试试：</p>
 <pre><code class="language-bash">python -m pip install matplotlib
@@ -1366,7 +1462,7 @@ ERROR: Command errored out with exit status 1: &lsquo;c:\users\air\python\python
 <a href="https://blog.csdn.net/hhladminhhl/article/details/109071398">Python安装matplotlib库失败解决方法【Command errored out with exit status 1】</a><br />
 <a href="https://blog.csdn.net/QtKung/article/details/121185309">解决 python安装matplotlib模块报错问题详细步骤</a><br />
 <a href="https://blog.csdn.net/kongmingxiaoxiao/article/details/100612401">pip安装python模块时报错443超时</a></p>
-<h4 id="phonemizer"><strong>安装phonemizer</strong></h4>
+<h4 id="安装phonemizer"><strong>安装phonemizer</strong></h4>
 <p>Phonemizer 是一个精确寻址的 Python 包, 它将文本从其拼写表示转录为语音表示。该包设计用户友好的，并公开了一个高级音素化函数， 支持大约100种不同的语言。phonemizer 使用的默认后端是 eSpeak （Dunn &amp; Vitolins，2019 年），一种基于语言专业知识和手写转录规则的文本转语音软件。它将文本转录成国际音标，并支持一百多种语言。使用 MBROLA 声音（Tits &amp; Vitolins，2019），eSpeak 后端可用于大约 35 种语言，以 SAMPA 计算机可读语音字母表转录文本。<br />
 安装phonemizer前需要配置espeak。<a href="https://bootphon.github.io/phonemizer/install.html">Phonemizer 文档</a></p>
 <ol start="0">
@@ -1478,7 +1574,7 @@ Installing collected packages: rfc3986, pytz, pylatexenc, language-tags, dlinfo,
   Running setup.py install for pylatexenc: finished with status 'done'
 Successfully installed attrs-22.2.0 babel-2.12.1 clldutils-3.19.0 colorlog-6.7.0 csvw-3.1.3 dlinfo-1.2.1 isodate-0.6.1 jsonschema-4.17.3 language-tags-1.2.0 lxml-4.9.2 markdown-3.4.1 markupsafe-2.1.2 phonemizer-3.2.1 pkgutil-resolve-name-1.3.10 pylatexenc-2.10 pyrsistent-0.19.3 pytz-2022.7.1 rdflib-6.2.0 rfc3986-1.5.0 segments-2.2.1 tabulate-0.9.0 uritemplate-4.1.1
 </code></pre>
-<h4 id="tensorboard"><strong>安装tensorboard</strong></h4>
+<h4 id="安装tensorboard"><strong>安装tensorboard</strong></h4>
 <p>tensorboard是tensorflow开发的一款绘图插件，它可以绘制网络的图像，可以绘制训练时的 Loss ,Accuracy等参数指标，tensorboard现在已经支持在pytorch中使用，使用方法参考pytorch文档，链接如下：<a href="https://pytorch.org/docs/stable/tensorboard.html#module-torch.utils.tensorboard">torch.utils.tensorboard</a></p>
 <p><a href="https://zhuanlan.zhihu.com/p/471198169">TensorBoard最全使用教程：看这篇就够了</a></p>
 <ol start="0">
@@ -1612,7 +1708,7 @@ d-data-server-0.7.0 tensorboard-plugin-wit-1.8.1 werkzeug-2.2.3 wheel-0.38.4
 <p><strong>安装 tensorboard 参阅资料</strong>：<br />
 <a href="https://zhuanlan.zhihu.com/p/450401909">Pytorch下tensorboard的安装与配置</a><br />
 <a href="https://zhuanlan.zhihu.com/p/471198169">TensorBoard最全使用教程：看这篇就够了</a></p>
-<h4 id="unidecode"><strong>安装Unidecode</strong></h4>
+<h4 id="安装unidecode"><strong>安装Unidecode</strong></h4>
 <p>安装Unidecode的最简单方法是使用pip：</p>
 <pre><code class="language-bash">pip install Unidecode
 </code></pre>
@@ -1674,7 +1770,7 @@ Successfully installed Unidecode-1.3.6
 
                             <div class="post-abstract" v-pre><span class="post-summary-fallback" data-truncate="160" style="visibility: hidden;" v-pre><p>近日为了制作 VITS 语音，需要获取某视频语音的日文字幕。我翻找了国内外多个网站，发现仅青翼字幕组、海月字幕组发过双语字幕，アニメ发过粤日雙語，极影字幕社&amp;天使字幕组发的可能是双语字幕，但都已经死种。本人日语不好，于是打算借助语音识别生成日语字幕。<br />
 考虑再三，网易见外只识别中英文，别的大多需要阿里、腾讯的付费服务，部分Windows 7 上无法使用，遂尝试OpenAI Whisper。</p>
-<h2 id="openai-whisper">安装OpenAI Whisper</h2>
+<h2 id="安装openai-whisper">安装OpenAI Whisper</h2>
 <p>Github上的安装说明——</p>
 <p>We used Python 3.9.9 and PyTorch 1.10.1 to train and test our models, but the codebase is expected to be compatible with Python 3.8-3.10 and recent PyTorch versions. The codebase also depends on a few Python packages, most notably HuggingFace Transformers for their fast tokenizer implementation and ffmpeg-python for reading audio files. You can download and install (or update to) the latest release of Whisper with the following command:</p>
 <pre><code class="language-dash">pip install -U openai-whisper
@@ -1701,14 +1797,14 @@ choco install ffmpeg
 # on Windows using Scoop (https://scoop.sh/)
 scoop install ffmpeg
 </code></pre>
-<p>You may need rust installed as well, in case tokenizers does not provide a pre-built wheel for your platform. If you see installation errors during the pip install command above, please follow the Getting started page to install Rust development environment. Additionally, you may need to configure the PATH environment variable, e.g. export PATH=&quot;<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mi>O</mi><mi>M</mi><mi>E</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">.</mi><mi>c</mi><mi>a</mi><mi>r</mi><mi>g</mi><mi>o</mi><mi mathvariant="normal">/</mi><mi>b</mi><mi>i</mi><mi>n</mi><mo>:</mo></mrow><annotation encoding="application/x-tex">HOME/.cargo/bin:</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mord">/.</span><span class="mord mathnormal">c</span><span class="mord mathnormal">a</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mord mathnormal">o</span><span class="mord">/</span><span class="mord mathnormal">bin</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span></span></span></span>PATH&quot;. If the installation fails with No module named &lsquo;setuptools_rust&rsquo;, you need to install setuptools_rust, e.g. by running:</p>
+<p>You may need rust installed as well, in case tokenizers does not provide a pre-built wheel for your platform. If you see installation errors during the pip install command above, please follow the Getting started page to install Rust development environment. Additionally, you may need to configure the PATH environment variable, e.g. export PATH=“<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mi>O</mi><mi>M</mi><mi>E</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">.</mi><mi>c</mi><mi>a</mi><mi>r</mi><mi>g</mi><mi>o</mi><mi mathvariant="normal">/</mi><mi>b</mi><mi>i</mi><mi>n</mi><mo>:</mo></mrow><annotation encoding="application/x-tex">HOME/.cargo/bin:</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mord">/.</span><span class="mord mathnormal">c</span><span class="mord mathnormal">a</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mord mathnormal">o</span><span class="mord">/</span><span class="mord mathnormal">bin</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span></span></span></span>PATH”. If the installation fails with No module named &lsquo;setuptools_rust&rsquo;, you need to install setuptools_rust, e.g. by running:</p>
 <pre><code class="language-dash">pip install setuptools-rust
 </code></pre>
-<h3 id="ffmpeggit">第一步，安装FFmpeg和Git</h3>
-<h3 id="python">第二步，安装Python</h3>
+<h3 id="第一步安装ffmpeg和git">第一步，安装FFmpeg和Git</h3>
+<h3 id="第二步安装python">第二步，安装Python</h3>
 <p>Windows 7 建议安装Python 3.8，不要捣鼓网上那些Windows 10 安装Python 3.10的招了，试过了，一样的操作现在不管用了，学人家那样费时费力换各个小版本，下载既不方便，大多也无法实现。</p>
 <p>安装过程按这篇文章来就行——<a href="https://zhuanlan.zhihu.com/p/108894054">Python3.8 最新详细安装步骤</a></p>
-<h3 id="-pytorch">第三步，安装 PyTorch</h3>
+<h3 id="第三步安装-pytorch">第三步，安装 PyTorch</h3>
 <p>使用pip安装。</p>
 <p>打开pytorch.org,下拉页面。</p>
 <p>按照下图选择要安装的版本。我选择的是稳定版，windows系统，pip安装方式，python语言、cpu版本的软件。<br />
@@ -1742,7 +1838,7 @@ Installing collected packages: torch, torchvision, torchaudio
 Successfully installed torch-1.13.1 torchaudio-0.13.1 torchvision-0.14.1
 </code></pre>
 <p>安装PyTorch一般不会出错。</p>
-<h3 id="whisper">第四步，安装Whisper</h3>
+<h3 id="第四步安装whisper">第四步，安装Whisper</h3>
 <p>在终端命令行中执行</p>
 <pre><code class="language-dash">pip install git+https://github.com/openai/whisper.git 
 </code></pre>
@@ -1967,7 +2063,7 @@ Administrator@AUTOBVT-Q90417J MINGW64 ~/Desktop/新建文件夹
 $ 
 </code></pre>
 <p><code>pip install --upgrade --no-deps --force-reinstall git+https://github.com/openai/whisper.git</code>是将软件包更新到此存储库的最新版本，既然 Whisper 能用，就不必纠结报错了。</p>
-<h2 id="whisper-1">使用Whisper</h2>
+<h2 id="使用whisper">使用Whisper</h2>
 <p>直接在命令行中执行<code>whisper /Users/bmob/Downloads/8.m4a --model base  --language Chinese</code><br />
 其中，/Users/bmob/Downloads/8.m4a 是你的语音文件路径，base是模型名称。</p>
 <pre><code class="language-dash"> [--model {tiny.en,tiny,base.en,base,small.en,small,medium.en,medium,large-v1,large-v2,large}]
@@ -2073,7 +2169,7 @@ g: FP16 is not supported on CPU; using FP32 instead
 建议将长音频拆分，批量识别。<br />
 目前还没读过 <a href="https://github.com/AlexandaJerry/whisper-vits-japanese">whisper-vits-japanese</a>的代码，不知道作者是如何做到「将Whisper只能读取少数音频文件的限制，放宽到可以遍历文件夹下的所有音频文件。」的？<br />
 不过我目前缺少whisper-vits的条件，想办法把第一步路铺好是我当下能做到的，另外显然我需要校对文本。</p>
-<h3 id="heading">演示</h3>
+<h3 id="演示">演示</h3>
 <p>用CPU跑 Whisper ，第一次CPU使用率会高达100%，往后偶尔100%，正常使用一般保持在50%-70%；物理内存使用记录一个波形对应一次识别输出（四五段字幕），我的机型比较落后，识别1分钟语音需要等10~15分钟。<br />
 <img src="/post-images/1677507625642.PNG" alt="" /><br />
 烧CPU跟Torch版本关系不大，如果电脑嗡嗡作响且CPU使用率保持100%，请关掉程序，命令中删除&ndash;language选项用短音频测试几次，确认正常后重启电脑。<br />
@@ -2086,7 +2182,7 @@ g: FP16 is not supported on CPU; using FP32 instead
 <p>这句话的意思是FP16不支持CPU，现在用FP32代替。无论你的电脑没有显卡或者显卡不支持CUDA/CUDA版本低，还是在用CPU跑，都会蹦出这个提示。如果是前一种，安装支持CUDA新版本的Torch。如果是第二种，请无视。<br />
 另外，提示<code>RuntimeError: CUDA out of memory</code>意味着你的显卡适用不了当前模型，请换小点的模型；提示<code>No module named 'setuptools_rust'</code>意味着你要安装Rust——<code>pip install setuptools_rust</code>。<br />
 配置VITS环境后会严重拖慢Whisper，Unidecode库导致Whisper找不到正确编码，文件生成失败（未截图运行过程）。用较短音频再试一次即可恢复识别，cmd会出现『▒』乱码，进程加载变慢。</p>
-<h2 id="-whisper-webui">安装 whisper-webui</h2>
+<h2 id="安装-whisper-webui">安装 whisper-webui</h2>
 <p>在你想要存放whisper-webui的地方打开git bash，克隆仓库。</p>
 <pre><code class="language-bash">git clone https://huggingface.co/spaces/aadnk/whisper-webui
 </code></pre>
@@ -2311,7 +2407,7 @@ Successfully built ffmpy
 Installing collected packages: rfc3986, pytz, pydub, ffmpy, brotli, websockets, uc-micro-py, toolz, sniffio, six, python-multipart, pyrsistent, pyparsing, pydantic, pycryptodomex, pycryptodome, pycparser, pkgutil-resolve-name, orjson, mutagen, multidict, mdurl, MarkupSafe, kiwisolver, importlib-resources, h11, fsspec, frozenlist, fonttools, entrypoints, cycler, contourpy, click, bcrypt, attrs, async-timeout, yt-dlp, yarl, uvicorn, python-dateutil, markdown-it-py, linkify-it-py, jsonschema, jinja2, cffi, anyio, aiosignal, starlette, pynacl, pandas, mdit-py-plugins, matplotlib, httpcore, cryptography, aiohttp, paramiko, httpx, fastapi, altair, gradio
 Successfully installed MarkupSafe-2.1.2 aiohttp-3.8.4 aiosignal-1.3.1 altair-4.2.2 anyio-3.6.2 async-timeout-4.0.2 attrs-22.2.0 bcrypt-4.0.1 brotli-1.0.9 cffi-1.15.1 click-8.1.3 contourpy-1.0.7 cryptography-39.0.2 cycler-0.11.0 entrypoints-0.4 fastapi-0.94.0 ffmpy-0.3.0 fonttools-4.39.0 frozenlist-1.3.3 fsspec-2023.3.0 gradio-3.13.0 h11-0.12.0 httpcore-0.15.0 httpx-0.23.3 importlib-resources-5.12.0 jinja2-3.1.2 jsonschema-4.17.3 kiwisolver-1.4.4 linkify-it-py-2.0.0 markdown-it-py-2.2.0 matplotlib-3.7.1 mdit-py-plugins-0.3.5 mdurl-0.1.2 multidict-6.0.4 mutagen-1.46.0 orjson-3.8.7 pandas-1.5.3 paramiko-3.1.0 pkgutil-resolve-name-1.3.10 pycparser-2.21 pycryptodome-3.17 pycryptodomex-3.17 pydantic-1.10.6 pydub-0.25.1 pynacl-1.5.0 pyparsing-3.0.9 pyrsistent-0.19.3 python-dateutil-2.8.2 python-multipart-0.0.6 pytz-2022.7.1 rfc3986-1.5.0 six-1.16.0 sniffio-1.3.0 starlette-0.26.0.post1 toolz-0.12.0 uc-micro-py-1.0.1 uvicorn-0.21.0 websockets-10.4 yarl-1.8.2 yt-dlp-2023.3.4
 </code></pre>
-<h2 id="-whisper-webui-1">使用 whisper-webui</h2>
+<h2 id="使用-whisper-webui">使用 whisper-webui</h2>
 <p>在whisper-webui的目录下，确保whisper环境激活：</p>
 <pre><code class="language-bash">python app.py --input_audio_max_duration -1
 </code></pre>
@@ -2343,30 +2439,30 @@ Successfully installed MarkupSafe-2.1.2 aiohttp-3.8.4 aiosignal-1.3.1 altair-4.2
   	</div>
 </center>
 <p><img src="/post-images/1678684987212.png" alt="" /></p>
-<h2 id="-buzz">使用 Buzz</h2>
+<h2 id="使用-buzz">使用 Buzz</h2>
 <p>Buzz是whisper的GUI版。Buzz可在Mac、Windows和Linux上使用。<br />
 去<a href="https://github.com/chidiwilliams/buzz">Buzz开源地址</a>下载安装包，下载并安装</p>
 <p>打开Buzz的界面非常简单，话筒图标是直接调用录音软件录音转换字幕。+按钮则是选择语音或视频文件进行转换。<br />
 软件选项也很简单选择对应的语言和选择的模型进行转换即可，初次使用需要从网上下载模型到本地。<br />
 Buzz适合用于“实时录制”和“录制计算机播放的音频”场景。</p>
-<h2 id="-colab-google">使用 colab Google云端识别</h2>
+<h2 id="使用-colab-google云端识别">使用 colab Google云端识别</h2>
 <p>Google相关服务需要科学上网。</p>
-<h3 id="heading-1">上传音频文件</h3>
+<h3 id="上传音频文件">上传音频文件</h3>
 <ol>
 <li>上传音频文件到Google Drive，建议一个项目一个文件夹。</li>
 <li>点击左上角云端硬盘下方的<code>+新建</code> -&gt;<code>更多</code> -&gt;<code>关联更多应用</code>-&gt;搜索<code>Google Colaboratory</code>添加以使用 Colab。</li>
 </ol>
-<h3 id="-whisper">安装 Whisper</h3>
+<h3 id="安装-whisper">安装 Whisper</h3>
 <p>点击<code>代码执行程序</code>-&gt;<code>更改运行时类型</code>-&gt;硬件加速器选择 <code>GPU</code><br />
 编辑区域<code>+代码</code></p>
 <pre><code class="language-bash">!pip install git+https://github.com/openai/whisper.git
 </code></pre>
-<h3 id="heading-2">装载云端硬盘</h3>
+<h3 id="装载云端硬盘">装载云端硬盘</h3>
 <p>编辑区域<code>+代码</code></p>
 <pre><code class="language-bash">from google.colab import drive
 drive.mount('/content/drive')
 </code></pre>
-<h3 id="whisper-2">运行whisper</h3>
+<h3 id="运行whisper">运行whisper</h3>
 <p>编辑区域<code>+文本</code><br />
 audio.mp3是你准备识别的语音文件，&ndash;model选择语音识别模型，large是模型名称，有 tiny.en,tiny,base.en,base,small.en,small,medium.en,medium,large-v1,large-v2,large 多个模型可供选择，&ndash;language选择识别语言。示例：<br />
 编辑区域<code>+代码</code></p>
@@ -2375,7 +2471,7 @@ audio.mp3是你准备识别的语音文件，&ndash;model选择语音识别模�
 <p>右键<code>文件</code>区域要识别的文件-&gt;复制路径</p>
 <pre><code class="language-bash">!whisper /content/drive/MyDrive/GOSICK-audio/output01.wav --model large --language Japanese
 </code></pre>
-<h3 id="heading-3">保存工程</h3>
+<h3 id="保存工程">保存工程</h3>
 <p>点击左上角修改<code>.ipynb</code>名称，点击文件-&gt;保存。下一个<strong>运行时</strong>系统会自动删除sample_date同级目录下上传和生成的文件。</p>
 </span></div>
                         </div>
@@ -2417,35 +2513,35 @@ windows操作系统下，快捷键win+R，然后输入cmd，弹出小黑框，�
 ping <a href="https://andyofjuly.github.io/">https://andyofjuly.github.io/</a><br />
 当然这里是你自己的域名，然后底下会出现四行ip地址，记住。例如」<br />
 而我无论ping<code>github.com</code>还是<code>xiaxi626.github.com</code>均超时，于是上网查了一下——</p>
-<h2 id="1pinggithubhttpsblogcsdnnetweixin-42232769articledetails105655388">1、<a href="https://blog.csdn.net/weixin_42232769/article/details/105655388">ping不通github，如何解决？</a></h2>
+<h2 id="1ping不通github如何解决">1、<a href="https://blog.csdn.net/weixin_42232769/article/details/105655388">ping不通github，如何解决？</a></h2>
 <p>注意这段话「然后更改后在cmd中运行更新dns命令，ipconfig/flushdns多执行几次，最好在把网络重置一下，在ping的时候注意你所ping的ip是不是你更改后的，如果不是证明没有更新过来；」</p>
 <p>我使用SwitchHosts+Github520，现在是<code>140.82.114.3                  github.com</code>，ping一下<code>github.com</code>，仍是<code>20.205.243.166</code>。多次执行<code>ipconfig/flushdns</code>，IP地址仍不变。</p>
-<h2 id="2ping-githubcomhttpswwwcnblogscomxuexianqip13219719html">2、<a href="https://www.cnblogs.com/xuexianqi/p/13219719.html">解决：ping github.com遇到“请求超时”</a></h2>
+<h2 id="2解决ping-githubcom遇到请求超时">2、<a href="https://www.cnblogs.com/xuexianqi/p/13219719.html">解决：ping github.com遇到“请求超时”</a></h2>
 <p>接着看这篇文章。<br />
 问题：「有时候会因为某些原因，访问不了github，ping这个网站，请求超时」<br />
 解决方法：「这时候就需要修改一下hosts文件了，因为hosts文件负责解析域名并优先于DNS服务。」</p>
 <p>此方法同上，然而我可以裸连github.com，ping github.com遇到“请求超时”。</p>
-<h2 id="3githubpinghttpocdmangithubio20180730e4b8bae4bb80e4b988githube7bd91e7ab99pinge4b88de9809ae4bd86e698afe58fafe4bba5e8aebfe997aetexte58fafe883bde4b88de698afgithpinge4ba86e8808ce5b7b2e38082">3、<a href="http://ocdman.github.io/2018/07/30/%E4%B8%BA%E4%BB%80%E4%B9%88github%E7%BD%91%E7%AB%99ping%E4%B8%8D%E9%80%9A%E4%BD%86%E6%98%AF%E5%8F%AF%E4%BB%A5%E8%AE%BF%E9%97%AE/#:~:text=%E5%8F%AF%E8%83%BD%E4%B8%8D%E6%98%AFgith,ping%E4%BA%86%E8%80%8C%E5%B7%B2%E3%80%82">为什么github网站ping不通但是可以访问</a></h2>
+<h2 id="3为什么github网站ping不通但是可以访问">3、<a href="http://ocdman.github.io/2018/07/30/%E4%B8%BA%E4%BB%80%E4%B9%88github%E7%BD%91%E7%AB%99ping%E4%B8%8D%E9%80%9A%E4%BD%86%E6%98%AF%E5%8F%AF%E4%BB%A5%E8%AE%BF%E9%97%AE/#:~:text=%E5%8F%AF%E8%83%BD%E4%B8%8D%E6%98%AFgith,ping%E4%BA%86%E8%80%8C%E5%B7%B2%E3%80%82">为什么github网站ping不通但是可以访问</a></h2>
 <p>原来是「国内的github被解析到了某个CDN上，而该CDN禁用ping」。于是我找了两个镜像站ping一下</p>
 <ul>
 <li><a href="https://hub.nuaa.cf/">https://hub.nuaa.cf/</a> 能ping通</li>
 <li><a href="https://kgithub.com/">https://kgithub.com/</a> 不能</li>
 </ul>
 <p>摘抄一段——</p>
-<h3 id="ping">为什么要防ping</h3>
+<h3 id="为什么要防ping">为什么要防ping</h3>
 <p>这么做的目的，主要是为了安全考虑。如果黑客想要攻击某个网站，最简单的做法就是，他们只要模拟一大批设备狂ping该网站，导致该网站处理ping包而耗费大量资源，那么正常用户想要访问该网站时，因为资源分配不均，就会变得极其慢。网站甚至有可能会宕机。<br />
 如何实现防ping</p>
-<h3 id="pingwindows">防ping的手段多种多样，Windows系统下主要有三种方法：</h3>
+<h3 id="防ping的手段多种多样windows系统下主要有三种方法">防ping的手段多种多样，Windows系统下主要有三种方法：</h3>
 <ol>
 <li>使用IPSec安全策略</li>
 <li>使用第三方防火墙工具</li>
 <li>使用路由与远程访问组件</li>
 </ol>
-<h3 id="ping-1">防ping原理</h3>
+<h3 id="防ping原理">防ping原理</h3>
 <p>防ping的本质是过滤icmp协议的响应报文。ping命令是基于icmp协议中的echo request报文进行工作的。本机发送一个icmp协议中的echo request到目标主机，等待目标主机的响应。如果此时把响应的结果过滤掉，那么ping也就无法继续工作，直接收到一个超时信息。</p>
-<h3 id="githubping">如何解释github网站ping不通</h3>
+<h3 id="如何解释github网站ping不通">如何解释github网站ping不通</h3>
 <p>可能不是github的问题，而是国内的github被解析到了某个CDN上，而该CDN禁用ping了而已。我用国外的VPS尝试ping一下github正常，果然应该就是这个原因了。</p>
-<h2 id="4pinghttpsbbscsdnnettopics395060264">4、<a href="https://bbs.csdn.net/topics/395060264">网站能打开，但是ping不通，这是什么原因</a></h2>
+<h2 id="4网站能打开但是ping不通这是什么原因">4、<a href="https://bbs.csdn.net/topics/395060264">网站能打开，但是ping不通，这是什么原因</a></h2>
 <p>某个网站是http://xxx.xxxx.cn:27110，可以用浏览器打开,我想知道这个网站的ip地址，然后运行ping命令：<br />
 ping <a href="http://xxx.xxxx.cn:27110">http://xxx.xxxx.cn:27110</a></p>
 <p>提示是：Ping 请求找不到主机 <a href="http://xxx.xxxx.cn:27110">http://xxx.xxxx.cn:27110</a>。请检查该名称，然后重试。</p>
@@ -2475,15 +2571,15 @@ DNS2:202.96.134.133<br />
 <strong>zhaozy1982</strong>：「有可能是内网DNS有时候无法解析<br />
 看看内网DNS是不是存在丢包，或者超连接数的限制」</p>
 <p>顺便查了一下——「<a href="https://blog.csdn.net/explorer9607/article/details/82668011">为什么网上查到的ip和自己ipconfig出来的不一样？</a>」</p>
-<h2 id="5pingip-ping-httpsblogcsdnnetjamieblue1articledetails97263544">5、<a href="https://blog.csdn.net/jamieblue1/article/details/97263544">解决ping得通IP 但是ping 不通域名的问题</a></h2>
+<h2 id="5解决ping得通ip-但是ping-不通域名的问题">5、<a href="https://blog.csdn.net/jamieblue1/article/details/97263544">解决ping得通IP 但是ping 不通域名的问题</a></h2>
 <p>摘抄一段——</p>
 <p>能ping通ip 则代表链路是通的，但是ping不通域名只能说明是域名解析出现了问题。</p>
 <p>可使用nslookup + 域名 看下是哪个域名服务器，我们很多时候都是使用自动获取DNS服务器，但是有些时候，使用默认的DNS服务器是ping 不通域名的，比如使用移动的 移动终端默认使用dns02.hb.chinamobile.com DNS服务器去解析域名，可能会导致解析不到域名。<br />
 此时可以将DNS 配置成固定的，可以是google的DNS 8.8.8.8 或者电信的 101.226.4.6或者114.114.114.114大部分是可以的 如果还是Ping不通 则可联系给域名服务的服务商，他们会给出dns服务器。</p>
-<h3 id="windows">windows系统</h3>
+<h3 id="windows系统">windows系统</h3>
 <p>更改前可以先清除dns缓存：命令窗口ipconfig/flushdns<br />
 然后设置电脑的DNS为8.8.8.8</p>
-<h3 id="heading">自己遇到的情况（烦）</h3>
+<h3 id="自己遇到的情况烦">自己遇到的情况（烦）</h3>
 <ul>
 <li>ping 不通域名，ping 该IP不通<br />
 <img src="/post-images/1676543510153.PNG" alt="" /></li>
@@ -2571,7 +2667,7 @@ DNS2:202.96.134.133<br />
                             </div>
                             
 
-                            <div class="post-abstract" v-pre><span class="post-summary-fallback" data-truncate="160" style="visibility: hidden;" v-pre><h2 id="heading">详细问题</h2>
+                            <div class="post-abstract" v-pre><span class="post-summary-fallback" data-truncate="160" style="visibility: hidden;" v-pre><h2 id="详细问题">详细问题</h2>
 <p>移动硬盘插入后，任务栏「安全删除硬件并弹出媒体」不可安全弹出，强行拔掉USB提示「是否要将其格式化」；<br />
 <img src="/post-images/1676297085885.PNG" alt="" /><br />
 「控制面板-设备和打印机-设备属性」硬件显示正常，<br />
@@ -2588,7 +2684,7 @@ cmd输入chkdsk检查磁盘<br />
 右击磁盘管理界面「未显示磁盘」- 属性发现「常规」0字节，无法执行磁盘检查<br />
 <img src="/post-images/1676300326388.PNG" alt="" /><br />
 <img src="/post-images/1676300331949.PNG" alt="" /></p>
-<h2 id="heading-1">解决方法：</h2>
+<h2 id="解决方法">解决方法：</h2>
 <p>我们把<a href="https://jingyan.baidu.com/article/64d05a02ff8686de55f73b3f.html">移动硬盘插入后提示“格式化”，该怎么办？</a>和<a href="https://blog.csdn.net/loarylong/article/details/105550221">移动硬盘插入无显示，不用格式化-修复方法</a>两者结合一下。</p>
 <p>cmd输入chkdsk检查磁盘，得到以上现象，先不动磁盘管理，等磁盘检查完（容量大磁盘检查时间太长）<br />
 此方法在诸多教程中往往伴随着备份-格式化磁盘-恢复。</p>
@@ -2698,7 +2794,7 @@ Routing and Remote Access服务简称 RRA服务，Routing and Remote Access 是�
                             </div>
                             
 
-                            <div class="post-abstract" v-pre><span class="post-summary-fallback" data-truncate="160" style="visibility: hidden;" v-pre><h3 id="2017-20181">2017-2018学年第1学期</h3>
+                            <div class="post-abstract" v-pre><span class="post-summary-fallback" data-truncate="160" style="visibility: hidden;" v-pre><h3 id="2017-2018学年第1学期">2017-2018学年第1学期</h3>
 <p>中国近现代史纲要</p>
 <p>形势与政策（一）</p>
 <p>大学英语（一）</p>
@@ -2707,7 +2803,7 @@ Routing and Remote Access服务简称 RRA服务，Routing and Remote Access 是�
 <p>思想道德修养与法律基础</p>
 <p>羽毛球</p>
 <p>现代工程制图</p>
-<h3 id="2017-20182">2017-2018学年第2学期</h3>
+<h3 id="2017-2018学年第2学期">2017-2018学年第2学期</h3>
 <p>C语言程序设计</p>
 <p>大学物理实验Ⅰ（上）</p>
 <p>大学物理Ⅰ（上）</p>
@@ -2719,7 +2815,7 @@ Routing and Remote Access服务简称 RRA服务，Routing and Remote Access 是�
 <p>大学英语（二）</p>
 <p>军事理论</p>
 <p>马克思主义基本原理</p>
-<h3 id="2018-20191">2018-2019学年第1学期</h3>
+<h3 id="2018-2019学年第1学期">2018-2019学年第1学期</h3>
 <p>复变函数与积分变换</p>
 <p>线性代数</p>
 <p>大学物理Ⅰ（下）</p>
@@ -2733,7 +2829,7 @@ Routing and Remote Access服务简称 RRA服务，Routing and Remote Access 是�
 <p>个人理财规划（尔雅）</p>
 <p>形势与政策（三）</p>
 <p>中国现代文学名家名作（尔雅）</p>
-<h3 id="2018-20192">2018-2019学年第2学期</h3>
+<h3 id="2018-2019学年第2学期">2018-2019学年第2学期</h3>
 <p>模拟电子技术</p>
 <p>数字电子技术</p>
 <p>大学英语（四）</p>
@@ -2747,7 +2843,7 @@ Routing and Remote Access服务简称 RRA服务，Routing and Remote Access 是�
 <p>数字电子技术实验</p>
 <p>恋爱心理学（尔雅）</p>
 <p>古典诗词鉴赏（尔雅）</p>
-<h3 id="2019-20201">2019-2020学年第1学期</h3>
+<h3 id="2019-2020学年第1学期">2019-2020学年第1学期</h3>
 <p>电子电路创新实践</p>
 <p>信息理论与编码</p>
 <p>西方文化名著导读（尔雅）</p>
@@ -2761,7 +2857,7 @@ Routing and Remote Access服务简称 RRA服务，Routing and Remote Access 是�
 <p>形势与政策（五）</p>
 <p>微机原理及应用</p>
 <p>认识实习</p>
-<h3 id="2019-20202">2019-2020学年第2学期</h3>
+<h3 id="2019-2020学年第2学期">2019-2020学年第2学期</h3>
 <p>EDA技术</p>
 <p>通信软件仿真实训</p>
 <p>交换技术</p>
@@ -2776,7 +2872,7 @@ Routing and Remote Access服务简称 RRA服务，Routing and Remote Access 是�
 <p>形势与政策（六）</p>
 <p>美的历程：美学导论（尔雅）</p>
 <p>逻辑学导论（尔雅）</p>
-<h3 id="2020-20211">2020-2021学年第1学期</h3>
+<h3 id="2020-2021学年第1学期">2020-2021学年第1学期</h3>
 <p>DSP应用技术</p>
 <p>《DSP技术》课程设计</p>
 <p>计算机网络</p>
@@ -2786,121 +2882,9 @@ Routing and Remote Access服务简称 RRA服务，Routing and Remote Access 是�
 <p>专业英语</p>
 <p>通信专业前沿技术讲座</p>
 <p>光纤通信系统实训</p>
-<h3 id="2020-20212">2020-2021学年第2学期</h3>
+<h3 id="2020-2021学年第2学期">2020-2021学年第2学期</h3>
 <p>毕业论文（设计）</p>
 <p>毕业实习</p>
-</span></div>
-                        </div>
-                        
-                        <div class="post-container">
-                            <p class="post-title">
-                                <a href="/post/pandoc-ru-men-an-zhuang-yu-shi-yong/">Pandoc入门：安装与使用</a>
-                            </p>
-                            <p class="post-meta">
-                                <span class="date meta-item">Posted at&nbsp;2023-02-03</span>
-                                
-                                
-                                <span class="meta-item">
-                                    <i class="fa fa-comment-o"></i>
-                                    <span>&nbsp;</span>
-                                    <a href="/post/pandoc-ru-men-an-zhuang-yu-shi-yong/#comments">Comments</a>
-                                </span>
-                                
-                                
-                                
-                                
-                                
-                                <span class="meta-item">
-                                    <i class="fa fa-tag"></i>
-                                    <span>&nbsp;</span>
-                                    
-                                    <a class="a-tag" href="/tag/technology/" title="Technology">Technology</a>
-                                    <span>&nbsp;</span>
-                                    
-                                </span>
-                                
-                            </p>
-                            
-                            
-                            <div class="post-feature-image">
-                                <a href="/post/pandoc-ru-men-an-zhuang-yu-shi-yong/">
-                                    <img src="/post-images/pandoc-ru-men-an-zhuang-yu-shi-yong.PNG" alt="Pandoc入门：安装与使用" loading="lazy" style="max-width: 100%; height: auto; margin: 15px 0;">
-                                </a>
-                            </div>
-                            
-
-                            <div class="post-abstract" v-pre><span class="post-summary-fallback" data-truncate="160" style="visibility: hidden;" v-pre><h2 id="pandoc-">一、Pandoc 简介</h2>
-<p>Pandoc是用于从一种标记格式转换为另一种标记格式的Haskell库，也是使用该库的命令行工具。它涵盖格式广泛且转换效果好，常用的 docx、md、tex、html 等格式都可以利用其进行相互转换。</p>
-<h2 id="pandoc--1">二、Pandoc 安装</h2>
-<p>Pandoc 官网下载安装 ：<a href="https://pandoc.org/">https://pandoc.org/</a><br />
-Github release 下载安装：<a href="https://github.com/jgm/pandoc/releases/">jgm/pandoc</a><br />
-Pandoc 为 Windows 系统提供了编译后的 msi 安装包，可以直接运行安装；或者直接下载免安装的 zip 文件解压。<br />
-首先进入安装目录，cmd输入<code>pandoc --version</code>/<code>pandoc.exe --version</code>验证安装：<br />
-（Windows 7）下载msi安装包安装使用，验证可能发生如下错误</p>
-<pre><code>C:\Users\Administrator\Downloads\Compressed\pandoc-3.0.1&gt;pandoc.exe --version
-pandoc: osReserveHeapMemory: VirtualAlloc MEM_RESERV at address 0000000000000000 bytes failed:
-</code></pre>
-<p>（Windows 7）下载zip安装使用，验证也可能发生上面的错误，一般再试一次就正常了（如下）</p>
-<pre><code>C:\Users\Administrator\Downloads\Compressed\pandoc-3.0.1&gt;pandoc.exe --version
-pandoc.exe 3.0.1
-Features: +server +lua
-Scripting engine: Lua 5.4
-User data directory: C:\Users\Administrator\AppData\Roaming\pandoc
-Copyright (C) 2006-2023 John MacFarlane. Web: https://pandoc.org
-This is free software; see the source for copying conditions. There is no
-warranty, not even for merchantability or fitness for a particular purpose.
-</code></pre>
-<p>以上命令返回了 Pandoc 的版本信息。<br />
-为了更好地运行进程，建议添加环境变量。计算机→属性→高级系统设置→环境变量，选中变量Path→编辑，添加到 pandoc.exe 所在目录，两个Path之间要加英文分号『;』。</p>
-<h2 id="pandoc--2">三、Pandoc 使用</h2>
-<h3 id="heading">转换主体命令</h3>
-<pre><code>pandoc -i test.xx -o test.yy
-</code></pre>
-<p>-i 为 input （输入）， -o 为 output （输出）</p>
-<h3 id="markdowndocx">markdown转换docx</h3>
-<h4 id="heading-1">直接转换</h4>
-<pre><code>pandoc test.md -o test.docx
-</code></pre>
-<h4 id="heading-2">自定义样式转换</h4>
-<pre><code>pandoc test.md -o test.docx --reference-docx=reference.docx
-</code></pre>
-<p>转换后的docx将与参考文档 “reference.docx” 文档样式相同。</p>
-<h3 id="docxmarkdown">docx转换markdown</h3>
-<pre><code>pandoc test.docx --extract-media=. -o test.md
-</code></pre>
-<p>直接输入<code>pandoc test.docx -o test.md</code>会丢失word文档中的图片。输入<code>pandoc test.docx --extract-media=. -o test.md</code>则不会丢失图片。这里用到Pandoc一个 选项 <code>extract-media=DIR</code>，用于处理文件转换过程中的图片等媒体文件。<br />
-输出结果包括一个 Markdown 文件 test.md 以及一个文件夹 media，其中包括 Word 文件 test.docx 中的所有图片，<code>--extract-media=.</code>的作用是把图片保存在 media 中，而不是其子文件夹中。</p>
-<p><code>--extract-media=DIR</code>这个选项来<strong>将 Markdown 中的图床链接替换为本地图片链接</strong><br />
-执行下面的命令：</p>
-<pre><code>pandoc --wrap=preserve -f markdown input.md --extract-media=media -t markdown -o output.md
-</code></pre>
-<p>这行命令中，由于开启了 &ndash;extract-media=DIR 选项，Pandoc 会新建一个文件夹 media，将图床中的远程图片下载到本地并保存在该文件夹中，然后再输出为一个新的 Markdown 文件 output.md，并自动把原本的图床链接替换为本地图片链接，而不再需要手动编写复杂的正则表达式来查找替换。</p>
-<h3 id="markdownpdf">markdown转换pdf</h3>
-<p>Pandoc使用Latex生成pdf，所以需要安装Latex引擎<br />
-直接使用命令 pandoc test.md -o test.pdf 会报错，应当输入这样的命令（如下）：</p>
-<pre><code>pandoc test.md -o test.pdf --pdf-engine=xelatex -V CJKmainfont=&quot;字体&quot;
-</code></pre>
-<p>xelatex为排版引擎，字体应该填写相应英文标识，如：KaiTi（楷体）、SimSun（宋体）、FangSong（仿宋）、SimHei（黑体）等。</p>
-<h3 id="markdownhtml">markdown转换HTML</h3>
-<pre><code>pandoc xxx.md -f markdown -t html -s -o xxx.html
-</code></pre>
-<p>s选项表示创建一个&quot;独立的&quot;文件，有 header 和 footer ，而不仅仅是一个片段。<br />
-o xxx.html命令将输出放入xxx.html文件中。<br />
-注意，我们可以省略-f markdown和-t html，因为默认情况下是将markdown转换为HTML，但是包含它们也无妨。</p>
-<h3 id="markdownlatex">markdown转换LaTeX</h3>
-<p><code>pandoc xxx.md -f markdown -t latex -s -o xxx.tex</code> 或<code>pandoc xxx.md -s -o xxx.tex</code><br />
-<a href="https://kgithub.com/Wandmalfarbe/pandoc-latex-template">Wandmalfarbe/pandoc-latex-template</a> ，一个pandoc LaTeX模板，用于将markdown文件转换为PDF或LaTeX，使用前请仔细阅读说明文件。</p>
-<h3 id="latex">LaTeX转换包含数学公式的网站</h3>
-<pre><code>pandoc math.tex -s --mathml  -o mathMathML.html
-</code></pre>
-<p>-mathml 参数强制 Pandoc 将 LaTeX 中的数学公式转换成 MathML，从而可以由现代浏览器进行渲染。</p>
-<h2 id="heading-3">四、参考</h2>
-<p><a href="https://sky-y.github.io/osc-kyoto2017-pandoc/">Pandoc入門：MarkdownからHTML・PDF・Writer/Word文書・スライドを生成する</a><br />
-<a href="https://www.pandoc.org/MANUAL.html">Pandoc官方使用手册</a>（本地安装目录下有）<br />
-<a href="https://sspai.com/post/77206#!">Pandoc 从入门到精通，你也可以学会这一个文本转换利器</a><br />
-<a href="https://juejin.cn/post/6844903713417461768">在命令行使用 Pandoc 进行文件转换</a><br />
-<a href="https://zhuanlan.zhihu.com/p/49752930">在命令行使用 Pandoc 进行文件转换​</a><br />
-<a href="https://zhuanlan.zhihu.com/p/463379520">Windows下Pandoc使用指南</a></p>
 </span></div>
                         </div>
                         
@@ -2942,6 +2926,6 @@ o xxx.html命令将输出放入xxx.html文件中。<br />
     <script src="/scripts/jquery-3.1.0.min.js"></script>
     <script src="/scripts/bootstrap.min.js"></script>
     <script src="/scripts/typography.js"></script>
-<script>console.log("\n%c ✦ Gridea Pro v0.0.0-dev %c · Theme: gridea-pro-theme-typography v1.2.3 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: gridea-pro-theme-typography v1.2.3 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

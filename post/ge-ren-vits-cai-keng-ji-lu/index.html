@@ -4,7 +4,7 @@
     <meta charset="utf-8">
 <meta name="X-UA-Compatible" content="IE=edge">
 <meta name="author" content="飞爱碧玉">
-<meta name="generator" content="Gridea Pro 0.0.0-dev">
+<meta name="generator" content="Gridea Pro 1.4.0">
 <title>vigourpine</title>
 
 
@@ -48,19 +48,19 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.10.0/katex.min.css">
 <meta name="description" content="VITS（Variational Inference with adversarial learning for end-to-end Text-to-Speech）是一种结合变分推理（variational inference）、标准化流（normalizing flows）和对抗训练的高表现力语音合成模型。 论文地址：[Conditional Variational Autoenco&amp;hellip;">
 <link rel="canonical" href="https://xiaxi626.github.io/post/ge-ren-vits-cai-keng-ji-lu/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"在本地（Windows）从零开始训练VITS踩坑记录（一）","url":"https://xiaxi626.github.io/post/ge-ren-vits-cai-keng-ji-lu/","description":"VITS（Variational Inference with adversarial learning for end-to-end Text-to-Speech）是一种结合变分推理（variational inference）、标准化流（normalizing flows）和对抗训练的高表现力语音合成模型。 论文地址：[Conditional Variational Autoenco\u0026hellip;","image":"/post-images/ge-ren-vits-cai-keng-ji-lu.png","datePublished":"2023-03-06T08:47:49+08:00","dateModified":"2026-05-15T22:34:46+08:00","author":{"@type":"Person","name":"vigourpine"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/media/images/avatar.jpg"},"name":"vigourpine"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"在本地（Windows）从零开始训练VITS踩坑记录（一）","url":"https://xiaxi626.github.io/post/ge-ren-vits-cai-keng-ji-lu/","description":"VITS（Variational Inference with adversarial learning for end-to-end Text-to-Speech）是一种结合变分推理（variational inference）、标准化流（normalizing flows）和对抗训练的高表现力语音合成模型。 论文地址：[Conditional Variational Autoenco\u0026hellip;","image":"https://xiaxi626.github.io/post-images/ge-ren-vits-cai-keng-ji-lu.png","datePublished":"2023-03-06T08:47:49+08:00","dateModified":"2026-05-15T22:34:46+08:00","author":{"@type":"Person","name":"飞爱碧玉","url":"https://xiaxi626.github.io/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://xiaxi626.github.io/media/images/avatar.jpg"},"name":"vigourpine"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://xiaxi626.github.io","name":"vigourpine","position":1},{"@type":"ListItem","item":"https://xiaxi626.github.io/post/ge-ren-vits-cai-keng-ji-lu/","name":"在本地（Windows）从零开始训练VITS踩坑记录（一）","position":2}]}</script>
 <meta property="og:title" content="在本地（Windows）从零开始训练VITS踩坑记录（一）">
 <meta property="og:description" content="VITS（Variational Inference with adversarial learning for end-to-end Text-to-Speech）是一种结合变分推理（variational inference）、标准化流（normalizing flows）和对抗训练的高表现力语音合成模型。 论文地址：[Conditional Variational Autoenco&amp;hellip;">
 <meta property="og:url" content="https://xiaxi626.github.io/post/ge-ren-vits-cai-keng-ji-lu/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="vigourpine">
-<meta property="og:image" content="/post-images/ge-ren-vits-cai-keng-ji-lu.png">
+<meta property="og:image" content="https://xiaxi626.github.io/post-images/ge-ren-vits-cai-keng-ji-lu.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://xiaxi626.github.io/post/ge-ren-vits-cai-keng-ji-lu/">
 <meta name="twitter:title" content="在本地（Windows）从零开始训练VITS踩坑记录（一）">
 <meta name="twitter:description" content="VITS（Variational Inference with adversarial learning for end-to-end Text-to-Speech）是一种结合变分推理（variational inference）、标准化流（normalizing flows）和对抗训练的高表现力语音合成模型。 论文地址：[Conditional Variational Autoenco&amp;hellip;">
-<meta name="twitter:image" content="/post-images/ge-ren-vits-cai-keng-ji-lu.png">
+<meta name="twitter:image" content="https://xiaxi626.github.io/post-images/ge-ren-vits-cai-keng-ji-lu.png">
 </head>
 <body>
     <div id="stage" class="container">
@@ -202,12 +202,12 @@
 <p><strong>论文地址</strong>：<a href="http://proceedings.mlr.press/v139/kim21f/kim21f.pdf">Conditional Variational Autoencoder with Adversarial Learning for End-to-End Text-to-Speech</a></p>
 <p><strong>细读论文</strong>：<a href="https://zhuanlan.zhihu.com/p/419883319">细读经典：VITS，用于语音合成带有对抗学习的条件变分自编码器</a></p>
 <p><strong>VITS Github 仓库</strong>：<a href="https://github.com/jaywalnut310/vits">jaywalnut310/vits</a></p>
-<h1 id="heading">前期准备</h1>
+<h1 id="前期准备">前期准备</h1>
 <p><strong>硬件要求</strong>：<br />
 内存最好在16G以上。<br />
 显存最好在12G以上，最低也得6G，而且必须是支持CUDA的N卡。A卡目前理论上也有办法跑torch，但是非常复杂且麻烦。<br />
 中文互联网上没找到小白能用的VITS本地训练教程（注：特指jaywalnut310/vits）。目前我的电脑无法完成本地训练，又无法长时间科学上网（学习jaywalnut310/vits仓库对应的云端训练），只能尝试一下是否可以完成模型训练前的所有操作。</p>
-<h2 id="vitsreadme">VITS仓库README原文</h2>
+<h2 id="vits仓库readme原文">VITS仓库README原文</h2>
 <ol>
 <li>
 <p>Python &gt;= 3.6</p>
@@ -236,7 +236,7 @@ python setup.py build_ext --inplace
 # python preprocess.py --text_index 1 --filelists filelists/ljs_audio_text_train_filelist.txt filelists/ljs_audio_text_val_filelist.txt filelists/ljs_audio_text_test_filelist.txt 
 # python preprocess.py --text_index 2 --filelists filelists/vctk_audio_sid_text_train_filelist.txt filelists/vctk_audio_sid_text_val_filelist.txt filelists/vctk_audio_sid_text_test_filelist.txt
 </code></pre>
-<h2 id="heading-1">准备过程</h2>
+<h2 id="准备过程">准备过程</h2>
 <ol start="0">
 <li>Windows 7 用户选择 Python 3.8</li>
 <li>克隆仓库</li>
@@ -258,7 +258,7 @@ torchvision==0.7.0
 Unidecode==1.1.1
 </code></pre>
 <p>您可能需要先安装espeak：<code>apt-get install espeak</code></p>
-<h3 id="espeak">安装espeak</h3>
+<h3 id="安装espeak">安装espeak</h3>
 <p>Windows下的 apt-get 官网地址如下:https://chocolatey.org/<br />
 在Win7中尝试装chocolatey时挺折腾人的，可以看这两篇文章——<br />
 <a href="https://blog.csdn.net/u013253924/article/details/83149821">Windows7下的包管理器Chocolatey的安装</a><br />
@@ -352,7 +352,7 @@ espeak --compile=ru
 or python setup.py build to get the library in the build without installation.
 </code></pre>
 <p>至此，eSpeak安装完成，没有按照官方建议 <code>apt-get install espeak</code> 可能会出错。</p>
-<h3 id="-requirementstxt-">安装 requirements.txt 中相关包</h3>
+<h3 id="安装-requirementstxt-中相关包">安装 requirements.txt 中相关包</h3>
 <p>首先命令行输入 <code>pip list</code> 查看已安装的库或第三方包信息。</p>
 <pre><code class="language-bash">C:\Users\Administrator&gt;pip list
 Package            Version
@@ -394,7 +394,7 @@ scipy==1.5.2
 tensorboard==2.3.0
 Unidecode==1.1.1
 </code></pre>
-<h4 id="cython"><strong>安装Cython</strong></h4>
+<h4 id="安装cython"><strong>安装Cython</strong></h4>
 <p>安装Cython的最简单方法是使用pip：</p>
 <pre><code class="language-bash">pip install Cython
 </code></pre>
@@ -423,7 +423,7 @@ pip install torch-1.4.0+cpu-cp36-cp36m-win_amd64.whl (直接安装）
 <p>对于一次性构建，例如用于CI /测试，在PyPI上提供的一个轮组件未涵盖的平台上，它比完全源构建快得多，以安装未编译（较慢）的Cython版本</p>
 <pre><code class="language-bash">pip install Cython --install-option=&quot;--no-cython-compile&quot;
 </code></pre>
-<h4 id="librosa"><strong>安装librosa</strong></h4>
+<h4 id="安装librosa"><strong>安装librosa</strong></h4>
 <p>安装librosa的最简单方法是使用pip：</p>
 <pre><code class="language-bash">pip install librosa
 </code></pre>
@@ -556,7 +556,7 @@ Installing collected packages: msgpack, zipp, threadpoolctl, pycparser, platform
 Successfully installed audioread-3.0.0 cffi-1.15.1 decorator-5.1.1 importlib-metadata-6.0.0 joblib-1.2.0 lazy-loader-0.1 librosa-0.10.0 llvmlite-0.39.1 msgpack-1.0.4 numba-0.56.4 numpy-1.23.5 platformdirs-3.1.0 pooch-1.7.0 pycparser-2.21 scikit-learn-1.2.1 scipy-1.10.1 soundfile-0.12.1 soxr-0.3.4 threadpoolctl-3.1.0 zipp-3.15.0
 </code></pre>
 <p><a href="https://blog.csdn.net/zzc15806/article/details/79603994">librosa常用功能介绍</a></p>
-<h4 id="matplotlib"><strong>安装matplotlib</strong></h4>
+<h4 id="安装matplotlib"><strong>安装matplotlib</strong></h4>
 <p><a href="https://matplotlib.net/stable/users/index.html">matplotlib用户指南</a>——<a href="https://matplotlib.net/stable/users/installing/index.html">安装</a></p>
 <ol start="0">
 <li>安装matplotlib的最简单方法是使用pip：</li>
@@ -656,7 +656,7 @@ Successfully installed contourpy-1.0.7 cycler-0.11.0 fonttools-4.38.0 importlib-
 </ol>
 <blockquote>
 <p>python3.8下载matplotlib模块时，总是出现以下错误<br />
-ERROR: Command errored out with exit status 1: &lsquo;c:\users\air\python\python38\python.exe&rsquo; -u -c &lsquo;import sys, setuptools, tokenize; sys.argv[0] = &lsquo;&quot;&rsquo;&quot;&lsquo;C:\Users\air\AppData\Local\Temp\pip-install-5ntug3if\matplotlib\setup.py&rsquo;&quot;&rsquo;&quot;&rsquo;; file=&rsquo;&quot;&rsquo;&quot;&lsquo;C:\Users\air\AppData\Local\Temp\pip-install-5ntug3if\matplotlib\setup.py&rsquo;&quot;&rsquo;&quot;&rsquo;;f=getattr(tokenize, &lsquo;&quot;&rsquo;&quot;&lsquo;open&rsquo;&quot;&rsquo;&quot;&rsquo;, open)(<strong>file</strong>);code=f.read().replace(&rsquo;&quot;&rsquo;&quot;&rsquo;\r\n&rsquo;&quot;&rsquo;&quot;&rsquo;, &lsquo;&quot;&rsquo;&quot;&rsquo;\n&rsquo;&quot;&rsquo;&quot;&rsquo;);f.close();exec(compile(code, file, &lsquo;&quot;&rsquo;&quot;&rsquo;exec&rsquo;&quot;&rsquo;&quot;&rsquo;))&rsquo; install &ndash;record &lsquo;C:\Users\air\AppData\Local\Temp\pip-record-rp63qqyg\install-record.txt&rsquo; &ndash;single-version-externally-managed &ndash;compile Check the logs for full command output.</p>
+ERROR: Command errored out with exit status 1: &lsquo;c:\users\air\python\python38\python.exe&rsquo; -u -c &lsquo;import sys, setuptools, tokenize; sys.argv[0] = &lsquo;“&rsquo;”&lsquo;C:\Users\air\AppData\Local\Temp\pip-install-5ntug3if\matplotlib\setup.py&rsquo;“&rsquo;”&rsquo;; file=&rsquo;“&rsquo;”&lsquo;C:\Users\air\AppData\Local\Temp\pip-install-5ntug3if\matplotlib\setup.py&rsquo;“&rsquo;”&rsquo;;f=getattr(tokenize, &lsquo;“&rsquo;”&lsquo;open&rsquo;“&rsquo;”&rsquo;, open)(<strong>file</strong>);code=f.read().replace(&rsquo;“&rsquo;”&rsquo;\r\n&rsquo;“&rsquo;”&rsquo;, &lsquo;“&rsquo;”&rsquo;\n&rsquo;“&rsquo;”&rsquo;);f.close();exec(compile(code, file, &lsquo;“&rsquo;”&rsquo;exec&rsquo;“&rsquo;”&rsquo;))&rsquo; install &ndash;record &lsquo;C:\Users\air\AppData\Local\Temp\pip-record-rp63qqyg\install-record.txt&rsquo; &ndash;single-version-externally-managed &ndash;compile Check the logs for full command output.</p>
 </blockquote>
 <p>在cmd里输入下面的语句试试：</p>
 <pre><code class="language-bash">python -m pip install matplotlib
@@ -670,7 +670,7 @@ ERROR: Command errored out with exit status 1: &lsquo;c:\users\air\python\python
 <a href="https://blog.csdn.net/hhladminhhl/article/details/109071398">Python安装matplotlib库失败解决方法【Command errored out with exit status 1】</a><br />
 <a href="https://blog.csdn.net/QtKung/article/details/121185309">解决 python安装matplotlib模块报错问题详细步骤</a><br />
 <a href="https://blog.csdn.net/kongmingxiaoxiao/article/details/100612401">pip安装python模块时报错443超时</a></p>
-<h4 id="phonemizer"><strong>安装phonemizer</strong></h4>
+<h4 id="安装phonemizer"><strong>安装phonemizer</strong></h4>
 <p>Phonemizer 是一个精确寻址的 Python 包, 它将文本从其拼写表示转录为语音表示。该包设计用户友好的，并公开了一个高级音素化函数， 支持大约100种不同的语言。phonemizer 使用的默认后端是 eSpeak （Dunn &amp; Vitolins，2019 年），一种基于语言专业知识和手写转录规则的文本转语音软件。它将文本转录成国际音标，并支持一百多种语言。使用 MBROLA 声音（Tits &amp; Vitolins，2019），eSpeak 后端可用于大约 35 种语言，以 SAMPA 计算机可读语音字母表转录文本。<br />
 安装phonemizer前需要配置espeak。<a href="https://bootphon.github.io/phonemizer/install.html">Phonemizer 文档</a></p>
 <ol start="0">
@@ -782,7 +782,7 @@ Installing collected packages: rfc3986, pytz, pylatexenc, language-tags, dlinfo,
   Running setup.py install for pylatexenc: finished with status 'done'
 Successfully installed attrs-22.2.0 babel-2.12.1 clldutils-3.19.0 colorlog-6.7.0 csvw-3.1.3 dlinfo-1.2.1 isodate-0.6.1 jsonschema-4.17.3 language-tags-1.2.0 lxml-4.9.2 markdown-3.4.1 markupsafe-2.1.2 phonemizer-3.2.1 pkgutil-resolve-name-1.3.10 pylatexenc-2.10 pyrsistent-0.19.3 pytz-2022.7.1 rdflib-6.2.0 rfc3986-1.5.0 segments-2.2.1 tabulate-0.9.0 uritemplate-4.1.1
 </code></pre>
-<h4 id="tensorboard"><strong>安装tensorboard</strong></h4>
+<h4 id="安装tensorboard"><strong>安装tensorboard</strong></h4>
 <p>tensorboard是tensorflow开发的一款绘图插件，它可以绘制网络的图像，可以绘制训练时的 Loss ,Accuracy等参数指标，tensorboard现在已经支持在pytorch中使用，使用方法参考pytorch文档，链接如下：<a href="https://pytorch.org/docs/stable/tensorboard.html#module-torch.utils.tensorboard">torch.utils.tensorboard</a></p>
 <p><a href="https://zhuanlan.zhihu.com/p/471198169">TensorBoard最全使用教程：看这篇就够了</a></p>
 <ol start="0">
@@ -916,7 +916,7 @@ d-data-server-0.7.0 tensorboard-plugin-wit-1.8.1 werkzeug-2.2.3 wheel-0.38.4
 <p><strong>安装 tensorboard 参阅资料</strong>：<br />
 <a href="https://zhuanlan.zhihu.com/p/450401909">Pytorch下tensorboard的安装与配置</a><br />
 <a href="https://zhuanlan.zhihu.com/p/471198169">TensorBoard最全使用教程：看这篇就够了</a></p>
-<h4 id="unidecode"><strong>安装Unidecode</strong></h4>
+<h4 id="安装unidecode"><strong>安装Unidecode</strong></h4>
 <p>安装Unidecode的最简单方法是使用pip：</p>
 <pre><code class="language-bash">pip install Unidecode
 </code></pre>
@@ -1136,6 +1136,6 @@ Successfully installed Unidecode-1.3.6
       document.body.appendChild(s);
     })();
     </script>
-<script>console.log("\n%c ✦ Gridea Pro v0.0.0-dev %c · Theme: gridea-pro-theme-typography v1.2.3 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: gridea-pro-theme-typography v1.2.3 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

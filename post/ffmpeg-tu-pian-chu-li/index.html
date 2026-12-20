@@ -4,7 +4,7 @@
     <meta charset="utf-8">
 <meta name="X-UA-Compatible" content="IE=edge">
 <meta name="author" content="飞爱碧玉">
-<meta name="generator" content="Gridea Pro 0.0.0-dev">
+<meta name="generator" content="Gridea Pro 1.4.0">
 <title>vigourpine</title>
 
 
@@ -48,19 +48,19 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.10.0/katex.min.css">
 <meta name="description" content="说明：下面测试命令中image_source 是要处理的输入文件，out_source是处理完成之后的输出文件 1.图片压缩 ffmpeg可以很完美的压缩图片生成新图片，并可以设置压缩等级 ffmpeg -i image_source -q compress_level out_source #compress_level：压缩等级为正整数，数值...">
 <link rel="canonical" href="https://xiaxi626.github.io/post/ffmpeg-tu-pian-chu-li/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"FFmpeg图片处理","url":"https://xiaxi626.github.io/post/ffmpeg-tu-pian-chu-li/","description":"说明：下面测试命令中image_source 是要处理的输入文件，out_source是处理完成之后的输出文件 1.图片压缩 ffmpeg可以很完美的压缩图片生成新图片，并可以设置压缩等级 ffmpeg -i image_source -q compress_level out_source #compress_level：压缩等级为正整数，数值...","image":"/post-images/ffmpeg-tu-pian-chu-li.jpg","datePublished":"2021-11-02T18:00:00+08:00","dateModified":"2026-05-15T22:34:46+08:00","author":{"@type":"Person","name":"vigourpine"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/media/images/avatar.jpg"},"name":"vigourpine"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"FFmpeg图片处理","url":"https://xiaxi626.github.io/post/ffmpeg-tu-pian-chu-li/","description":"说明：下面测试命令中image_source 是要处理的输入文件，out_source是处理完成之后的输出文件 1.图片压缩 ffmpeg可以很完美的压缩图片生成新图片，并可以设置压缩等级 ffmpeg -i image_source -q compress_level out_source #compress_level：压缩等级为正整数，数值...","image":"https://xiaxi626.github.io/post-images/ffmpeg-tu-pian-chu-li.jpg","datePublished":"2021-11-02T18:00:00+08:00","dateModified":"2026-05-15T22:34:46+08:00","author":{"@type":"Person","name":"飞爱碧玉","url":"https://xiaxi626.github.io/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://xiaxi626.github.io/media/images/avatar.jpg"},"name":"vigourpine"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://xiaxi626.github.io","name":"vigourpine","position":1},{"@type":"ListItem","item":"https://xiaxi626.github.io/post/ffmpeg-tu-pian-chu-li/","name":"FFmpeg图片处理","position":2}]}</script>
 <meta property="og:title" content="FFmpeg图片处理">
 <meta property="og:description" content="说明：下面测试命令中image_source 是要处理的输入文件，out_source是处理完成之后的输出文件 1.图片压缩 ffmpeg可以很完美的压缩图片生成新图片，并可以设置压缩等级 ffmpeg -i image_source -q compress_level out_source #compress_level：压缩等级为正整数，数值...">
 <meta property="og:url" content="https://xiaxi626.github.io/post/ffmpeg-tu-pian-chu-li/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="vigourpine">
-<meta property="og:image" content="/post-images/ffmpeg-tu-pian-chu-li.jpg">
+<meta property="og:image" content="https://xiaxi626.github.io/post-images/ffmpeg-tu-pian-chu-li.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://xiaxi626.github.io/post/ffmpeg-tu-pian-chu-li/">
 <meta name="twitter:title" content="FFmpeg图片处理">
 <meta name="twitter:description" content="说明：下面测试命令中image_source 是要处理的输入文件，out_source是处理完成之后的输出文件 1.图片压缩 ffmpeg可以很完美的压缩图片生成新图片，并可以设置压缩等级 ffmpeg -i image_source -q compress_level out_source #compress_level：压缩等级为正整数，数值...">
-<meta name="twitter:image" content="/post-images/ffmpeg-tu-pian-chu-li.jpg">
+<meta name="twitter:image" content="https://xiaxi626.github.io/post-images/ffmpeg-tu-pian-chu-li.jpg">
 </head>
 <body>
     <div id="stage" class="container">
@@ -199,24 +199,24 @@
     
     
     <div class="post-content" v-pre><p><strong>说明</strong>：下面测试命令中<strong>image_source 是要处理的输入文件</strong>，<strong>out_source是处理完成之后的输出文件</strong></p>
-<h2 id="1">1.图片压缩</h2>
+<h2 id="1图片压缩">1.图片压缩</h2>
 <p>ffmpeg可以很完美的压缩图片生成新图片，并可以设置压缩等级</p>
 <pre><code class="language-bash">ffmpeg -i image_source -q compress_level out_source
 #compress_level：压缩等级为正整数，数值越大压缩等级越高
 </code></pre>
-<h2 id="2">2.等比放大</h2>
+<h2 id="2等比放大">2.等比放大</h2>
 <p>参数hqx。</p>
 <pre><code class="language-bash">ffmpeg -i image_source -vf hqx=4 out_source
 </code></pre>
 <p>效果是尺寸等比放大4倍</p>
-<h2 id="3">3.约束比例压缩</h2>
+<h2 id="3约束比例压缩">3.约束比例压缩</h2>
 <p>ffmpeg可以将图片压缩成指定的尺寸</p>
 <pre><code class="language-bash">ffmpeg -i image_source -vf scale=width:height out_source
 #width为压缩后的图片宽度
 #height为压缩后的图片高度
 #当width或height其中有一个数值为-1时将保持原来图片尺寸比例压缩
 </code></pre>
-<h2 id="4">4.图片裁剪</h2>
+<h2 id="4图片裁剪">4.图片裁剪</h2>
 <p>ffmpeg可以指定图片裁剪位置和裁剪的图片尺寸</p>
 <pre><code class="language-bash">ffmpeg -i image_source -vf crop=width:height:from_x:from_y out_source
 #width是要裁剪出的图片的宽度
@@ -225,7 +225,7 @@
 #from_y是裁剪的起始Y轴的位置
 #如果不指定from_x和from_y表示从原始图片中心位置开始裁剪
 </code></pre>
-<h2 id="5">5.添加水印图片</h2>
+<h2 id="5添加水印图片">5.添加水印图片</h2>
 <p>ffmpeg可以为图片添加水印，可以设置水印图片的大小、位置和透明度</p>
 <pre><code class="language-bash">ffmpeg -i image_source -vf movie=logo_source,scale=logo_width:logo_height,lut=a=val*opacity_num[watermask];[in][watermask] overlay=from_x:from_y[out] -y  out_source
 #logo_source为水印图片地址
@@ -235,7 +235,7 @@
 #from_x为水印的起始X轴的位置
 #from_y为水印的起始Y轴的位置
 </code></pre>
-<h2 id="6">6.添加文字水印</h2>
+<h2 id="6添加文字水印">6.添加文字水印</h2>
 <p>ffmpeg可以为图片添加文字水印，可以设置字体、颜色、尺寸、文字内容、文字位置</p>
 <pre><code class="language-bash">ffmpeg -i image_source -vf drawtext=fontfile=font_ttf_path:fontcolor=font_color:fontsize=font_size:text=message_info:x=from_x:y=from_y  out_source
 #font_ttf_path为字体路径，此项必须设置否则会出现字体无法找到的错误;
@@ -247,18 +247,18 @@
 #from_y为水印的起始Y轴的位置
 #如果水印内容是中文需要设置中文字体否则会文字显示乱码
 </code></pre>
-<h2 id="7logo">7.去logo</h2>
+<h2 id="7去logo">7.去logo</h2>
 <p>参数delogo，在指定的区域作模糊处理，达到消除logo的效果。</p>
 <pre><code class="language-bash">ffmpeg -i image_source -vf delogo=x=0:y=0:w=50:h=50:band=5:show=1 out_source
 </code></pre>
 <p>band为模糊的强度，show为1时显示模糊的区域框，省略show或值为0时不显示区域框。</p>
-<h2 id="8">8.图片旋转指定的角度</h2>
+<h2 id="8图片旋转指定的角度">8.图片旋转指定的角度</h2>
 <p>ffmpeg可以将图片按照指定的角度旋转生成新图片</p>
 <pre><code class="language-bash">ffmpeg -i image_source -vf rotate=route_num*PI/180 -y  out_source
 #route_num是要旋转的角度
 #当route_num大于0的时候顺时针旋转,当route_num小于0的时候逆时针旋转
 </code></pre>
-<h2 id="9">9.图片旋转特殊简便命令</h2>
+<h2 id="9图片旋转特殊简便命令">9.图片旋转特殊简便命令</h2>
 <p>上面的命令理论上可以完成所有的图片旋转操作，但ffmpeg仍然存在特殊简便旋转命令</p>
 <pre><code class="language-bash">ffmpeg -i image_source -vf transpose=route_number -y out_source
 #route_number=0顺时针旋转90度再左右镜像
@@ -266,13 +266,13 @@
 #route_number=2逆时针旋转90度
 #route_number=3逆时针旋转90度再左右镜像
 </code></pre>
-<h2 id="10">10.图片左右镜像</h2>
+<h2 id="10图片左右镜像">10.图片左右镜像</h2>
 <pre><code class="language-bash">ffmpeg -i image_source -vf hflip out_source
 </code></pre>
-<h2 id="11">11.将图片上下镜像</h2>
+<h2 id="11将图片上下镜像">11.将图片上下镜像</h2>
 <pre><code class="language-bash">ffmpeg -i image_source -vf vflip out_source
 </code></pre>
-<h2 id="12">12.加边框</h2>
+<h2 id="12加边框">12.加边框</h2>
 <p>参数drawbox。</p>
 <pre><code class="language-bash">ffmpeg -i image_source -vf drawbox out_source
 </code></pre>
@@ -283,7 +283,7 @@
 <pre><code class="language-bash">ffmpeg -i image_source -vf drawbox=x=10:y=10:w=300:h=230:color=pink@0.5:t=10 out_source
 </code></pre>
 <p>t为边框厚度</p>
-<h2 id="13">13.画网格</h2>
+<h2 id="13画网格">13.画网格</h2>
 <p>参数drawgrid。</p>
 <pre><code class="language-bash">ffmpeg -i image_source -vf drawgrid=w=iw/3:h=ih/3:t=2:c=white@0.5 out_source
 </code></pre>
@@ -291,19 +291,19 @@
 <pre><code class="language-bash">ffmpeg -i image_source -vf drawgrid=w=400:h=100:t=2:c=red@0.5 out_source
 </code></pre>
 <p>画每个单元为400*100的网格</p>
-<h2 id="14">14.加底板</h2>
+<h2 id="14加底板">14.加底板</h2>
 <p>参数pad。</p>
 <pre><code class="language-bash">ffmpeg -i image_source -vf pad=500:500:40:40:violet out_source
 ffmpeg -i image_source -vf pad=width=500:height=500:x=40:y=40:color=violet out_source
 </code></pre>
 <p>以上两个命令是一样的效果，增加一个500*500的底面板，(x,y)是原图摆放的位置</p>
-<h2 id="15">15.画边缘</h2>
+<h2 id="15画边缘">15.画边缘</h2>
 <p>参数edgedetect。</p>
 <pre><code class="language-bash">ffmpeg -i image_source -vf edgedetect=low=0.1:high=0.4 out_source
 ffmpeg -i image_source -vf edgedetect=low=0.5:high=0.8 out_source
 </code></pre>
 <p>low小于等于high，且值的范围为[0,1]，是检测算法使用的阈值。</p>
-<h2 id="16">16.加噪音</h2>
+<h2 id="16加噪音">16.加噪音</h2>
 <p>参数noise。</p>
 <pre><code class="language-bash">ffmpeg -i image_source -vf noise=alls=100:allf=t+u out_source
 </code></pre>
@@ -314,22 +314,22 @@ ffmpeg -i image_source -vf edgedetect=low=0.5:high=0.8 out_source
 <pre><code class="language-bash">ffmpeg -i image_source -vf noise=alls=100:allf=p out_source
 </code></pre>
 <p>p表示随机噪音</p>
-<h2 id="17">17.模糊处理</h2>
-<h3 id="heading">高斯模糊</h3>
+<h2 id="17模糊处理">17.模糊处理</h2>
+<h3 id="高斯模糊">高斯模糊</h3>
 <pre><code class="language-bash">ffmpeg -i image_source -filter_complex gblur=sigma=10 out_source
 </code></pre>
 <p>glur是高斯blur的缩写<br />
 简单来说就是通过周围的像素点计算得到中间像素点的值，ffmpeg中gblur滤镜只考虑了上下左右四个点，然后有一个强度系数sigma。<br />
 gblur=sigma=10为模糊程度</p>
-<h3 id="heading-1">方框模糊</h3>
+<h3 id="方框模糊">方框模糊</h3>
 <pre><code class="language-bash">ffmpeg -i image_source -vf boxblur=2 out_source
 </code></pre>
 <p>值越大越模糊</p>
-<h2 id="18">18.光晕</h2>
+<h2 id="18光晕">18.光晕</h2>
 <p>参数vignette。</p>
 <pre><code class="language-bash">ffmpeg -i image_source -vf vignette=PI/4 out_source
 </code></pre>
-<h2 id="19">19.变色</h2>
+<h2 id="19变色">19.变色</h2>
 <h3 id="colorbalance">colorbalance</h3>
 <p>调整rgb某个维度的权重实现变色。</p>
 <p>选项有三组，分别为rs/gs/bs、rm/gm/bm、rh/gh/bh。每一个选项都指定了目标颜色（rgb中的一个），s表现偏暗，m表现偏中间，h表现偏亮（且平滑）。</p>
@@ -377,7 +377,7 @@ ffmpeg -i image_source -vf lutyuv=&quot;y=negval:u=negval:v=negval&quot; out_sou
 <p>uv互换。</p>
 <pre><code class="language-bash">ffmpeg -i image_source -vf swapuv out_source
 </code></pre>
-<h2 id="20eq">20.eq效果</h2>
+<h2 id="20eq效果">20.eq效果</h2>
 <p>参数为eq，可以调整亮度、饱和度、对比度等。</p>
 <pre><code class="language-bash">ffmpeg -i image_source -vf eq=brightness=0.2 out_source
 </code></pre>
@@ -391,22 +391,22 @@ ffmpeg -i image_source -vf lutyuv=&quot;y=negval:u=negval:v=negval&quot; out_sou
 <pre><code class="language-bash">ffmpeg -i image_source -vf eq=gamma_r=0.2 out_source
 </code></pre>
 <p>调整gamma系数，范围为[0.1,10]，默认是1</p>
-<h2 id="21">21.多张图片合成视频</h2>
+<h2 id="21多张图片合成视频">21.多张图片合成视频</h2>
 <pre><code class="language-bash">ffmpeg -r 25 -i %d.png -vcodec libx264 out_source
 </code></pre>
 <p>-r指定帧率，%d表示将按数字顺序读取PNG文件，-vcodec指定视频编码器，-b:v调整视频码率，-crf调整视频质量，-vf scale 调整视频分辨率</p>
-<h2 id="22">22.视频图片提取</h2>
+<h2 id="22视频图片提取">22.视频图片提取</h2>
 <pre><code class="language-bash">ffmpeg -i image_source ./test/0_%05d.jpg
 ffmpeg -i image_source -ss 0:0:29 -t 0:0:8 -r 16 -f image2 ./test/0_%05d.jpg
 </code></pre>
-<h3 id="jpg">获取视频关键帧并保存成jpg图像</h3>
-<h4 id="11-rrate">1秒取1帧 r:rate</h4>
+<h3 id="获取视频关键帧并保存成jpg图像">获取视频关键帧并保存成jpg图像</h3>
+<h4 id="1秒取1帧-rrate">1秒取1帧 r:rate</h4>
 <pre><code class="language-bash">ffmpeg -i image_source -f image2 -r 1  dstPath/image-%03d.jpg
 </code></pre>
-<h4 id="i">提取I帧</h4>
+<h4 id="提取i帧">提取I帧</h4>
 <pre><code class="language-bash">ffmpeg -i image_source -an -vf select='eq(pict_type\,I)' -vsync 2 -s 720*480 -f image2  dstPath/image-%03d.jpg
 </code></pre>
-<h1 id="heading-2">参考文章</h1>
+<h1 id="参考文章">参考文章</h1>
 <p><a href="https://www.jianshu.com/p/b53943fc3819">FFmpeg&mdash;-图片处理</a><br />
 <a href="https://blog.csdn.net/weixin_46770425/article/details/125530839">ffmpeg对图片模糊处理</a><br />
 <a href="https://blog.csdn.net/fantasy_ARM9/article/details/125805480">ffmpeg中的gblur实现</a><br />
@@ -613,6 +613,6 @@ ffmpeg -i image_source -ss 0:0:29 -t 0:0:8 -r 16 -f image2 ./test/0_%05d.jpg
       document.body.appendChild(s);
     })();
     </script>
-<script>console.log("\n%c ✦ Gridea Pro v0.0.0-dev %c · Theme: gridea-pro-theme-typography v1.2.3 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: gridea-pro-theme-typography v1.2.3 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

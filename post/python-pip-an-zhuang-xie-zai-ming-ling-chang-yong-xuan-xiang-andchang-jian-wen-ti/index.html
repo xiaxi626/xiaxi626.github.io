@@ -4,7 +4,7 @@
     <meta charset="utf-8">
 <meta name="X-UA-Compatible" content="IE=edge">
 <meta name="author" content="飞爱碧玉">
-<meta name="generator" content="Gridea Pro 0.0.0-dev">
+<meta name="generator" content="Gridea Pro 1.4.0">
 <title>vigourpine</title>
 
 
@@ -48,19 +48,19 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.10.0/katex.min.css">
 <meta name="description" content="PIP是通用的Python包管理工具，可以方便安装、列出，卸载python的模块/库/包等。 注意：在Python3.4（一说是3.6）及更新的版本中，PIP已经捆绑安装了，不需要再单独安装（应该需要更新）。 安装卸载 常见使用, 例如: cmd下: 安装pycurl包 pip install pycurl 列出已经安装的python包 pi...">
 <link rel="canonical" href="https://xiaxi626.github.io/post/python-pip-an-zhuang-xie-zai-ming-ling-chang-yong-xuan-xiang-andchang-jian-wen-ti/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"python Pip安装卸载，命令，常用选项\u0026常见问题","url":"https://xiaxi626.github.io/post/python-pip-an-zhuang-xie-zai-ming-ling-chang-yong-xuan-xiang-andchang-jian-wen-ti/","description":"PIP是通用的Python包管理工具，可以方便安装、列出，卸载python的模块/库/包等。 注意：在Python3.4（一说是3.6）及更新的版本中，PIP已经捆绑安装了，不需要再单独安装（应该需要更新）。 安装卸载 常见使用, 例如: cmd下: 安装pycurl包 pip install pycurl 列出已经安装的python包 pi...","image":"/post-images/python-pip-an-zhuang-xie-zai-ming-ling-chang-yong-xuan-xiang-andchang-jian-wen-ti.png","datePublished":"2023-03-12T22:58:48+08:00","dateModified":"2026-05-15T22:34:46+08:00","author":{"@type":"Person","name":"vigourpine"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/media/images/avatar.jpg"},"name":"vigourpine"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"python Pip安装卸载，命令，常用选项\u0026常见问题","url":"https://xiaxi626.github.io/post/python-pip-an-zhuang-xie-zai-ming-ling-chang-yong-xuan-xiang-andchang-jian-wen-ti/","description":"PIP是通用的Python包管理工具，可以方便安装、列出，卸载python的模块/库/包等。 注意：在Python3.4（一说是3.6）及更新的版本中，PIP已经捆绑安装了，不需要再单独安装（应该需要更新）。 安装卸载 常见使用, 例如: cmd下: 安装pycurl包 pip install pycurl 列出已经安装的python包 pi...","image":"https://xiaxi626.github.io/post-images/python-pip-an-zhuang-xie-zai-ming-ling-chang-yong-xuan-xiang-andchang-jian-wen-ti.png","datePublished":"2023-03-12T22:58:48+08:00","dateModified":"2026-05-15T22:34:46+08:00","author":{"@type":"Person","name":"飞爱碧玉","url":"https://xiaxi626.github.io/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://xiaxi626.github.io/media/images/avatar.jpg"},"name":"vigourpine"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://xiaxi626.github.io","name":"vigourpine","position":1},{"@type":"ListItem","item":"https://xiaxi626.github.io/post/python-pip-an-zhuang-xie-zai-ming-ling-chang-yong-xuan-xiang-andchang-jian-wen-ti/","name":"python Pip安装卸载，命令，常用选项\u0026常见问题","position":2}]}</script>
 <meta property="og:title" content="python Pip安装卸载，命令，常用选项&amp;常见问题">
 <meta property="og:description" content="PIP是通用的Python包管理工具，可以方便安装、列出，卸载python的模块/库/包等。 注意：在Python3.4（一说是3.6）及更新的版本中，PIP已经捆绑安装了，不需要再单独安装（应该需要更新）。 安装卸载 常见使用, 例如: cmd下: 安装pycurl包 pip install pycurl 列出已经安装的python包 pi...">
 <meta property="og:url" content="https://xiaxi626.github.io/post/python-pip-an-zhuang-xie-zai-ming-ling-chang-yong-xuan-xiang-andchang-jian-wen-ti/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="vigourpine">
-<meta property="og:image" content="/post-images/python-pip-an-zhuang-xie-zai-ming-ling-chang-yong-xuan-xiang-andchang-jian-wen-ti.png">
+<meta property="og:image" content="https://xiaxi626.github.io/post-images/python-pip-an-zhuang-xie-zai-ming-ling-chang-yong-xuan-xiang-andchang-jian-wen-ti.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://xiaxi626.github.io/post/python-pip-an-zhuang-xie-zai-ming-ling-chang-yong-xuan-xiang-andchang-jian-wen-ti/">
 <meta name="twitter:title" content="python Pip安装卸载，命令，常用选项&amp;常见问题">
 <meta name="twitter:description" content="PIP是通用的Python包管理工具，可以方便安装、列出，卸载python的模块/库/包等。 注意：在Python3.4（一说是3.6）及更新的版本中，PIP已经捆绑安装了，不需要再单独安装（应该需要更新）。 安装卸载 常见使用, 例如: cmd下: 安装pycurl包 pip install pycurl 列出已经安装的python包 pi...">
-<meta name="twitter:image" content="/post-images/python-pip-an-zhuang-xie-zai-ming-ling-chang-yong-xuan-xiang-andchang-jian-wen-ti.png">
+<meta name="twitter:image" content="https://xiaxi626.github.io/post-images/python-pip-an-zhuang-xie-zai-ming-ling-chang-yong-xuan-xiang-andchang-jian-wen-ti.png">
 </head>
 <body>
     <div id="stage" class="container">
@@ -200,7 +200,7 @@
     
     <div class="post-content" v-pre><p>PIP是通用的Python包管理工具，可以方便安装、列出，卸载python的模块/库/包等。</p>
 <p>注意：在Python3.4（一说是3.6）及更新的版本中，PIP已经捆绑安装了，不需要再单独安装（应该需要更新）。</p>
-<h2 id="heading">安装卸载</h2>
+<h2 id="安装卸载">安装卸载</h2>
 <p>常见使用, 例如:<br />
 cmd下:<br />
 安装<code>pycurl</code>包</p>
@@ -257,7 +257,7 @@ pip uninstall -r requirements.txt
 or
 pip uninstall -r requirements.txt -y
 </code></pre>
-<h2 id="heading-1">命令</h2>
+<h2 id="命令">命令</h2>
 <pre><code class="language-bash">Commands:
   install                     Install packages.
   download                    Download packages.
@@ -277,7 +277,7 @@ pip uninstall -r requirements.txt -y
   debug                       Show information useful for debugging.
   help                        Show help for commands.
 </code></pre>
-<h2 id="heading-2">常用选项</h2>
+<h2 id="常用选项">常用选项</h2>
 <pre><code class="language-bash">General Options:
   -h, --help                  Show help.
   --debug                     Let unhandled exceptions propagate outside the
@@ -327,8 +327,8 @@ pip uninstall -r requirements.txt -y
   --use-deprecated &lt;feature&gt;  Enable deprecated functionality, that will be
                               removed in the future.
 </code></pre>
-<h2 id="heading-3">常见问题</h2>
-<h3 id="heading-4">问题一</h3>
+<h2 id="常见问题">常见问题</h2>
+<h3 id="问题一">问题一</h3>
 <blockquote>
 <p>ERROR: pip&rsquo;s dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.</p>
 </blockquote>
@@ -352,7 +352,7 @@ Successfully installed MarkupSafe-2.1.2 certifi-2022.12.7 charset-normalizer-2.1
 </code></pre>
 <center>实例</center>
 <p>重新安装这几个包</p>
-<h3 id="heading-5">问题二</h3>
+<h3 id="问题二">问题二</h3>
 <blockquote>
 <p>Read timed out 超时问题<br />
 <img src="/post-images/1678633653016.png" alt="" /><br />
@@ -365,7 +365,7 @@ pip install pyinstaller --user
 <p>使用–help去查看–user的作用<br />
 <img src="/post-images/1678634498524.png" alt="" /><br />
 大意就是：把这个包换个地方安装</p>
-<h3 id="heading-6">问题三</h3>
+<h3 id="问题三">问题三</h3>
 <blockquote>
 <p>你想要安装一个第三方包，但是没有权限将它安装到系统Python库中去。 或者，你可能想要安装一个供自己使用的包，而不是系统上面所有用户。</p>
 </blockquote>
@@ -376,11 +376,11 @@ pip install pyinstaller --user
 <pre><code class="language-bash">pip install --user packagename
 </code></pre>
 <p>在sys.path中用户的“site-packages”目录位于系统的“site-packages”目录之前。 因此，你安装在里面的包就比系统已安装的包优先级高 （尽管并不总是这样，要取决于第三方包管理器，比如distribute或pip）。</p>
-<h4 id="heading-7">讨论</h4>
+<h4 id="讨论">讨论</h4>
 <p>通常包会被安装到系统的site-packages目录中去，路径类似“/usr/local/lib/python3.3/site-packages”。 不过，这样做需要有管理员权限并且使用sudo命令。 就算你有这样的权限去执行命令，使用sudo去安装一个新的，可能没有被验证过的包有时候也不安全。</p>
 <p>安装包到用户目录中通常是一个有效的方案，它允许你创建一个自定义安装。</p>
 <p>另外，你还可以创建一个虚拟环境。</p>
-<h3 id="heading-8">问题四</h3>
+<h3 id="问题四">问题四</h3>
 <blockquote>
 <p>Installing build dependencies error安装构建依赖错误</p>
 </blockquote>
@@ -388,13 +388,13 @@ pip install pyinstaller --user
 一般这种都是因为缺乏一些依赖包导致的，可以考虑直接使用conda安装，</p>
 <pre><code class="language-bash">conda install -c conda-forge pyinstaller
 </code></pre>
-<h3 id="heading-9">问题五</h3>
+<h3 id="问题五">问题五</h3>
 <blockquote>
 <p>pip install 没反应怎么办<br />
 <img src="/post-images/1678634749364.png" alt="" /><br />
 用<code>python -m pip install</code>便可</p>
 </blockquote>
-<h2 id="heading-10">参考</h2>
+<h2 id="参考">参考</h2>
 <p><a href="https://python3-cookbook.readthedocs.io/zh_CN/latest/c10/p13_installing_packages_just_for_yourself.html">10.13 安装私有的包</a><br />
 <a href="https://cloud.tencent.com/developer/article/1743446">python用pip install时安装失败的一系列问题及解决方法</a></p>
 </div>
@@ -597,6 +597,6 @@ pip install pyinstaller --user
       document.body.appendChild(s);
     })();
     </script>
-<script>console.log("\n%c ✦ Gridea Pro v0.0.0-dev %c · Theme: gridea-pro-theme-typography v1.2.3 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: gridea-pro-theme-typography v1.2.3 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

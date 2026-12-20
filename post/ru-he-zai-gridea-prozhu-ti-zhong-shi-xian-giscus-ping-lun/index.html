@@ -4,7 +4,7 @@
     <meta charset="utf-8">
 <meta name="X-UA-Compatible" content="IE=edge">
 <meta name="author" content="飞爱碧玉">
-<meta name="generator" content="Gridea Pro 0.0.0-dev">
+<meta name="generator" content="Gridea Pro 1.4.0">
 <title>vigourpine</title>
 
 
@@ -48,19 +48,19 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.10.0/katex.min.css">
 <meta name="description" content="1、仓库准备 随便建一个仓库，或者直接用博客仓库也行，但更建议单开一个仓库，这不仅有利于评论系统测试，也利用数据分开存放。 开启 Discussions 进入评论存储仓库，Settings → General → Features 勾选 Discussions。 安装 giscus App 打开 github.com/apps/giscus → Install&amp;hellip;">
 <link rel="canonical" href="https://xiaxi626.github.io/post/ru-he-zai-gridea-prozhu-ti-zhong-shi-xian-giscus-ping-lun/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"如何在Gridea Pro主题中实现giscus 评论","url":"https://xiaxi626.github.io/post/ru-he-zai-gridea-prozhu-ti-zhong-shi-xian-giscus-ping-lun/","description":"1、仓库准备 随便建一个仓库，或者直接用博客仓库也行，但更建议单开一个仓库，这不仅有利于评论系统测试，也利用数据分开存放。 开启 Discussions 进入评论存储仓库，Settings → General → Features 勾选 Discussions。 安装 giscus App 打开 github.com/apps/giscus → Install\u0026hellip;","datePublished":"2026-08-13T22:36:19+08:00","dateModified":"2026-08-13T22:36:19+08:00","author":{"@type":"Person","name":"vigourpine"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/media/images/avatar.jpg"},"name":"vigourpine"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"如何在Gridea Pro主题中实现giscus 评论","url":"https://xiaxi626.github.io/post/ru-he-zai-gridea-prozhu-ti-zhong-shi-xian-giscus-ping-lun/","description":"1、仓库准备 随便建一个仓库，或者直接用博客仓库也行，但更建议单开一个仓库，这不仅有利于评论系统测试，也利用数据分开存放。 开启 Discussions 进入评论存储仓库，Settings → General → Features 勾选 Discussions。 安装 giscus App 打开 github.com/apps/giscus → Install\u0026hellip;","datePublished":"2026-08-13T22:36:19+08:00","dateModified":"2026-08-13T22:36:19+08:00","author":{"@type":"Person","name":"飞爱碧玉","url":"https://xiaxi626.github.io/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://xiaxi626.github.io/media/images/avatar.jpg"},"name":"vigourpine"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://xiaxi626.github.io","name":"vigourpine","position":1},{"@type":"ListItem","item":"https://xiaxi626.github.io/post/ru-he-zai-gridea-prozhu-ti-zhong-shi-xian-giscus-ping-lun/","name":"如何在Gridea Pro主题中实现giscus 评论","position":2}]}</script>
 <meta property="og:title" content="如何在Gridea Pro主题中实现giscus 评论">
 <meta property="og:description" content="1、仓库准备 随便建一个仓库，或者直接用博客仓库也行，但更建议单开一个仓库，这不仅有利于评论系统测试，也利用数据分开存放。 开启 Discussions 进入评论存储仓库，Settings → General → Features 勾选 Discussions。 安装 giscus App 打开 github.com/apps/giscus → Install&amp;hellip;">
 <meta property="og:url" content="https://xiaxi626.github.io/post/ru-he-zai-gridea-prozhu-ti-zhong-shi-xian-giscus-ping-lun/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="vigourpine">
-<meta property="og:image" content="/media/images/avatar.jpg">
+<meta property="og:image" content="https://xiaxi626.github.io/media/images/avatar.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://xiaxi626.github.io/post/ru-he-zai-gridea-prozhu-ti-zhong-shi-xian-giscus-ping-lun/">
 <meta name="twitter:title" content="如何在Gridea Pro主题中实现giscus 评论">
 <meta name="twitter:description" content="1、仓库准备 随便建一个仓库，或者直接用博客仓库也行，但更建议单开一个仓库，这不仅有利于评论系统测试，也利用数据分开存放。 开启 Discussions 进入评论存储仓库，Settings → General → Features 勾选 Discussions。 安装 giscus App 打开 github.com/apps/giscus → Install&amp;hellip;">
-<meta name="twitter:image" content="/media/images/avatar.jpg">
+<meta name="twitter:image" content="https://xiaxi626.github.io/media/images/avatar.jpg">
 </head>
 <body>
     <div id="stage" class="container">
@@ -201,15 +201,15 @@
     </p>
     
     
-    <div class="post-content" v-pre><h3 id="1">1、仓库准备</h3>
+    <div class="post-content" v-pre><h3 id="1仓库准备">1、仓库准备</h3>
 <p>随便建一个仓库，或者直接用博客仓库也行，但更建议单开一个仓库，这不仅有利于评论系统测试，也利用数据分开存放。</p>
-<h4 id="-discussions">开启 Discussions</h4>
+<h4 id="开启-discussions">开启 Discussions</h4>
 <p>进入评论存储仓库，Settings → General → Features 勾选 Discussions。</p>
-<h4 id="-giscus-app">安装 giscus App</h4>
+<h4 id="安装-giscus-app">安装 giscus App</h4>
 <p>打开 github.com/apps/giscus → Install → 选择当前仓库。若是组织仓库，需要拥有者授予权限。</p>
-<h4 id="heading">创建分类</h4>
+<h4 id="创建分类">创建分类</h4>
 <p>在仓库 Discussions 页左侧点击 Categories 的铅笔图标，创建一个分类（例如 Blog Comments）。后续每篇文章的讨论都会落在这个分类里。</p>
-<h3 id="2giscusapp-">2、giscus.app 生成配置</h3>
+<h3 id="2giscusapp-生成配置">2、giscus.app 生成配置</h3>
 <p>访问 <a href="https://giscus.app">https://giscus.app</a>：<br />
 按照页面从上到下的顺序依次修改配置。<br />
 语言选择中文；<br />
@@ -237,7 +237,7 @@ Discussion 分类选择你上面创建的分类，底下的复选框“只搜索
 &lt;/script&gt;
 </code></pre>
 <p>大家要注意data-theme和data-loading，如果你的主题模板支持明暗甚至更多颜色方案，还想设置评论懒加载，你要格外注意它们的引用和切换。</p>
-<h3 id="3gridea-pro">3、Gridea Pro设定</h3>
+<h3 id="3gridea-pro设定">3、Gridea Pro设定</h3>
 <p>评论选项卡中giscus评论系统的几个信息就在上面提到的script中。</p>
 </div>
     
@@ -439,6 +439,6 @@ Discussion 分类选择你上面创建的分类，底下的复选框“只搜索
       document.body.appendChild(s);
     })();
     </script>
-<script>console.log("\n%c ✦ Gridea Pro v0.0.0-dev %c · Theme: gridea-pro-theme-typography v1.2.3 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: gridea-pro-theme-typography v1.2.3 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

@@ -4,7 +4,7 @@
     <meta charset="utf-8">
 <meta name="X-UA-Compatible" content="IE=edge">
 <meta name="author" content="飞爱碧玉">
-<meta name="generator" content="Gridea Pro 0.0.0-dev">
+<meta name="generator" content="Gridea Pro 1.4.0">
 <title>vigourpine</title>
 
 
@@ -48,19 +48,19 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.10.0/katex.min.css">
 <meta name="description" content="梳理一下标准流程： 一、正常的工作流程（避免冲突） 1. 初次获取仓库（只需一次） git clone &amp;lt;仓库地址&amp;gt; cd &amp;lt;仓库目录&amp;gt; 之后就不需要再 clone 了，直接进入已有的本地仓库目录工作。 2. 每次开始工作前，先同步远程最新代码 git pull --rebase origi...">
 <link rel="canonical" href="https://xiaxi626.github.io/post/gitbiao-zhun-gong-zuo-liu-cheng/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Git标准工作流程","url":"https://xiaxi626.github.io/post/gitbiao-zhun-gong-zuo-liu-cheng/","description":"梳理一下标准流程： 一、正常的工作流程（避免冲突） 1. 初次获取仓库（只需一次） git clone \u0026lt;仓库地址\u0026gt; cd \u0026lt;仓库目录\u0026gt; 之后就不需要再 clone 了，直接进入已有的本地仓库目录工作。 2. 每次开始工作前，先同步远程最新代码 git pull --rebase origi...","datePublished":"2026-08-15T18:42:38+08:00","dateModified":"2026-08-16T23:46:39+08:00","author":{"@type":"Person","name":"vigourpine"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/media/images/avatar.jpg"},"name":"vigourpine"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Git标准工作流程","url":"https://xiaxi626.github.io/post/gitbiao-zhun-gong-zuo-liu-cheng/","description":"梳理一下标准流程： 一、正常的工作流程（避免冲突） 1. 初次获取仓库（只需一次） git clone \u0026lt;仓库地址\u0026gt; cd \u0026lt;仓库目录\u0026gt; 之后就不需要再 clone 了，直接进入已有的本地仓库目录工作。 2. 每次开始工作前，先同步远程最新代码 git pull --rebase origi...","datePublished":"2026-08-15T18:42:38+08:00","dateModified":"2026-08-16T23:46:39+08:00","author":{"@type":"Person","name":"飞爱碧玉","url":"https://xiaxi626.github.io/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://xiaxi626.github.io/media/images/avatar.jpg"},"name":"vigourpine"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://xiaxi626.github.io","name":"vigourpine","position":1},{"@type":"ListItem","item":"https://xiaxi626.github.io/post/gitbiao-zhun-gong-zuo-liu-cheng/","name":"Git标准工作流程","position":2}]}</script>
 <meta property="og:title" content="Git标准工作流程">
 <meta property="og:description" content="梳理一下标准流程： 一、正常的工作流程（避免冲突） 1. 初次获取仓库（只需一次） git clone &amp;lt;仓库地址&amp;gt; cd &amp;lt;仓库目录&amp;gt; 之后就不需要再 clone 了，直接进入已有的本地仓库目录工作。 2. 每次开始工作前，先同步远程最新代码 git pull --rebase origi...">
 <meta property="og:url" content="https://xiaxi626.github.io/post/gitbiao-zhun-gong-zuo-liu-cheng/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="vigourpine">
-<meta property="og:image" content="/media/images/avatar.jpg">
+<meta property="og:image" content="https://xiaxi626.github.io/media/images/avatar.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://xiaxi626.github.io/post/gitbiao-zhun-gong-zuo-liu-cheng/">
 <meta name="twitter:title" content="Git标准工作流程">
 <meta name="twitter:description" content="梳理一下标准流程： 一、正常的工作流程（避免冲突） 1. 初次获取仓库（只需一次） git clone &amp;lt;仓库地址&amp;gt; cd &amp;lt;仓库目录&amp;gt; 之后就不需要再 clone 了，直接进入已有的本地仓库目录工作。 2. 每次开始工作前，先同步远程最新代码 git pull --rebase origi...">
-<meta name="twitter:image" content="/media/images/avatar.jpg">
+<meta name="twitter:image" content="https://xiaxi626.github.io/media/images/avatar.jpg">
 </head>
 <body>
     <div id="stage" class="container">
@@ -200,13 +200,13 @@
     
     <div class="post-content" v-pre><p>梳理一下标准流程：</p>
 <hr />
-<h2 id="heading">一、正常的工作流程（避免冲突）</h2>
-<h3 id="1-">1. 初次获取仓库（只需一次）</h3>
+<h2 id="一正常的工作流程避免冲突">一、正常的工作流程（避免冲突）</h2>
+<h3 id="1-初次获取仓库只需一次">1. 初次获取仓库（只需一次）</h3>
 <pre><code class="language-bash">git clone &lt;仓库地址&gt;
 cd &lt;仓库目录&gt;
 </code></pre>
 <p>之后就不需要再 clone 了，直接进入已有的本地仓库目录工作。</p>
-<h3 id="2-">2. 每次开始工作前，先同步远程最新代码</h3>
+<h3 id="2-每次开始工作前先同步远程最新代码">2. 每次开始工作前，先同步远程最新代码</h3>
 <pre><code class="language-bash">git pull --rebase origin master
 </code></pre>
 <p>或者普通的合并方式：</p>
@@ -214,18 +214,18 @@ cd &lt;仓库目录&gt;
 </code></pre>
 <p>推荐使用 <code>--rebase</code> 保持线性历史，减少不必要的合并提交。</p>
 <p>如果远程没有更新，<code>git pull</code> 会直接告诉你已经是最新的。</p>
-<h3 id="3-">3. 修改文件，然后提交</h3>
+<h3 id="3-修改文件然后提交">3. 修改文件，然后提交</h3>
 <pre><code class="language-bash">git add .
 git commit -m &quot;描述你的修改&quot;
 </code></pre>
-<h3 id="4-">4. 推送前（可选）检查状态</h3>
+<h3 id="4-推送前可选检查状态">4. 推送前（可选）检查状态</h3>
 <pre><code class="language-bash">git log --oneline --graph --decorate --all -20
 </code></pre>
 <p>或者更简单地：</p>
 <pre><code class="language-bash">git status
 </code></pre>
 <p>确认本地和远程是否分叉。如果 <code>git pull</code> 之后没有再出现新的远程提交，通常不会分叉。</p>
-<h3 id="5-">5. 推送到远程</h3>
+<h3 id="5-推送到远程">5. 推送到远程</h3>
 <pre><code class="language-bash">git push -u origin master
 </code></pre>
 <ul>
@@ -233,9 +233,9 @@ git commit -m &quot;描述你的修改&quot;
 <li>如果远程没有新提交，你的推送一定是快进（fast-forward），不会报错。</li>
 </ul>
 <hr />
-<h2 id="non-fast-forward">二、如果推送时遇到“non-fast-forward”错误</h2>
+<h2 id="二如果推送时遇到non-fast-forward错误">二、如果推送时遇到“non-fast-forward”错误</h2>
 <p>这说明<strong>远程有本地没有的提交</strong>，也就是远程在你上次拉取后又有了新提交（别人推的，或者你在 GitHub 网页上操作产生的）。此时需要先整合远程的提交。</p>
-<h3 id="-rebase">解决方法（推荐 rebase）</h3>
+<h3 id="解决方法推荐-rebase">解决方法（推荐 rebase）</h3>
 <ol>
 <li>
 <p><strong>拉取远程提交并变基</strong></p>
@@ -267,7 +267,7 @@ git commit -m &quot;描述你的修改&quot;
 </li>
 </ol>
 <hr />
-<h2 id="heading-1">三、澄清你的表述</h2>
+<h2 id="三澄清你的表述">三、澄清你的表述</h2>
 <p>你说：“如果遇到有其他人基于某分支的提交，导致我们拉取的版本在提交时会弹出冲突，即两个提交都基于同一分支提交，就先变基git pull &ndash;rebase origin master，然后git rebase &ndash;continue，最后git push -u origin master？”</p>
 <p>这里有一个小误区：</p>
 <ul>
@@ -283,7 +283,7 @@ git commit -m &quot;描述你的修改&quot;
 </ul>
 <p>如果 <code>git pull --rebase</code> 没有冲突，它就直接完成了，不需要 <code>git rebase --continue</code>。</p>
 <hr />
-<h2 id="heading-2">四、总结推荐的标准工作流</h2>
+<h2 id="四总结推荐的标准工作流">四、总结推荐的标准工作流</h2>
 <pre><code class="language-bash"># 1. 进入仓库目录（不是每次clone）
 cd your-repo
 
@@ -301,7 +301,7 @@ git push origin master   # 第一次可用 git push -u origin master
 </code></pre>
 <p>如果推送时发现被拒绝（因为远程有新提交），回到第2步执行 <code>git pull --rebase</code> 再推送。</p>
 <p>这样就能避免绝大多数“非快进”错误，也能保持提交历史整洁。</p>
-<h2 id="heading-3">五、强制推送回退</h2>
+<h2 id="五强制推送回退">五、强制推送回退</h2>
 <p>git commit &ndash;amend：只适用于 “刚写完代码，还没 push” 的情况。作用是 “替换” 上一次提交。<br />
 它不是用来提交的。如果你add一次新的改动，然后输入这个命令，会看到的上一次commit信息，如果你修修改改提交了，会出现阻止信息。<br />
 如果应对这次阻止你直接输入了——</p>
@@ -331,7 +331,7 @@ git add .
 git commit -m &quot;这是新增的第5次提交&quot;
 git push origin master
 </code></pre>
-<h2 id="heading-4">六、提交</h2>
+<h2 id="六提交">六、提交</h2>
 <p>通常我们见到的<code>git commit -m</code>是跳过编辑器，直接把这句引号里的内容作为提交信息。<br />
 如果我们想编辑提交内容应该<code>git commit</code>，它会弹出一个文本编辑器（黑框里的 Vim 或 Nano），让你在里面写长篇大论的提交说明。<br />
 此时编辑器会出现一堆以#号开头的文字，这些都是注释说明不会出现在提交信息里。我们输入命令后会默认进入INSERT插入模式，光标来到第一行这个空行。你将提交信息粘贴进编辑器即可。<br />
@@ -537,6 +537,6 @@ git push origin master
       document.body.appendChild(s);
     })();
     </script>
-<script>console.log("\n%c ✦ Gridea Pro v0.0.0-dev %c · Theme: gridea-pro-theme-typography v1.2.3 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: gridea-pro-theme-typography v1.2.3 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

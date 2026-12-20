@@ -4,7 +4,7 @@
     <meta charset="utf-8">
 <meta name="X-UA-Compatible" content="IE=edge">
 <meta name="author" content="飞爱碧玉">
-<meta name="generator" content="Gridea Pro 0.0.0-dev">
+<meta name="generator" content="Gridea Pro 1.4.0">
 <title>vigourpine</title>
 
 
@@ -48,19 +48,19 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.10.0/katex.min.css">
 <meta name="description" content="本教程主要基于配置Jekyll博客本地开发环境(Windows)和win7下搭建Jekyll写作环境，以我自己的方式尝试搭建，把过程和遇到的困难总结一下。 相信各位读者在阅读本文后，在&amp;hellip;">
 <link rel="canonical" href="https://xiaxi626.github.io/post/pei-zhi-jekyll-bo-ke-ben-di-kai-fa-huan-jing-windows-7/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"配置Jekyll博客本地开发环境(Windows 7)","url":"https://xiaxi626.github.io/post/pei-zhi-jekyll-bo-ke-ben-di-kai-fa-huan-jing-windows-7/","description":"本教程主要基于配置Jekyll博客本地开发环境(Windows)和win7下搭建Jekyll写作环境，以我自己的方式尝试搭建，把过程和遇到的困难总结一下。 相信各位读者在阅读本文后，在\u0026hellip;","datePublished":"2023-10-04T10:05:01+08:00","dateModified":"2026-05-15T22:34:45+08:00","author":{"@type":"Person","name":"vigourpine"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/media/images/avatar.jpg"},"name":"vigourpine"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"配置Jekyll博客本地开发环境(Windows 7)","url":"https://xiaxi626.github.io/post/pei-zhi-jekyll-bo-ke-ben-di-kai-fa-huan-jing-windows-7/","description":"本教程主要基于配置Jekyll博客本地开发环境(Windows)和win7下搭建Jekyll写作环境，以我自己的方式尝试搭建，把过程和遇到的困难总结一下。 相信各位读者在阅读本文后，在\u0026hellip;","datePublished":"2023-10-04T10:05:01+08:00","dateModified":"2026-05-15T22:34:45+08:00","author":{"@type":"Person","name":"飞爱碧玉","url":"https://xiaxi626.github.io/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://xiaxi626.github.io/media/images/avatar.jpg"},"name":"vigourpine"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://xiaxi626.github.io","name":"vigourpine","position":1},{"@type":"ListItem","item":"https://xiaxi626.github.io/post/pei-zhi-jekyll-bo-ke-ben-di-kai-fa-huan-jing-windows-7/","name":"配置Jekyll博客本地开发环境(Windows 7)","position":2}]}</script>
 <meta property="og:title" content="配置Jekyll博客本地开发环境(Windows 7)">
 <meta property="og:description" content="本教程主要基于配置Jekyll博客本地开发环境(Windows)和win7下搭建Jekyll写作环境，以我自己的方式尝试搭建，把过程和遇到的困难总结一下。 相信各位读者在阅读本文后，在&amp;hellip;">
 <meta property="og:url" content="https://xiaxi626.github.io/post/pei-zhi-jekyll-bo-ke-ben-di-kai-fa-huan-jing-windows-7/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="vigourpine">
-<meta property="og:image" content="/media/images/avatar.jpg">
+<meta property="og:image" content="https://xiaxi626.github.io/media/images/avatar.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://xiaxi626.github.io/post/pei-zhi-jekyll-bo-ke-ben-di-kai-fa-huan-jing-windows-7/">
 <meta name="twitter:title" content="配置Jekyll博客本地开发环境(Windows 7)">
 <meta name="twitter:description" content="本教程主要基于配置Jekyll博客本地开发环境(Windows)和win7下搭建Jekyll写作环境，以我自己的方式尝试搭建，把过程和遇到的困难总结一下。 相信各位读者在阅读本文后，在&amp;hellip;">
-<meta name="twitter:image" content="/media/images/avatar.jpg">
+<meta name="twitter:image" content="https://xiaxi626.github.io/media/images/avatar.jpg">
 </head>
 <body>
     <div id="stage" class="container">
@@ -200,7 +200,7 @@
     
     <div class="post-content" v-pre><p>本教程主要基于<a href="https://zhuanlan.zhihu.com/p/139567128">配置Jekyll博客本地开发环境(Windows)</a>和<a href="https://blog.csdn.net/weixin_34161029/article/details/91498266">win7下搭建Jekyll写作环境</a>，以我自己的方式尝试搭建，把过程和遇到的困难总结一下。<br />
 相信各位读者在阅读本文后，在Windows 7上能更快地配置好Jekyll博客本地开发环境。</p>
-<h2 id="-ruby">一、安装 Ruby</h2>
+<h2 id="一安装-ruby">一、安装 Ruby</h2>
 <p>在 <strong>Windows</strong> 上运行 <strong>Jekyll</strong> 需要先安装 <strong>Ruby</strong>。在<a href="https:/rubyinstaller.org/downloads/">Ruby 官网</a>中我们可以看到官网推荐的版本。<br />
 使用 Windows 7 的读者 <strong>不要</strong> 安装 <strong>官网推荐的版本</strong>，点击图中的Achieve进入<a href="https://rubyinstaller.org/downloads/archives/">这个页面</a>，选择 rubyinstaller-devkit-2.7.6-1 下载X64或X86版本。<br />
 如果能访问网站但下载不动文件，可以使用 <strong>wget</strong> 下载文件。这里提供我输入的命令——</p>
@@ -218,7 +218,7 @@
 gem -v
 </code></pre>
 <p><img src="/post-images/1696392049479.png" alt="" /></p>
-<h2 id="-jekyll">二、安装 Jekyll</h2>
+<h2 id="二安装-jekyll">二、安装 Jekyll</h2>
 <p>虽然目前 Jekyll 的版本已经到了 4 以上，但是还有很多问题(大坑)，会导致很多包的版本不匹配，Windows 7 用户就按照知乎博主的建议安装3.8.5，3.8.5是比较可靠的，如果你已经安装了其他版本，建议卸载，命令如下：</p>
 <pre><code class="language-bash">gem uninstall jekyll -v 你的版本
 </code></pre>
@@ -241,7 +241,7 @@ gem -v
 bundle -v
 </code></pre>
 <p><img src="/post-images/1696388449457.png" alt="" /></p>
-<h2 id="-bundle-config--ruby-">使用 bundle config 修改 Ruby 镜像源</h2>
+<h2 id="使用-bundle-config-修改-ruby-镜像源">使用 bundle config 修改 Ruby 镜像源</h2>
 <p>Bundler 的 Gem 源代码镜像命令 (后面使用jekyll时会用到)</p>
 <pre><code class="language-bash">bundle config mirror.https://rubygems.org https://gems.ruby-china.org
 </code></pre>
@@ -252,7 +252,7 @@ bundle -v
 <p>应该输入——</p>
 <pre><code class="language-bash">bundle config --delete mirror.https://rubygems.org https://gems.ruby-china.org
 </code></pre>
-<h2 id="jeklly">Jeklly，启动！</h2>
+<h2 id="jeklly启动">Jeklly，启动！</h2>
 <p>基本静态页面生成。这一步大部分人都不会出错。</p>
 <pre><code class="language-bash">jekyll new myblog
 cd myblog
@@ -261,13 +261,13 @@ jekyll serve
 <p>Server address: http://127.0.0.1:4000<br />
 Server running&hellip; press ctrl-c to stop.<br />
 <img src="/post-images/1696390421989.png" alt="" /></p>
-<h3 id="bundlergemnotfound">出现&hellip;(Bundler::GemNotFound)问题解决方法</h3>
+<h3 id="出现bundlergemnotfound问题解决方法">出现&hellip;(Bundler::GemNotFound)问题解决方法</h3>
 <p>bundle install 一下。下载完以后 <strong>jekyll serve</strong> 就又能运行了。<br />
 <img src="/post-images/1696388442840.png" alt="" /></p>
-<h3 id="-you-have-already-activated-i18n-1141-but-your-gemfile-requires-i18n-095-gemloaderror-">出现 You have already activated i18n 1.14.1, but your Gemfile requires i18n 0.9.5. …(Gem::LoadError) 问题解决方法</h3>
+<h3 id="出现-you-have-already-activated-i18n-1141-but-your-gemfile-requires-i18n-095-gemloaderror-问题解决方法">出现 You have already activated i18n 1.14.1, but your Gemfile requires i18n 0.9.5. …(Gem::LoadError) 问题解决方法</h3>
 <p>Prepending <code>bundle exec</code> to your command may solve this.<br />
 输入<code>bundle exec jekyll serve</code>即可使用，通常第一次使用不会出现该提示。</p>
-<h2 id="jekyllramme">Jekyll主题Ramme</h2>
+<h2 id="jekyll主题ramme">Jekyll主题Ramme</h2>
 <p>我们在测试前应查看 Gemfile 文件内容，这次我们先<code>jekyll -v</code>探探路。<br />
 <img src="/post-images/1696387432635.png" alt="" /><br />
 打开Gemfile文件。</p>
@@ -291,17 +291,17 @@ gem 'jekyll-gist'
 ...\Ramme\_site&quot;
 ...\Ramme\Gemfile.lock&quot;
 </code></pre>
-<h2 id="heading">总结</h2>
+<h2 id="总结">总结</h2>
 <p>Jekyll安装和使用过程中，我们会遇到各种各样的问题，有些可以按照网上的教程解决，有些需要我们打开思路另辟蹊径。<br />
 这里举几个例子：</p>
-<h3 id="gem-uninstall---allerror--while-executing-gem--gemdependencyremovalexception-uninstallation-aborted-due-to-dependent-gems">运行gem uninstall &ndash;all提示：ERROR:  While executing gem &hellip; (Gem::DependencyRemovalException) Uninstallation aborted due to dependent gem(s)</h3>
+<h3 id="运行gem-uninstall-all提示error-while-executing-gem-gemdependencyremovalexception-uninstallation-aborted-due-to-dependent-gems">运行gem uninstall &ndash;all提示：ERROR:  While executing gem &hellip; (Gem::DependencyRemovalException) Uninstallation aborted due to dependent gem(s)</h3>
 <p>运行 gem cleanup 后依然出现：ERROR:  While executing gem &hellip; (Gem::DependencyRemovalException) Uninstallation aborted due to dependent gem(s)</p>
 <blockquote>
 <p>你遇到的问题是尝试卸载一个或多个 gem 时，系统发现这些 gem 正在被其他 gem 依赖，因此无法卸载。这种情况通常在尝试卸载一个被其他 gem 直接或间接依赖的 gem 时出现。</p>
 </blockquote>
 <p>这段话划掉……单个gem问题请对症下药，此路不通。</p>
 <p><strong>PS</strong>：<code>gem list --details</code> 这将会列出所有的gem，并且会显示它们的版本、作者、安装路径等详细信息。</p>
-<h3 id="error--could-not-find-a-valid-gem-jekyll--385-in-any-repository">ERROR:  Could not find a valid gem &lsquo;jekyll&rsquo; (= 3.8.5) in any repository</h3>
+<h3 id="error-could-not-find-a-valid-gem-jekyll-385-in-any-repository">ERROR:  Could not find a valid gem &lsquo;jekyll&rsquo; (= 3.8.5) in any repository</h3>
 <p>出现该错误有可能是你<strong>删除了gem sources内容</strong>导致的，当然也可能不是。视具体情况而定。<br />
 1、<strong>检查 Gem 源</strong>：首先，检查你的 gem 源是否正确。你可以使用以下命令查看当前的 gem 源：</p>
 <pre><code class="language-bash">gem sources
@@ -319,7 +319,7 @@ gem update --system
 <p>3、<strong>尝试指定版本号</strong>：如果上述方法都不行，你可以尝试指定 &lsquo;jekyll&rsquo; gem 的版本号进行安装。例如，如果你知道一个特定版本的 &lsquo;jekyll&rsquo; 是可用的，你可以使用以下命令安装：</p>
 <pre><code class="language-bash">gem install jekyll --version &quot;=&lt;版本号&gt;&quot;
 </code></pre>
-<h3 id="gem-source--a-httpsrubygemsorgerror-fetching-httpsrubygemsorg-timed-out-httpsrubygemsorgspecs48gz">gem source -a <a href="https://rubygems.org">https://rubygems.org</a>提示Error fetching <a href="https://rubygems.org">https://rubygems.org</a>: timed out (<a href="https://rubygems.org/specs.4.8.gz">https://rubygems.org/specs.4.8.gz</a>)</h3>
+<h3 id="gem-source-a-提示error-fetching-timed-out">gem source -a <a href="https://rubygems.org">https://rubygems.org</a>提示Error fetching <a href="https://rubygems.org">https://rubygems.org</a>: timed out (<a href="https://rubygems.org/specs.4.8.gz">https://rubygems.org/specs.4.8.gz</a>)</h3>
 <p>1、<strong>清除 Gem 缓存</strong>：有时候，Gem 缓存可能会导致问题。你可以试着清除缓存然后再次尝试。在命令行中输入以下命令：</p>
 <pre><code class="language-bash">gem cleanup
 </code></pre>
@@ -327,16 +327,16 @@ gem update --system
 <pre><code class="language-bash">gem source -r https://rubygems.org  
 gem source -a https://gems.ruby-china.com/
 </code></pre>
-<h3 id="gem-source--r-httpsrubygemsorg-source-httpsrubygemsorg-not-present-in-cache">gem source -r <a href="https://rubygems.org">https://rubygems.org</a> 提示source <a href="https://rubygems.org">https://rubygems.org</a> not present in cache</h3>
-<p>当你尝试使用 <code>gem source -r https://rubygems.org</code> 命令来从缓存中移除一个源时，如果系统提示你 &ldquo;source <a href="https://rubygems.org">https://rubygems.org</a> not present in cache&rdquo;，那就意味着你的缓存中并没有这个源的数据。<br />
+<h3 id="gem-source-r-提示source-not-present-in-cache">gem source -r <a href="https://rubygems.org">https://rubygems.org</a> 提示source <a href="https://rubygems.org">https://rubygems.org</a> not present in cache</h3>
+<p>当你尝试使用 <code>gem source -r https://rubygems.org</code> 命令来从缓存中移除一个源时，如果系统提示你 “source <a href="https://rubygems.org">https://rubygems.org</a> not present in cache”，那就意味着你的缓存中并没有这个源的数据。<br />
 如果你不一定要使用 <a href="https://rubygems.org">https://rubygems.org</a> 这个源，你可以尝试更换其他的源，比如使用 Ruby China 的源。</p>
-<h3 id="jekyllolderbundler">Jekyll提示使用了older的bundler版本</h3>
+<h3 id="jekyll提示使用了older的bundler版本">Jekyll提示使用了older的bundler版本</h3>
 <p>不用考虑——</p>
 <pre><code>gem uninstall bundler -v 你的版本
 gem install bundler -v 要求的版本
 </code></pre>
 <p><code>gem update bundler</code> 即可。</p>
-<h3 id="error--while-executing-gem--gemremotefetcherunknownhosterror">提示ERROR:  While executing gem &hellip; (Gem::RemoteFetcher::UnknownHostError)</h3>
+<h3 id="提示error-while-executing-gem-gemremotefetcherunknownhosterror">提示ERROR:  While executing gem &hellip; (Gem::RemoteFetcher::UnknownHostError)</h3>
 <pre><code>timed out (https://gems.ruby-china.com/quick/Marshal.4.8/bundler-2.4.20.gems pec.rz)
 </code></pre>
 <p>这是上一个问题安装特定版本bundler时出现的。不需要尝试更换源，<strong>update</strong>即可。<br />
@@ -352,11 +352,11 @@ unzip bundler-2.4.20.gemspec.rz
 # 安装Marshal gem  
 gem install bundler-2.4.20/*.gemspec --no-document
 </code></pre>
-<h3 id="bundle-installfetching-source-index-from--retrying-fetcher-due-to-error-24-bundlerhttperror-could-not-fetch-specs-from--due-to-underlying-error-timed-out-">bundle install显示Fetching source index from … Retrying fetcher due to error (2/4): Bundler::HTTPError Could not fetch specs from … due to underlying error &lt;timed out …</h3>
+<h3 id="bundle-install显示fetching-source-index-from-retrying-fetcher-due-to-error-24-bundlerhttperror-could-not-fetch-specs-from-due-to-underlying-error-timed-out">bundle install显示Fetching source index from … Retrying fetcher due to error (2/4): Bundler::HTTPError Could not fetch specs from … due to underlying error &lt;timed out …</h3>
 <p>通常跟网络连接和Rubygems 服务器没多大关系，请检查jekyll serve时是否报告jekyll版本旧了，比如原先该主题Jekyll 3.8.5 即可，这会提示要Jekyll 3.9.3。<br />
 如果一直不行请从Ruby开始重新操作。</p>
-<h2 id="heading-1">三、卸载一切</h2>
-<h3 id="jekyll">卸载Jekyll</h3>
+<h2 id="三卸载一切">三、卸载一切</h2>
+<h3 id="卸载jekyll">卸载Jekyll</h3>
 <p>通常我们输入以下命令卸载Jekyll——</p>
 <pre><code class="language-bash">gem uninstall jekyll -v &lt;jekyll version&gt;
 </code></pre>
@@ -383,7 +383,7 @@ gem install bundler-2.4.20/*.gemspec --no-document
 <p>如果你确定要卸载 Jekyll，并且不关心其他 gem 是否还能正常工作，你可以使用 <code>--ignore-dependencies</code> 选项来强制卸载它：</p>
 <pre><code class="language-bash">gem uninstall jekyll --ignore-dependencies
 </code></pre>
-<h3 id="gem">卸载所有gem包</h3>
+<h3 id="卸载所有gem包">卸载所有gem包</h3>
 <p>要卸载所有gem包，你可以使用Ruby的包管理器gem提供的命令来完成。以下是一些步骤来卸载所有gem包：</p>
 <ol>
 <li>使用 <code>gem list</code> 命令来列出所有已安装的gem包。这将显示所有已安装的gem包及其版本号。像这样——</li>
@@ -679,18 +679,18 @@ INFO:  Uninstalled all gems in C:/Ruby27-x64/lib/ruby/gems/2.7.0
 <p>这段代码同样会遍历所有已安装的gem包，并对每个gem包执行卸载操作。</p>
 <p>请注意，这些操作会卸载你系统上安装的所有gem包，包括那些可能对你的系统或项目至关重要的包。在执行这些操作之前，请确保你了解卸载这些gem包可能带来的影响，并确保你有恢复这些gem包的方法（例如，通过备份或重新安装它们）。此外，这些命令只会卸载你通过gem安装的gem包，如果你使用其他方式（如RVM、rbenv或其他包管理器）安装的gem包，你可能需要使用相应的方法来卸载它们。</p>
 <p>鉴于gem包如此之多，如果你需要快速卸载多个gem包，请阅读以下内容——</p>
-<h4 id="sublime-text-">Sublime Text 如何删除所有括号内内容</h4>
+<h4 id="sublime-text-如何删除所有括号内内容">Sublime Text 如何删除所有括号内内容</h4>
 <p>Sublime Text 并没有直接提供一键删除所有括号内内容的功能。但你可以使用正则表达式（Regex）配合查找和替换（Find and Replace）功能来实现这个目标。</p>
 <ol>
 <li>使用 Ctrl + H 打开查找和替换面板。</li>
-<li>在 &ldquo;Find&rdquo; 框中，输入以下的正则表达式：<code>\([^)]*\)</code>。这个正则表达式会匹配任何在圆括号 () 中的内容。如果你想要匹配方括号 [] 或大括号 {} 中的内容，你可以相应地修改这个正则表达式。</li>
+<li>在 “Find” 框中，输入以下的正则表达式：<code>\([^)]*\)</code>。这个正则表达式会匹配任何在圆括号 () 中的内容。如果你想要匹配方括号 [] 或大括号 {} 中的内容，你可以相应地修改这个正则表达式。</li>
 </ol>
 <pre><code class="language-bash">\([^)]*\)
 </code></pre>
 <ol start="3">
-<li>点击 &ldquo;Replace All&rdquo; 按钮，Sublime Text 就会删除所有匹配到的括号内的内容。</li>
+<li>点击 “Replace All” 按钮，Sublime Text 就会删除所有匹配到的括号内的内容。</li>
 </ol>
-<h3 id="gembundler">卸载gem和bundler</h3>
+<h3 id="卸载gem和bundler">卸载gem和bundler</h3>
 <p>Ruby自带gem环境，因此当你卸载Ruby时，gem也会被一并卸载。这是因为gem是Ruby的一部分，它们共同构成了Ruby的运行环境。所以，如果你需要重新安装gem，通常需要在重新安装Ruby之后进行。</p>
 <p>当你卸载Ruby时，Bundler通常也会被卸载，因为Bundler是一个Ruby gem，它依赖于Ruby的运行环境。Bundler用于管理Ruby项目的依赖关系，它是Ruby生态系统中的一个关键组件，但它是作为gem安装的，因此与Ruby本身紧密相关。</p>
 <p>卸载Ruby后检查gem和bundler。</p>
@@ -702,7 +702,7 @@ bash: bundler: command not found
 
 </code></pre>
 <h2 id="end"><strong>END!</strong></h2>
-<h2 id="heading-2">参考</h2>
+<h2 id="参考">参考</h2>
 <p><a href="https://zhuanlan.zhihu.com/p/139567128">配置Jekyll博客本地开发环境(Windows)</a><br />
 <a href="https://blog.csdn.net/weixin_34161029/article/details/91498266">win7下搭建Jekyll写作环境</a><br />
 <a href="https://www.jianshu.com/p/c70dc6d3af14">jekyll s出现&hellip;(Bundler::GemNotFound)问题解决方法-2018-10-05</a><br />
@@ -710,7 +710,7 @@ bash: bundler: command not found
 <a href="https://jamstackthemes.dev/theme/jekyll-ramme/">Ramme - Theme Info</a><br />
 <a href="https://blog.csdn.net/u012675539/article/details/43734055">Jekyll 安装、使用方法与卸载</a><br />
 <a href="https://yiyan.baidu.com/">文心一言</a></p>
-<h2 id="heading-3">扩展阅读</h2>
+<h2 id="扩展阅读">扩展阅读</h2>
 <p><a href="https://cloud.tencent.com/developer/ask/sof/101984785">如何卸载使用<code> </code>bundle install`安装的所有gem-腾讯云开发者社区</a><br />
 <a href="https://jamstackthemes.dev/ssg/">Static Site Generators - Jamstack Themes</a></p>
 </div>
@@ -913,6 +913,6 @@ bash: bundler: command not found
       document.body.appendChild(s);
     })();
     </script>
-<script>console.log("\n%c ✦ Gridea Pro v0.0.0-dev %c · Theme: gridea-pro-theme-typography v1.2.3 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: gridea-pro-theme-typography v1.2.3 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

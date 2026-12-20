@@ -4,7 +4,7 @@
     <meta charset="utf-8">
 <meta name="X-UA-Compatible" content="IE=edge">
 <meta name="author" content="飞爱碧玉">
-<meta name="generator" content="Gridea Pro 0.0.0-dev">
+<meta name="generator" content="Gridea Pro 1.4.0">
 <title>vigourpine</title>
 
 
@@ -45,22 +45,22 @@
     <meta name="twitter:site" content="vigourpine">
     <meta name="twitter:title" content="OpenAI Whisper 安装与语音识别效果尝试+WebUI+Buzz+云端识别">
     <meta name="twitter:card" content="summary">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.10.0/katex.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" crossorigin="anonymous">
 <meta name="description" content="近日为了制作 VITS 语音，需要获取某视频语音的日文字幕。我翻找了国内外多个网站，发现仅青翼字幕组、海月字幕组发过双语字幕，アニメ发过粤日雙語，极影字幕社&amp;amp;天使字幕组发的可能是双语字幕，但都已经死种。本人日语不好，于是打算借助语音识别生成日语字幕。 考虑再三，网易见外只识别中英文，别的大多需要阿里、腾讯的付费服务，部分Windows 7 上无法使用，遂尝试OpenAI Whisper。 安&amp;hellip;">
 <link rel="canonical" href="https://xiaxi626.github.io/post/openai-whisper-an-zhuang-yu-yu-yin-shi-bie-xiao-guo-chang-shi/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"OpenAI Whisper 安装与语音识别效果尝试+WebUI+Buzz+云端识别","url":"https://xiaxi626.github.io/post/openai-whisper-an-zhuang-yu-yu-yin-shi-bie-xiao-guo-chang-shi/","description":"近日为了制作 VITS 语音，需要获取某视频语音的日文字幕。我翻找了国内外多个网站，发现仅青翼字幕组、海月字幕组发过双语字幕，アニメ发过粤日雙語，极影字幕社\u0026amp;天使字幕组发的可能是双语字幕，但都已经死种。本人日语不好，于是打算借助语音识别生成日语字幕。 考虑再三，网易见外只识别中英文，别的大多需要阿里、腾讯的付费服务，部分Windows 7 上无法使用，遂尝试OpenAI Whisper。 安\u0026hellip;","image":"/post-images/openai-whisper-an-zhuang-yu-yu-yin-shi-bie-xiao-guo-chang-shi.png","datePublished":"2023-02-26T13:33:25+08:00","dateModified":"2026-05-15T22:34:46+08:00","author":{"@type":"Person","name":"vigourpine"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/media/images/avatar.jpg"},"name":"vigourpine"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"OpenAI Whisper 安装与语音识别效果尝试+WebUI+Buzz+云端识别","url":"https://xiaxi626.github.io/post/openai-whisper-an-zhuang-yu-yu-yin-shi-bie-xiao-guo-chang-shi/","description":"近日为了制作 VITS 语音，需要获取某视频语音的日文字幕。我翻找了国内外多个网站，发现仅青翼字幕组、海月字幕组发过双语字幕，アニメ发过粤日雙語，极影字幕社\u0026amp;天使字幕组发的可能是双语字幕，但都已经死种。本人日语不好，于是打算借助语音识别生成日语字幕。 考虑再三，网易见外只识别中英文，别的大多需要阿里、腾讯的付费服务，部分Windows 7 上无法使用，遂尝试OpenAI Whisper。 安\u0026hellip;","image":"https://xiaxi626.github.io/post-images/openai-whisper-an-zhuang-yu-yu-yin-shi-bie-xiao-guo-chang-shi.png","datePublished":"2023-02-26T13:33:25+08:00","dateModified":"2026-05-15T22:34:46+08:00","author":{"@type":"Person","name":"飞爱碧玉","url":"https://xiaxi626.github.io/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://xiaxi626.github.io/media/images/avatar.jpg"},"name":"vigourpine"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://xiaxi626.github.io","name":"vigourpine","position":1},{"@type":"ListItem","item":"https://xiaxi626.github.io/post/openai-whisper-an-zhuang-yu-yu-yin-shi-bie-xiao-guo-chang-shi/","name":"OpenAI Whisper 安装与语音识别效果尝试+WebUI+Buzz+云端识别","position":2}]}</script>
 <meta property="og:title" content="OpenAI Whisper 安装与语音识别效果尝试+WebUI+Buzz+云端识别">
 <meta property="og:description" content="近日为了制作 VITS 语音，需要获取某视频语音的日文字幕。我翻找了国内外多个网站，发现仅青翼字幕组、海月字幕组发过双语字幕，アニメ发过粤日雙語，极影字幕社&amp;amp;天使字幕组发的可能是双语字幕，但都已经死种。本人日语不好，于是打算借助语音识别生成日语字幕。 考虑再三，网易见外只识别中英文，别的大多需要阿里、腾讯的付费服务，部分Windows 7 上无法使用，遂尝试OpenAI Whisper。 安&amp;hellip;">
 <meta property="og:url" content="https://xiaxi626.github.io/post/openai-whisper-an-zhuang-yu-yu-yin-shi-bie-xiao-guo-chang-shi/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="vigourpine">
-<meta property="og:image" content="/post-images/openai-whisper-an-zhuang-yu-yu-yin-shi-bie-xiao-guo-chang-shi.png">
+<meta property="og:image" content="https://xiaxi626.github.io/post-images/openai-whisper-an-zhuang-yu-yu-yin-shi-bie-xiao-guo-chang-shi.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://xiaxi626.github.io/post/openai-whisper-an-zhuang-yu-yu-yin-shi-bie-xiao-guo-chang-shi/">
 <meta name="twitter:title" content="OpenAI Whisper 安装与语音识别效果尝试+WebUI+Buzz+云端识别">
 <meta name="twitter:description" content="近日为了制作 VITS 语音，需要获取某视频语音的日文字幕。我翻找了国内外多个网站，发现仅青翼字幕组、海月字幕组发过双语字幕，アニメ发过粤日雙語，极影字幕社&amp;amp;天使字幕组发的可能是双语字幕，但都已经死种。本人日语不好，于是打算借助语音识别生成日语字幕。 考虑再三，网易见外只识别中英文，别的大多需要阿里、腾讯的付费服务，部分Windows 7 上无法使用，遂尝试OpenAI Whisper。 安&amp;hellip;">
-<meta name="twitter:image" content="/post-images/openai-whisper-an-zhuang-yu-yu-yin-shi-bie-xiao-guo-chang-shi.png">
+<meta name="twitter:image" content="https://xiaxi626.github.io/post-images/openai-whisper-an-zhuang-yu-yu-yin-shi-bie-xiao-guo-chang-shi.png">
 </head>
 <body>
     <div id="stage" class="container">
@@ -200,7 +200,7 @@
     
     <div class="post-content" v-pre><p>近日为了制作 VITS 语音，需要获取某视频语音的日文字幕。我翻找了国内外多个网站，发现仅青翼字幕组、海月字幕组发过双语字幕，アニメ发过粤日雙語，极影字幕社&amp;天使字幕组发的可能是双语字幕，但都已经死种。本人日语不好，于是打算借助语音识别生成日语字幕。<br />
 考虑再三，网易见外只识别中英文，别的大多需要阿里、腾讯的付费服务，部分Windows 7 上无法使用，遂尝试OpenAI Whisper。</p>
-<h2 id="openai-whisper">安装OpenAI Whisper</h2>
+<h2 id="安装openai-whisper">安装OpenAI Whisper</h2>
 <p>Github上的安装说明——</p>
 <p>We used Python 3.9.9 and PyTorch 1.10.1 to train and test our models, but the codebase is expected to be compatible with Python 3.8-3.10 and recent PyTorch versions. The codebase also depends on a few Python packages, most notably HuggingFace Transformers for their fast tokenizer implementation and ffmpeg-python for reading audio files. You can download and install (or update to) the latest release of Whisper with the following command:</p>
 <pre><code class="language-dash">pip install -U openai-whisper
@@ -227,14 +227,14 @@ choco install ffmpeg
 # on Windows using Scoop (https://scoop.sh/)
 scoop install ffmpeg
 </code></pre>
-<p>You may need rust installed as well, in case tokenizers does not provide a pre-built wheel for your platform. If you see installation errors during the pip install command above, please follow the Getting started page to install Rust development environment. Additionally, you may need to configure the PATH environment variable, e.g. export PATH=&quot;<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mi>O</mi><mi>M</mi><mi>E</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">.</mi><mi>c</mi><mi>a</mi><mi>r</mi><mi>g</mi><mi>o</mi><mi mathvariant="normal">/</mi><mi>b</mi><mi>i</mi><mi>n</mi><mo>:</mo></mrow><annotation encoding="application/x-tex">HOME/.cargo/bin:</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mord">/.</span><span class="mord mathnormal">c</span><span class="mord mathnormal">a</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mord mathnormal">o</span><span class="mord">/</span><span class="mord mathnormal">bin</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span></span></span></span>PATH&quot;. If the installation fails with No module named &lsquo;setuptools_rust&rsquo;, you need to install setuptools_rust, e.g. by running:</p>
+<p>You may need rust installed as well, in case tokenizers does not provide a pre-built wheel for your platform. If you see installation errors during the pip install command above, please follow the Getting started page to install Rust development environment. Additionally, you may need to configure the PATH environment variable, e.g. export PATH=“<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mi>O</mi><mi>M</mi><mi>E</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">.</mi><mi>c</mi><mi>a</mi><mi>r</mi><mi>g</mi><mi>o</mi><mi mathvariant="normal">/</mi><mi>b</mi><mi>i</mi><mi>n</mi><mo>:</mo></mrow><annotation encoding="application/x-tex">HOME/.cargo/bin:</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mord">/.</span><span class="mord mathnormal">c</span><span class="mord mathnormal">a</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mord mathnormal">o</span><span class="mord">/</span><span class="mord mathnormal">bin</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span></span></span></span>PATH”. If the installation fails with No module named &lsquo;setuptools_rust&rsquo;, you need to install setuptools_rust, e.g. by running:</p>
 <pre><code class="language-dash">pip install setuptools-rust
 </code></pre>
-<h3 id="ffmpeggit">第一步，安装FFmpeg和Git</h3>
-<h3 id="python">第二步，安装Python</h3>
+<h3 id="第一步安装ffmpeg和git">第一步，安装FFmpeg和Git</h3>
+<h3 id="第二步安装python">第二步，安装Python</h3>
 <p>Windows 7 建议安装Python 3.8，不要捣鼓网上那些Windows 10 安装Python 3.10的招了，试过了，一样的操作现在不管用了，学人家那样费时费力换各个小版本，下载既不方便，大多也无法实现。</p>
 <p>安装过程按这篇文章来就行——<a href="https://zhuanlan.zhihu.com/p/108894054">Python3.8 最新详细安装步骤</a></p>
-<h3 id="-pytorch">第三步，安装 PyTorch</h3>
+<h3 id="第三步安装-pytorch">第三步，安装 PyTorch</h3>
 <p>使用pip安装。</p>
 <p>打开pytorch.org,下拉页面。</p>
 <p>按照下图选择要安装的版本。我选择的是稳定版，windows系统，pip安装方式，python语言、cpu版本的软件。<br />
@@ -268,7 +268,7 @@ Installing collected packages: torch, torchvision, torchaudio
 Successfully installed torch-1.13.1 torchaudio-0.13.1 torchvision-0.14.1
 </code></pre>
 <p>安装PyTorch一般不会出错。</p>
-<h3 id="whisper">第四步，安装Whisper</h3>
+<h3 id="第四步安装whisper">第四步，安装Whisper</h3>
 <p>在终端命令行中执行</p>
 <pre><code class="language-dash">pip install git+https://github.com/openai/whisper.git 
 </code></pre>
@@ -493,7 +493,7 @@ Administrator@AUTOBVT-Q90417J MINGW64 ~/Desktop/新建文件夹
 $ 
 </code></pre>
 <p><code>pip install --upgrade --no-deps --force-reinstall git+https://github.com/openai/whisper.git</code>是将软件包更新到此存储库的最新版本，既然 Whisper 能用，就不必纠结报错了。</p>
-<h2 id="whisper-1">使用Whisper</h2>
+<h2 id="使用whisper">使用Whisper</h2>
 <p>直接在命令行中执行<code>whisper /Users/bmob/Downloads/8.m4a --model base  --language Chinese</code><br />
 其中，/Users/bmob/Downloads/8.m4a 是你的语音文件路径，base是模型名称。</p>
 <pre><code class="language-dash"> [--model {tiny.en,tiny,base.en,base,small.en,small,medium.en,medium,large-v1,large-v2,large}]
@@ -599,7 +599,7 @@ g: FP16 is not supported on CPU; using FP32 instead
 建议将长音频拆分，批量识别。<br />
 目前还没读过 <a href="https://github.com/AlexandaJerry/whisper-vits-japanese">whisper-vits-japanese</a>的代码，不知道作者是如何做到「将Whisper只能读取少数音频文件的限制，放宽到可以遍历文件夹下的所有音频文件。」的？<br />
 不过我目前缺少whisper-vits的条件，想办法把第一步路铺好是我当下能做到的，另外显然我需要校对文本。</p>
-<h3 id="heading">演示</h3>
+<h3 id="演示">演示</h3>
 <p>用CPU跑 Whisper ，第一次CPU使用率会高达100%，往后偶尔100%，正常使用一般保持在50%-70%；物理内存使用记录一个波形对应一次识别输出（四五段字幕），我的机型比较落后，识别1分钟语音需要等10~15分钟。<br />
 <img src="/post-images/1677507625642.PNG" alt="" /><br />
 烧CPU跟Torch版本关系不大，如果电脑嗡嗡作响且CPU使用率保持100%，请关掉程序，命令中删除&ndash;language选项用短音频测试几次，确认正常后重启电脑。<br />
@@ -612,7 +612,7 @@ g: FP16 is not supported on CPU; using FP32 instead
 <p>这句话的意思是FP16不支持CPU，现在用FP32代替。无论你的电脑没有显卡或者显卡不支持CUDA/CUDA版本低，还是在用CPU跑，都会蹦出这个提示。如果是前一种，安装支持CUDA新版本的Torch。如果是第二种，请无视。<br />
 另外，提示<code>RuntimeError: CUDA out of memory</code>意味着你的显卡适用不了当前模型，请换小点的模型；提示<code>No module named 'setuptools_rust'</code>意味着你要安装Rust——<code>pip install setuptools_rust</code>。<br />
 配置VITS环境后会严重拖慢Whisper，Unidecode库导致Whisper找不到正确编码，文件生成失败（未截图运行过程）。用较短音频再试一次即可恢复识别，cmd会出现『▒』乱码，进程加载变慢。</p>
-<h2 id="-whisper-webui">安装 whisper-webui</h2>
+<h2 id="安装-whisper-webui">安装 whisper-webui</h2>
 <p>在你想要存放whisper-webui的地方打开git bash，克隆仓库。</p>
 <pre><code class="language-bash">git clone https://huggingface.co/spaces/aadnk/whisper-webui
 </code></pre>
@@ -837,7 +837,7 @@ Successfully built ffmpy
 Installing collected packages: rfc3986, pytz, pydub, ffmpy, brotli, websockets, uc-micro-py, toolz, sniffio, six, python-multipart, pyrsistent, pyparsing, pydantic, pycryptodomex, pycryptodome, pycparser, pkgutil-resolve-name, orjson, mutagen, multidict, mdurl, MarkupSafe, kiwisolver, importlib-resources, h11, fsspec, frozenlist, fonttools, entrypoints, cycler, contourpy, click, bcrypt, attrs, async-timeout, yt-dlp, yarl, uvicorn, python-dateutil, markdown-it-py, linkify-it-py, jsonschema, jinja2, cffi, anyio, aiosignal, starlette, pynacl, pandas, mdit-py-plugins, matplotlib, httpcore, cryptography, aiohttp, paramiko, httpx, fastapi, altair, gradio
 Successfully installed MarkupSafe-2.1.2 aiohttp-3.8.4 aiosignal-1.3.1 altair-4.2.2 anyio-3.6.2 async-timeout-4.0.2 attrs-22.2.0 bcrypt-4.0.1 brotli-1.0.9 cffi-1.15.1 click-8.1.3 contourpy-1.0.7 cryptography-39.0.2 cycler-0.11.0 entrypoints-0.4 fastapi-0.94.0 ffmpy-0.3.0 fonttools-4.39.0 frozenlist-1.3.3 fsspec-2023.3.0 gradio-3.13.0 h11-0.12.0 httpcore-0.15.0 httpx-0.23.3 importlib-resources-5.12.0 jinja2-3.1.2 jsonschema-4.17.3 kiwisolver-1.4.4 linkify-it-py-2.0.0 markdown-it-py-2.2.0 matplotlib-3.7.1 mdit-py-plugins-0.3.5 mdurl-0.1.2 multidict-6.0.4 mutagen-1.46.0 orjson-3.8.7 pandas-1.5.3 paramiko-3.1.0 pkgutil-resolve-name-1.3.10 pycparser-2.21 pycryptodome-3.17 pycryptodomex-3.17 pydantic-1.10.6 pydub-0.25.1 pynacl-1.5.0 pyparsing-3.0.9 pyrsistent-0.19.3 python-dateutil-2.8.2 python-multipart-0.0.6 pytz-2022.7.1 rfc3986-1.5.0 six-1.16.0 sniffio-1.3.0 starlette-0.26.0.post1 toolz-0.12.0 uc-micro-py-1.0.1 uvicorn-0.21.0 websockets-10.4 yarl-1.8.2 yt-dlp-2023.3.4
 </code></pre>
-<h2 id="-whisper-webui-1">使用 whisper-webui</h2>
+<h2 id="使用-whisper-webui">使用 whisper-webui</h2>
 <p>在whisper-webui的目录下，确保whisper环境激活：</p>
 <pre><code class="language-bash">python app.py --input_audio_max_duration -1
 </code></pre>
@@ -869,30 +869,30 @@ Successfully installed MarkupSafe-2.1.2 aiohttp-3.8.4 aiosignal-1.3.1 altair-4.2
   	</div>
 </center>
 <p><img src="/post-images/1678684987212.png" alt="" /></p>
-<h2 id="-buzz">使用 Buzz</h2>
+<h2 id="使用-buzz">使用 Buzz</h2>
 <p>Buzz是whisper的GUI版。Buzz可在Mac、Windows和Linux上使用。<br />
 去<a href="https://github.com/chidiwilliams/buzz">Buzz开源地址</a>下载安装包，下载并安装</p>
 <p>打开Buzz的界面非常简单，话筒图标是直接调用录音软件录音转换字幕。+按钮则是选择语音或视频文件进行转换。<br />
 软件选项也很简单选择对应的语言和选择的模型进行转换即可，初次使用需要从网上下载模型到本地。<br />
 Buzz适合用于“实时录制”和“录制计算机播放的音频”场景。</p>
-<h2 id="-colab-google">使用 colab Google云端识别</h2>
+<h2 id="使用-colab-google云端识别">使用 colab Google云端识别</h2>
 <p>Google相关服务需要科学上网。</p>
-<h3 id="heading-1">上传音频文件</h3>
+<h3 id="上传音频文件">上传音频文件</h3>
 <ol>
 <li>上传音频文件到Google Drive，建议一个项目一个文件夹。</li>
 <li>点击左上角云端硬盘下方的<code>+新建</code> -&gt;<code>更多</code> -&gt;<code>关联更多应用</code>-&gt;搜索<code>Google Colaboratory</code>添加以使用 Colab。</li>
 </ol>
-<h3 id="-whisper">安装 Whisper</h3>
+<h3 id="安装-whisper">安装 Whisper</h3>
 <p>点击<code>代码执行程序</code>-&gt;<code>更改运行时类型</code>-&gt;硬件加速器选择 <code>GPU</code><br />
 编辑区域<code>+代码</code></p>
 <pre><code class="language-bash">!pip install git+https://github.com/openai/whisper.git
 </code></pre>
-<h3 id="heading-2">装载云端硬盘</h3>
+<h3 id="装载云端硬盘">装载云端硬盘</h3>
 <p>编辑区域<code>+代码</code></p>
 <pre><code class="language-bash">from google.colab import drive
 drive.mount('/content/drive')
 </code></pre>
-<h3 id="whisper-2">运行whisper</h3>
+<h3 id="运行whisper">运行whisper</h3>
 <p>编辑区域<code>+文本</code><br />
 audio.mp3是你准备识别的语音文件，&ndash;model选择语音识别模型，large是模型名称，有 tiny.en,tiny,base.en,base,small.en,small,medium.en,medium,large-v1,large-v2,large 多个模型可供选择，&ndash;language选择识别语言。示例：<br />
 编辑区域<code>+代码</code></p>
@@ -901,7 +901,7 @@ audio.mp3是你准备识别的语音文件，&ndash;model选择语音识别模�
 <p>右键<code>文件</code>区域要识别的文件-&gt;复制路径</p>
 <pre><code class="language-bash">!whisper /content/drive/MyDrive/GOSICK-audio/output01.wav --model large --language Japanese
 </code></pre>
-<h3 id="heading-3">保存工程</h3>
+<h3 id="保存工程">保存工程</h3>
 <p>点击左上角修改<code>.ipynb</code>名称，点击文件-&gt;保存。下一个<strong>运行时</strong>系统会自动删除sample_date同级目录下上传和生成的文件。</p>
 </div>
     
@@ -1103,6 +1103,6 @@ audio.mp3是你准备识别的语音文件，&ndash;model选择语音识别模�
       document.body.appendChild(s);
     })();
     </script>
-<script>console.log("\n%c ✦ Gridea Pro v0.0.0-dev %c · Theme: gridea-pro-theme-typography v1.2.3 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: gridea-pro-theme-typography v1.2.3 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

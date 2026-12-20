@@ -4,7 +4,7 @@
     <meta charset="utf-8">
 <meta name="X-UA-Compatible" content="IE=edge">
 <meta name="author" content="飞爱碧玉">
-<meta name="generator" content="Gridea Pro 0.0.0-dev">
+<meta name="generator" content="Gridea Pro 1.4.0">
 <title>vigourpine</title>
 
 
@@ -48,19 +48,19 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.10.0/katex.min.css">
 <meta name="description" content="本文记录 Fork 仓库到创建分支、提交改动、发起 PR、再到删除分支的完整流程，防止自己忘记。 一、Fork远程仓库 1、打开原作者的仓库页面，如https://github.com/Gridea-Pro/gridea-pro-themes； 2、点击右上角Fork按钮，自动跳转到&amp;hellip;">
 <link rel="canonical" href="https://xiaxi626.github.io/post/ru-he-zai-github-shang-ti-jiao-pull-request/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"如何在 GitHub 上提交 Pull Request","url":"https://xiaxi626.github.io/post/ru-he-zai-github-shang-ti-jiao-pull-request/","description":"本文记录 Fork 仓库到创建分支、提交改动、发起 PR、再到删除分支的完整流程，防止自己忘记。 一、Fork远程仓库 1、打开原作者的仓库页面，如https://github.com/Gridea-Pro/gridea-pro-themes； 2、点击右上角Fork按钮，自动跳转到\u0026hellip;","datePublished":"2026-06-19T09:47:37+08:00","dateModified":"2026-06-19T23:12:41+08:00","author":{"@type":"Person","name":"vigourpine"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/media/images/avatar.jpg"},"name":"vigourpine"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"如何在 GitHub 上提交 Pull Request","url":"https://xiaxi626.github.io/post/ru-he-zai-github-shang-ti-jiao-pull-request/","description":"本文记录 Fork 仓库到创建分支、提交改动、发起 PR、再到删除分支的完整流程，防止自己忘记。 一、Fork远程仓库 1、打开原作者的仓库页面，如https://github.com/Gridea-Pro/gridea-pro-themes； 2、点击右上角Fork按钮，自动跳转到\u0026hellip;","datePublished":"2026-06-19T09:47:37+08:00","dateModified":"2026-06-19T23:12:41+08:00","author":{"@type":"Person","name":"飞爱碧玉","url":"https://xiaxi626.github.io/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://xiaxi626.github.io/media/images/avatar.jpg"},"name":"vigourpine"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://xiaxi626.github.io","name":"vigourpine","position":1},{"@type":"ListItem","item":"https://xiaxi626.github.io/post/ru-he-zai-github-shang-ti-jiao-pull-request/","name":"如何在 GitHub 上提交 Pull Request","position":2}]}</script>
 <meta property="og:title" content="如何在 GitHub 上提交 Pull Request">
 <meta property="og:description" content="本文记录 Fork 仓库到创建分支、提交改动、发起 PR、再到删除分支的完整流程，防止自己忘记。 一、Fork远程仓库 1、打开原作者的仓库页面，如https://github.com/Gridea-Pro/gridea-pro-themes； 2、点击右上角Fork按钮，自动跳转到&amp;hellip;">
 <meta property="og:url" content="https://xiaxi626.github.io/post/ru-he-zai-github-shang-ti-jiao-pull-request/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="vigourpine">
-<meta property="og:image" content="/media/images/avatar.jpg">
+<meta property="og:image" content="https://xiaxi626.github.io/media/images/avatar.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://xiaxi626.github.io/post/ru-he-zai-github-shang-ti-jiao-pull-request/">
 <meta name="twitter:title" content="如何在 GitHub 上提交 Pull Request">
 <meta name="twitter:description" content="本文记录 Fork 仓库到创建分支、提交改动、发起 PR、再到删除分支的完整流程，防止自己忘记。 一、Fork远程仓库 1、打开原作者的仓库页面，如https://github.com/Gridea-Pro/gridea-pro-themes； 2、点击右上角Fork按钮，自动跳转到&amp;hellip;">
-<meta name="twitter:image" content="/media/images/avatar.jpg">
+<meta name="twitter:image" content="https://xiaxi626.github.io/media/images/avatar.jpg">
 </head>
 <body>
     <div id="stage" class="container">
@@ -199,12 +199,12 @@
     
     
     <div class="post-content" v-pre><p>本文记录 Fork 仓库到创建分支、提交改动、发起 PR、再到删除分支的完整流程，防止自己忘记。</p>
-<h3 id="fork">一、Fork远程仓库</h3>
+<h3 id="一fork远程仓库">一、Fork远程仓库</h3>
 <p>1、打开原作者的仓库页面，如<a href="https://github.com/Gridea-Pro/gridea-pro-themes">https://github.com/Gridea-Pro/gridea-pro-themes</a>；<br />
 2、点击右上角Fork按钮，自动跳转到<code>Create a new fork</code>界面，点击Create fork按钮。</p>
-<h3 id="heading">二、保持主分支干净</h3>
+<h3 id="二保持主分支干净">二、保持主分支干净</h3>
 <p>Fork 完成后，仓库会有一个默认分支（通常为 master 或 main），请勿在主分支上开发。</p>
-<h3 id="heading-1">三、拉取远程仓库代码</h3>
+<h3 id="三拉取远程仓库代码">三、拉取远程仓库代码</h3>
 <p>使用 <code>git clone</code> 将Fork后的远程仓库clone到本地。<br />
 克隆远程远程仓库的方法有很多。<br />
 (1) 使用clone命令下载远程仓库，<code>git clone</code><br />
@@ -257,7 +257,7 @@ git fetch origin main
 git checkout --track origin/main   # 本地自动生成 main 分支
 git checkout --track origin/master # 本地自动生成 master 分支
 </code></pre>
-<h3 id="heading-2">四、新建功能/修复分支</h3>
+<h3 id="四新建功能修复分支">四、新建功能/修复分支</h3>
 <p>(1) 创建一个新的分支<br />
 要创建新分支，请使用以下命令：</p>
 <pre><code class="language-git">git branch &lt;branch_name&gt;
@@ -266,7 +266,7 @@ git checkout --track origin/master # 本地自动生成 master 分支
 你可以使用以下方式创建新分支并立即切换：</p>
 <pre><code class="language-git">git checkout -b &lt;branch_name&gt;
 </code></pre>
-<h3 id="heading-3">五、在分支上开发并提交</h3>
+<h3 id="五在分支上开发并提交">五、在分支上开发并提交</h3>
 <p>本地端需要执行的相关命令如下：</p>
 <pre><code class="language-git">git checkout master
 git pull upstream master        # 同步上游
@@ -276,7 +276,7 @@ git add .
 git commit -m &quot;feat(typography): 新增typography 主题（Jinja2移植）&quot;
 git push origin feat/typography
 </code></pre>
-<h4 id="-git-">业界通用的 git 提交规范</h4>
+<h4 id="业界通用的-git-提交规范">业界通用的 git 提交规范</h4>
 <p>AngularJS 在 github上 的提交记录被业内许多人认可，逐渐被大家引用。格式：</p>
 <pre><code class="language-less">type(scope) : subject
 </code></pre>
@@ -316,7 +316,7 @@ set a to b
 <p>完成，运行 <code>git log</code> 命令，查看我们刚才提交的 commit message，如下：</p>
 <pre><code class="language-sql">fix(core): set a to b
 </code></pre>
-<h3 id="-pull-request">六、发起 Pull Request</h3>
+<h3 id="六发起-pull-request">六、发起 Pull Request</h3>
 <p>在你的 GitHub Fork 页面上，点击黄色横幅 Compare &amp; pull request；或进入 Pull requests &gt; New pull request。<br />
 Base repository 选择原作者仓库，base branch 选择 master（或指定的开发分支）；<br />
 Head repository 选择你的 Fork 分支 feat/typography。<br />
@@ -324,7 +324,7 @@ Head repository 选择你的 Fork 分支 feat/typography。<br />
 <pre><code class="language-scss">feat(typography): 新增typography 主题（Jinja2移植）
 </code></pre>
 <p>点击 Create pull request。</p>
-<h3 id="heading-4">七、合并后删除分支</h3>
+<h3 id="七合并后删除分支">七、合并后删除分支</h3>
 <p>等待维护者审核并合并后，可在 PR 页面点击 Delete branch；<br />
 或者在本地和远程执行：</p>
 <pre><code class="language-git">git checkout master
@@ -333,7 +333,7 @@ git push origin master
 git branch -d feat/typography
 git push origin --delete feat/typography
 </code></pre>
-<h3 id="heading-5">参考</h3>
+<h3 id="参考">参考</h3>
 <p><a href="https://www.cnblogs.com/smileher/p/18947894">如何在 GitHub 上提交 PR (Pull Request)</a><br />
 <a href="https://zhuanlan.zhihu.com/p/697280920">如何在github上进行PR</a><br />
 <a href="https://www.cnblogs.com/anly95/p/13163384.html">git commit 代码提交规范</a></p>
@@ -537,6 +537,6 @@ git push origin --delete feat/typography
       document.body.appendChild(s);
     })();
     </script>
-<script>console.log("\n%c ✦ Gridea Pro v0.0.0-dev %c · Theme: gridea-pro-theme-typography v1.2.3 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: gridea-pro-theme-typography v1.2.3 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

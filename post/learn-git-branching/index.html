@@ -4,7 +4,7 @@
     <meta charset="utf-8">
 <meta name="X-UA-Compatible" content="IE=edge">
 <meta name="author" content="飞爱碧玉">
-<meta name="generator" content="Gridea Pro 0.0.0-dev">
+<meta name="generator" content="Gridea Pro 1.4.0">
 <title>vigourpine</title>
 
 
@@ -48,19 +48,19 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.10.0/katex.min.css">
 <meta name="description" content="摘自：https://oschina.gitee.io/learn-git-branching/ 教程文本，不包含演示和题目。 Learn Git Branching 答案汇总&amp;hellip;">
 <link rel="canonical" href="https://xiaxi626.github.io/post/learn-git-branching/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"学习Git 分支 (learn-git-branching)","url":"https://xiaxi626.github.io/post/learn-git-branching/","description":"摘自：https://oschina.gitee.io/learn-git-branching/ 教程文本，不包含演示和题目。 Learn Git Branching 答案汇总\u0026hellip;","datePublished":"2023-08-05T12:29:13+08:00","dateModified":"2026-05-15T22:34:46+08:00","author":{"@type":"Person","name":"vigourpine"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/media/images/avatar.jpg"},"name":"vigourpine"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"学习Git 分支 (learn-git-branching)","url":"https://xiaxi626.github.io/post/learn-git-branching/","description":"摘自：https://oschina.gitee.io/learn-git-branching/ 教程文本，不包含演示和题目。 Learn Git Branching 答案汇总\u0026hellip;","datePublished":"2023-08-05T12:29:13+08:00","dateModified":"2026-05-15T22:34:46+08:00","author":{"@type":"Person","name":"飞爱碧玉","url":"https://xiaxi626.github.io/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://xiaxi626.github.io/media/images/avatar.jpg"},"name":"vigourpine"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://xiaxi626.github.io","name":"vigourpine","position":1},{"@type":"ListItem","item":"https://xiaxi626.github.io/post/learn-git-branching/","name":"学习Git 分支 (learn-git-branching)","position":2}]}</script>
 <meta property="og:title" content="学习Git 分支 (learn-git-branching)">
 <meta property="og:description" content="摘自：https://oschina.gitee.io/learn-git-branching/ 教程文本，不包含演示和题目。 Learn Git Branching 答案汇总&amp;hellip;">
 <meta property="og:url" content="https://xiaxi626.github.io/post/learn-git-branching/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="vigourpine">
-<meta property="og:image" content="/media/images/avatar.jpg">
+<meta property="og:image" content="https://xiaxi626.github.io/media/images/avatar.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://xiaxi626.github.io/post/learn-git-branching/">
 <meta name="twitter:title" content="学习Git 分支 (learn-git-branching)">
 <meta name="twitter:description" content="摘自：https://oschina.gitee.io/learn-git-branching/ 教程文本，不包含演示和题目。 Learn Git Branching 答案汇总&amp;hellip;">
-<meta name="twitter:image" content="/media/images/avatar.jpg">
+<meta name="twitter:image" content="https://xiaxi626.github.io/media/images/avatar.jpg">
 </head>
 <body>
     <div id="stage" class="container">
@@ -201,8 +201,8 @@
     <div class="post-content" v-pre><p>摘自：<a href="https://oschina.gitee.io/learn-git-branching/">https://oschina.gitee.io/learn-git-branching/</a><br />
 教程文本，不包含演示和题目。<br />
 <a href="https://blog.csdn.net/qq_34519487/article/details/107882290">Learn Git Branching 答案汇总</a></p>
-<h1 id="heading">主要</h1>
-<h2 id="heading-1">基础篇</h2>
+<h1 id="主要">主要</h1>
+<h2 id="基础篇">基础篇</h2>
 <hr />
 <p>循序渐进地介绍 Git 主要命令</p>
 <h3 id="1-git-commit">1: Git Commit</h3>
@@ -285,11 +285,11 @@
 再次切换到 bugFix 分支，rebase 到 master 上
 </code></pre>
 <p>祝你好运！</p>
-<h2 id="heading-2">高级篇</h2>
+<h2 id="高级篇">高级篇</h2>
 <hr />
 <p>要开始介绍 Git 的超棒特性了，快来吧！</p>
-<h3 id="1--head">1: 分离 HEAD</h3>
-<h4 id="heading-3">在提交树上移动</h4>
+<h3 id="1-分离-head">1: 分离 HEAD</h3>
+<h4 id="在提交树上移动">在提交树上移动</h4>
 <p>在接触 Git 更高级功能之前，我们有必要先学习在你项目的提交树上前后移动的几种方法。</p>
 <p>一旦熟悉了如何在 Git 提交树上移动，你驾驭其它命令的能力也将水涨船高！</p>
 <h4 id="head">HEAD</h4>
@@ -301,7 +301,7 @@
 </code></pre>
 <p>看到了吗？ HEAD 指向了 master，随着提交向前移动。</p>
 <p>（译者注：实际这些命令并不是真的在查看 HEAD 指向，看下一屏就了解了。如果想看 HEAD 指向，可以通过 cat .git/HEAD 查看， 如果 HEAD 指向的是一个引用，还可以用 git symbolic-ref HEAD 查看它的指向。但是该程序不支持这两个命令）</p>
-<h4 id="-head">分离的 HEAD</h4>
+<h4 id="分离的-head">分离的 HEAD</h4>
 <p>分离的 HEAD 就是让其指向了某个具体的提交记录而不是分支名。在命令执行之前的状态如下所示：</p>
 <p>HEAD -&gt; master -&gt; C1</p>
 <p>HEAD 指向 master， master 指向 C1</p>
@@ -311,7 +311,7 @@
 <p>HEAD -&gt; C1</p>
 <p>想完成此关，从 bugFix 分支中分离出 HEAD 并让其指向一个提交记录。</p>
 <p>通过哈希值指定提交记录。每个提交记录的哈希值显示在代表提交记录的圆圈中。</p>
-<h3 id="2-">2: 相对引用（^）</h3>
+<h3 id="2-相对引用">2: 相对引用（^）</h3>
 <p>通过指定提交记录哈希值的方式在 Git 中移动不太方便。在实际应用时，并没有像本程序中这么漂亮的可视化提交树供你参考，所以你就不得不用 git log 来查查看提交记录的哈希值。</p>
 <p>并且哈希值在真实的 Git 世界中也会更长（译者注：基于 SHA-1，共 40 位）。例如前一关的介绍中的提交记录的哈希值可能是 fed2da64c0efc5293610bdd892f82a58e8cbc5d8。舌头都快打结了吧&hellip;</p>
 <p>比较令人欣慰的是，Git 对哈希的处理很智能。你只需要提供能够唯一标识提交记录的前几个字符即可。因此我可以仅输入fed2 而不是上面的一长串字符。</p>
@@ -334,8 +334,8 @@
 <p>很简单吧？！我们可以一直使用 HEAD^ 向上移动。</p>
 <p>要完成此关，切换到 bugFix 的父节点。这会进入分离 HEAD 状态。</p>
 <p>如果你愿意的话，使用哈希值也可以过关，但请尽量使用相对引用！</p>
-<h3 id="3-2">3: 相对引用2（~）</h3>
-<h4 id="heading-4">“~”操作符</h4>
+<h3 id="3-相对引用2">3: 相对引用2（~）</h3>
+<h4 id="操作符">“~”操作符</h4>
 <p>如果你想在提交树中向上移动很多步的话，敲那么多 ^ 貌似也挺烦人的，Git 当然也考虑到了这一点，于是又引入了操作符 ~。</p>
 <p>该操作符后面可以跟一个数字（可选，不跟数字时与 ^ 相同，向上移动一次），指定向上移动多少次。咱们还是通过实际操作看一下吧</p>
 <p>咱们用 ~<code>&lt;num&gt;</code> 一次后退四步。</p>
@@ -353,7 +353,7 @@
 <p>这就对了! 相对引用为我们提供了一种简洁的引用提交记录 C1 的方式， 而 -f 则容许我们将分支强制移动到那个位置。</p>
 <p>既然你已经看过相对引用与强制移动分支的演示了，那么赶快使用这些技巧来挑战这一关吧！</p>
 <p>要完成此关，移动 HEAD，master 和 bugFix 到目标所示的位置。</p>
-<h3 id="4-">4: 撤销变更</h3>
+<h3 id="4-撤销变更">4: 撤销变更</h3>
 <p>在 Git 里撤销变更的方法很多。和提交一样，撤销变更由底层部分（暂存区的独立文件或者片段）和上层部分（变更到底是通过哪种方式被撤销的）组成。我们这个应用主要关注的是后者。</p>
 <p>主要有两种方法用来撤销变更 —— 一是 git reset，还有就是 git revert。接下来咱们逐个进行讲解。</p>
 <h4 id="git-reset">Git Reset</h4>
@@ -371,11 +371,11 @@
 <p>revert 之后就可以把你的更改推送到远程仓库与别人分享啦。</p>
 <p>要完成此关，分别撤销 local 分支和 pushed 分支上的最近一次提交。共需要撤销两个提交（每个分支一个）。</p>
 <p>记住 pushed 是远程分支，local 是本地分支 —— 这么说你应该知道用分别哪种方法了吧？</p>
-<h2 id="heading-5">移动提交记录</h2>
+<h2 id="移动提交记录">移动提交记录</h2>
 <hr />
 <p>自由修改提交树</p>
 <h3 id="1-git-cherry-pick">1: Git Cherry-pick</h3>
-<h4 id="heading-6">整理提交记录</h4>
+<h4 id="整理提交记录">整理提交记录</h4>
 <p>到现在我们已经学习了 Git 的基础知识 —— 提交、分支以及在提交树上移动。 这些概念涵盖了 Git 90% 的功能，同样也足够满足开发者的日常需求</p>
 <p>然而, 剩余的 10% 在处理复杂的工作流时(或者当你陷入困惑时）可能就显得尤为重要了。接下来要讨论的这个话题是“整理提交记录” —— 开发人员有时会说“我想要把这个提交放到这里, 那个提交放到刚才那个提交的后面”, 而接下来就讲的就是它的实现方式，非常清晰、灵活，还很生动。</p>
 <p>看起来挺复杂, 其实是个很简单的概念。</p>
@@ -390,8 +390,8 @@
 </code></pre>
 <p>这就是了！我们只需要提交记录 C2 和 C4，所以 Git 就将被它们抓过来放到当前分支下了。 就是这么简单!</p>
 <p>要通过此关, 只需要简单的将三个分支中的提交记录复制到 master 上就可以了。目标窗口展示了我们想要哪些提交记录，如果你不小心关掉了的话，通过 show goal 命令可以打开，左上角也有“显示目标按钮”</p>
-<h3 id="2--rebase">2: 交互式 rebase</h3>
-<h4 id="-rebase">交互式的 rebase</h4>
+<h3 id="2-交互式-rebase">2: 交互式 rebase</h3>
+<h4 id="交互式的-rebase">交互式的 rebase</h4>
 <p>当你知道你所需要的提交记录（并且还知道这些提交记录的哈希值）时, 用 cherry-pick 再好不过了 —— 没有比这更简单的方式了。</p>
 <p>但是如果你不清楚你想要的提交记录的哈希值呢? 幸好 Git 帮你想到了这一点, 我们可以利用交互式的 rebase —— 如果你想从一系列的提交记录中找到想要的记录, 这就是最好的方法了</p>
 <p>咱们具体来看一下……</p>
@@ -409,11 +409,11 @@
 </code></pre>
 <p>Git 严格按照你在对话框中指定的方式进行了复制。</p>
 <p>要通过本关, 做一次交互式的 rebase，整理成目标窗口中的提交顺序。 记住，你随时都可以用 undo、reset 修正错误，这是不会记入步数的 :D</p>
-<h2 id="heading-7">杂项</h2>
+<h2 id="杂项">杂项</h2>
 <hr />
 <p>Git 技术、技巧与贴士大集合</p>
-<h3 id="1-">1: 只取一个提交记录</h3>
-<h4 id="heading-8">本地栈式提交</h4>
+<h3 id="1-只取一个提交记录">1: 只取一个提交记录</h3>
+<h4 id="本地栈式提交">本地栈式提交</h4>
 <p>来看一个在开发中经常会遇到的情况：我正在解决某个特别棘手的 Bug，为了便于调试而在代码中添加了一些调试命令并向控制台打印了一些信息。</p>
 <p>这些调试和打印语句都在它们各自的提交记录里。最后我终于找到了造成这个 Bug 的根本原因，解决掉以后觉得沾沾自喜！</p>
 <p>最后就差把 bugFix 分支里的工作合并回 master 分支了。你可以选择通过 fast-forward 快速合并到 master 分支上，但这样的话 master 分支就会包含我这些调试语句了。你肯定不想这样，应该还有更好的方式……</p>
@@ -423,7 +423,7 @@ git cherry-pick
 </code></pre>
 <p>来达到目的。</p>
 <p>由于我们刚刚闯过类似的关卡，所以要不要再尝试一次就看你自己了。但是如果你想试一把的话，确保 master 分支能得到 bugFix 分支上的相关提交。</p>
-<h3 id="2--1">2: 提交的技巧 #1</h3>
+<h3 id="2-提交的技巧-1">2: 提交的技巧 #1</h3>
 <p>接下来这种情况也是很常见的：你之前在 newImage 分支上进行了一次提交，然后又基于它创建了 caption 分支，然后又提交了一次。</p>
 <p>此时你想对的某个以前的提交记录进行一些小小的调整。比如设计师想修改一下 newImage 中图片的分辨率，尽管那个提交记录并不是最新的了。</p>
 <p>我们可以通过下面的方法来克服困难：</p>
@@ -434,7 +434,7 @@ git cherry-pick
 </code></pre>
 <p>当然完成这个任务的方法不止上面提到的一种（我知道你在看 cherry-pick 啦），之后我们会多点关注这些技巧啦，但现在暂时只专注上面这种方法。 最后有必要说明一下目标状态中的那几个&rsquo; —— 我们把这个提交移动了两次，每移动一次会产生一个 &lsquo;；而 C2 上多出来的那个是我们在使用了 amend 参数提交时产生的，所以最终结果就是这样了。</p>
 <p>也就是说，我在对比结果的时候只会对比提交树的结构，对于 &rsquo; 的数量上的不同，并不纳入对比范围内。只要你的 master 分支结构与目标结构相同，我就算你通过。</p>
-<h3 id="3--2">3: 提交的技巧 #2</h3>
+<h3 id="3-提交的技巧-2">3: 提交的技巧 #2</h3>
 <p>如果你还没有完成“提交的技巧 #1”（前一关）的话，请选通过以后再来！</p>
 <p>正如你在上一关所见到的，我们可以使用 rebase -i 对提交记录进行重新排序。只要把我们想要的提交记录挪到最前端，我们就可以很轻松的用 &ndash;amend 修改它，然后把它们重新排成我们想要的顺序。</p>
 <p>但这样做就唯一的问题就是要进行两次排序，而这有可能造成由 rebase 而导致的冲突。下面还是看看 git cherry-pick 是怎么做的吧。</p>
@@ -476,16 +476,16 @@ git cherry-pick
 <p>v2_1_gC4</p>
 <p>git describe 就是这样了！试着在这个关卡指定几个位置来感受一下这个命令吧！</p>
 <p>当你准备进行下一关时，只要提交一次就可以通过这个关卡。算是我们送你的一个小礼物吧 :P</p>
-<h2 id="heading-9">高级话题</h2>
+<h2 id="高级话题">高级话题</h2>
 <hr />
 <p>只为真正的勇士！</p>
-<h3 id="1--rebase">1: 多次 Rebase</h3>
-<h4 id="-rebase-1">多分支 rebase</h4>
+<h3 id="1-多次-rebase">1: 多次 Rebase</h3>
+<h4 id="多分支-rebase">多分支 rebase</h4>
 <p>哥们儿，我们准备了很多分支！咱们把这些分支 rebase 到 master 上吧。</p>
 <p>但是你的领导给你提了点要求 —— 他们希望得到有序的提交历史，也就是我们最终的结果应该是 C6&rsquo; 在 C7&rsquo; 上面， C5&rsquo; 在 C6&rsquo; 上面，依此类推。</p>
 <p>即使你搞砸了也没关系，用 reset 命令就可以重新开始了。记得看看我们提供的答案，看你能否使用更少的命令来完成任务！</p>
-<h3 id="2--2">2: 两个父节点</h3>
-<h4 id="heading-10">选择父提交记录</h4>
+<h3 id="2-两个父节点">2: 两个父节点</h3>
+<h4 id="选择父提交记录">选择父提交记录</h4>
 <p>操作符 ^ 与 ~ 符一样，后面也可以跟一个数字。</p>
 <p>但是该操作符后面的数字与 ~ 后面的不同，并不是用来指定向上返回几代，而是指定合并提交记录的某个父提交。还记得前面提到过的一个合并提交有两个父提交吧，所以遇到这样的节点时该选择哪条路径就不是很清晰了。</p>
 <p>Git 默认选择合并提交的“第一个”父提交，在操作符 ^ 后跟一个数字可以改变这一默认行为。</p>
@@ -510,18 +510,18 @@ git cherry-pick
 <p>课后小练习</p>
 <p>要完成此关，在指定的目标位置创建一个新的分支。</p>
 <p>很明显可以简单地直接使用提交记录的哈希值（比如 C6），但我要求你使用刚刚讲到的相对引用修饰符！</p>
-<h3 id="3-">3: 纠缠不清的分支</h3>
-<h4 id="heading-11">纠缠不清的分支</h4>
+<h3 id="3-纠缠不清的分支">3: 纠缠不清的分支</h3>
+<h4 id="纠缠不清的分支">纠缠不清的分支</h4>
 <p>哇塞大神！这关我们要来点不同的！</p>
 <p>现在我们的 master 分支是比 one、two 和 three 要多几个提交。出于某种原因，我们需要把 master 分支上最近的几次提交做不同的调整后，分别添加到各个的分支上。</p>
 <p>one 需要重新排序并删除 C5，two 仅需要重排排序，而 three 只需要提交一次。</p>
 <p>慢慢来，你会找到答案的 —— 记得通关之后用 show solution 看看我们的答案哦。</p>
-<h1 id="heading-12">远程</h1>
-<h2 id="push--pull--git-">Push &amp; Pull —— Git 远程仓库！</h2>
+<h1 id="远程">远程</h1>
+<h2 id="push-pull-git-远程仓库">Push &amp; Pull —— Git 远程仓库！</h2>
 <hr />
 <p>是时候分享你的代码了，让编码变得社交化吧</p>
 <h3 id="1-git-clone">1: Git Clone</h3>
-<h4 id="heading-13">远程仓库</h4>
+<h4 id="远程仓库">远程仓库</h4>
 <p>远程仓库并不复杂, 在如今的云计算盛行的世界很容易把远程仓库想象成一个富有魔力的东西, 但实际上它们只是你的仓库在另个一台计算机上的拷贝。你可以通过因特网与这台计算机通信 —— 也就是增加或是获取提交记录</p>
 <p>话虽如此, 远程仓库却有一系列强大的特性</p>
 <pre><code>首先也是最重要的的点, 远程仓库是一个强大的备份。本地仓库也有恢复文件到指定版本的能力, 但所有的信息都是保存在本地的。有了远程仓库以后，即使丢失了本地所有数据, 你仍可以通过远程仓库拿回你丢失的数据。
@@ -529,19 +529,19 @@ git cherry-pick
 还有就是, 远程让代码社交化了! 既然你的项目被托管到别的地方了, 你的朋友可以更容易地为你的项目做贡献(或者拉取最新的变更)
 </code></pre>
 <p>现在用网站来对远程仓库进行可视化操作变得越发流行了(像 Github 或 Phabricator), 但远程仓库永远是这些工具的顶梁柱, 因此理解其概念非常的重要!</p>
-<h4 id="heading-14">我们创建远程仓库的命令</h4>
+<h4 id="我们创建远程仓库的命令">我们创建远程仓库的命令</h4>
 <p>直到现在, 教程都聚焦于本地仓库的操作（branch、merge、rebase 等等）。但我们现在需要学习远程仓库的操作 —— 我们需要一个配置这种环境的命令, 它就是 git clone。 从技术上来讲，git clone 命令在真实的环境下的作用是在本地创建一个远程仓库的拷贝（比如从 github.com）。 但在我们的教程中使用这个命令会有一些不同 —— 它会在远程创建一个你本地仓库的副本。显然这和真实命令的意思刚好相反，但是它帮咱们把本地仓库和远程仓库关联到了一起，在教程中就凑合着用吧。</p>
 <p>咱们慢慢来，先看看远程仓库（在图示中）的样子。</p>
 <pre><code class="language-bash">git clone
 </code></pre>
 <p>就是它了! 现在我们有了一个自己项目的远程仓库。除了远程仓库使用虚线之外, 它们几乎没有什么差别 —— 在后面的关卡中, 你将会学习怎样在本地仓库和远程仓库间分享工作成果。</p>
-<h3 id="2--3">2: 远程分支</h3>
-<h4 id="heading-15">远程分支</h4>
+<h3 id="2-远程分支">2: 远程分支</h3>
+<h4 id="远程分支">远程分支</h4>
 <p>既然你已经看过 git clone 命令了，咱们深入地看一下发生了什么。</p>
 <p>你可能注意到的第一个事就是在我们的本地仓库多了一个名为 o/master 的分支, 这种类型的分支就叫远程分支。由于远程分支的特性导致其拥有一些特殊属性。</p>
 <p>远程分支反映了远程仓库(在你上次和它通信时)的状态。这会有助于你理解本地的工作与公共工作的差别 —— 这是你与别人分享工作成果前至关重要的一步.</p>
 <p>远程分支有一个特别的属性，在你检出时自动进入分离 HEAD 状态。Git 这么做是出于不能直接在这些分支上进行操作的原因, 你必须在别的地方完成你的工作, （更新了远程分支之后）再用远程分享你的工作成果。</p>
-<h4 id="-o">为什么有 o/？</h4>
+<h4 id="为什么有-o">为什么有 o/？</h4>
 <p>你可能想问这些远程分支的前面的 o/ 是什么意思呢？好吧, 远程分支有一个命名规范 —— 它们的格式是:</p>
 <pre><code>&lt;remote name&gt;/&lt;branch name&gt;
 </code></pre>
@@ -563,7 +563,7 @@ git cherry-pick
 <pre><code class="language-bash">git fetch
 </code></pre>
 <p>就是这样了! C2,C3 被下载到了本地仓库，同时远程分支 o/master 也被更新，反映到了这一变化</p>
-<h4 id="git-fetch-">git fetch 做了些什么</h4>
+<h4 id="git-fetch-做了些什么">git fetch 做了些什么</h4>
 <p>git fetch 完成了仅有的但是很重要的两步:</p>
 <pre><code>从远程仓库下载本地仓库中缺失的提交记录
 更新远程分支指针(如 o/master)
@@ -571,7 +571,7 @@ git cherry-pick
 <p>git fetch 实际上将本地仓库中的远程分支更新成了远程仓库相应分支最新的状态。</p>
 <p>如果你还记得上一节课程中我们说过的，远程分支反映了远程仓库在你最后一次与它通信时的状态，git fetch 就是你与远程仓库通信的方式了！希望我说的够明白了，你已经了解 git fetch 与远程分支之间的关系了吧。</p>
 <p>git fetch 通常通过互联网（使用 http:// 或 git:// 协议) 与远程仓库通信。</p>
-<h4 id="git-fetch--1">git fetch 不会做的事</h4>
+<h4 id="git-fetch-不会做的事">git fetch 不会做的事</h4>
 <p>git fetch 并不会改变你本地仓库的状态。它不会更新你的 master 分支，也不会修改你磁盘上的文件。</p>
 <p>理解这一点很重要，因为许多开发人员误以为执行了 git fetch 以后，他们本地仓库就与远程仓库同步了。它可能已经将进行这一操作所需的所有数据都下载了下来，但是并没有修改你本地的文件。我们在后面的课程中将会讲解能完成该操作的命令 :D</p>
 <p>所以, 你可以将 git fetch 的理解为单纯的下载操作。</p>
@@ -593,8 +593,8 @@ git merge o/master
 <pre><code class="language-bash">git pull
 </code></pre>
 <p>同样的结果！这清楚地说明了 git pull 就是 git fetch 和 git merge <code>&lt;just-fetched-branch&gt;</code> 的缩写！</p>
-<h3 id="5-">5: 模拟团队合作</h3>
-<h4 id="heading-16">模拟团队合作</h4>
+<h3 id="5-模拟团队合作">5: 模拟团队合作</h3>
+<h4 id="模拟团队合作">模拟团队合作</h4>
 <p>这里有一件棘手的事 —— 为了接下来的课程, 我们需要先教你如何制造远程仓库的变更。</p>
 <p>这意味着，我们需要“假装”你的同事、朋友、合作伙伴更新了远程仓库，有可能是某个特定的分支，或是几个提交记录。</p>
 <p>为了做到这点，我们引入一个自造命令 git fakeTeamwork！它的名称已经说明了一切，先看演示..</p>
@@ -619,8 +619,8 @@ git merge o/master
 <pre><code class="language-bash">git push
 </code></pre>
 <p>过去了, 远程仓库接收了 C2，远程仓库中的 master 分支也被更新到指向 C2 了，我们的远程分支 (o/master) 也同样被更新了。所有的分支都同步了！</p>
-<h3 id="7-">7: 偏离的提交历史</h3>
-<h4 id="heading-17">偏离的工作</h4>
+<h3 id="7-偏离的提交历史">7: 偏离的提交历史</h3>
+<h4 id="偏离的工作">偏离的工作</h4>
 <p>现在我们已经知道了如何从其它地方 pull 提交记录，以及如何 push 我们自己的变更。看起来似乎没什么难度，但是为何还会让人们如此困惑呢？</p>
 <p>困难来自于远程库提交历史的偏离。在讨论这个问题的细节前，我们先来看一个例子……</p>
 <p>假设你周一克隆了一个仓库，然后开始研发某个新功能。到周五时，你新功能开发测试完毕，可以发布了。但是 —— 天啊！你的同事这周写了一堆代码，还改了许多你的功能中使用的 API，这些变动会导致你新开发的功能变得不可用。但是他们已经将那些提交推送到远程仓库了，因此你的工作就变成了基于项目旧版的代码，与远程仓库最新的代码不匹配了。</p>
@@ -661,11 +661,11 @@ git merge o/master
 完成一次本地提交
 用 rebase 发布你的工作
 </code></pre>
-<h2 id="-origin---git-">关于 origin 和它的周边 —— Git 远程仓库高级操作</h2>
+<h2 id="关于-origin-和它的周边-git-远程仓库高级操作">关于 origin 和它的周边 —— Git 远程仓库高级操作</h2>
 <hr />
 <p>做一名仁慈的独裁者一定会很有趣……</p>
-<h3 id="1--1">1: 推送主分支</h3>
-<h4 id="heading-18">合并特性分支</h4>
+<h3 id="1-推送主分支">1: 推送主分支</h3>
+<h4 id="合并特性分支">合并特性分支</h4>
 <p>既然你应该很熟悉 fetch、pull、push 了，现在我们要通过一个新的工作流来测试你的这些技能。</p>
 <p>在大型项目中开发人员通常会在（从 master 上分出来的）特性分支上工作，工作完成后只做一次集成。这跟前面课程的描述很相像（把 side 分支推送到远程仓库），不过本节我们会深入一些.</p>
 <p>但是有些开发人员只在 master 上做 push、pull —— 这样的话 master 总是最新的，始终与远程分支 (o/master) 保持一致。</p>
@@ -686,8 +686,8 @@ git merge o/master
 因为远程仓库已经被更新过了，所以我们还要把那些工作合并过来
 </code></pre>
 <p>:O 紧张了？祝你好运！完成了本关, 你就向目标又迈近了一大步啦！</p>
-<h3 id="2--4">2: 合并远程仓库</h3>
-<h4 id="-merge-">为什么不用 merge 呢?</h4>
+<h3 id="2-合并远程仓库">2: 合并远程仓库</h3>
+<h4 id="为什么不用-merge-呢">为什么不用 merge 呢?</h4>
 <p>为了 push 新变更到远程仓库，你要做的就是包含远程仓库中最新变更。意思就是只要你的本地分支包含了远程分支（如 o/master）中的最新变更就可以了，至于具体是用 rebase 还是 merge，并没有限制。</p>
 <p>那么既然没有规定限制，为何前面几节都在着重于 rebase 呢？为什么在操作远程分支时不喜欢用 merge 呢？</p>
 <p>在开发社区里，有许多关于 merge 与 rebase 的讨论。以下是关于 rebase 的优缺点：</p>
@@ -700,20 +700,20 @@ git merge o/master
 <p>比如, 提交 C1 可以被 rebase 到 C3 之后。这看起来 C1 中的工作是在 C3 之后进行的，但实际上是在 C3 之前。</p>
 <p>一些开发人员喜欢保留提交历史，因此更偏爱 merge。而其他人（比如我自己）可能更喜欢干净的提交树，于是偏爱 rebase。仁者见仁，智者见智。 :D</p>
 <p>本关，我们还是解决上一关卡中的问题，但是要用 merge 替换 rebase。这显然有点画蛇添足，但这只是为了更好的说明上面的观点。</p>
-<h3 id="3--1">3: 远程追踪</h3>
-<h4 id="heading-19">远程跟踪分支</h4>
+<h3 id="3-远程追踪">3: 远程追踪</h3>
+<h4 id="远程跟踪分支">远程跟踪分支</h4>
 <p>在前几节课程中有件事儿挺神奇的，Git 好像知道 master 与 o/master 是相关的。当然这些分支的名字是相似的，可能会让你觉得是依此将远程分支 master 和本地的 master 分支进行了关联。这种关联在以下两种情况下可以清楚地得到展示：</p>
 <pre><code>pull 操作时, 提交记录会被先下载到 o/master 上，之后再合并到本地的 master 分支。隐含的合并目标由这个关联确定的。
 push 操作时, 我们把工作从 master 推到远程仓库中的 master 分支(同时会更新远程分支 o/master) 。这个推送的目的地也是由这种关联确定的！
 </code></pre>
-<h4 id="heading-20">远程跟踪</h4>
+<h4 id="远程跟踪">远程跟踪</h4>
 <p>直接了当地讲，master 和 o/master 的关联关系就是由分支的“remote tracking”属性决定的。master 被设定为跟踪 o/master —— 这意味着为 master 分支指定了推送的目的地以及拉取后合并的目标。</p>
 <p>你可能想知道 master 分支上这个属性是怎么被设定的，你并没有用任何命令指定过这个属性呀！好吧, 当你克隆仓库的时候, Git 就自动帮你把这个属性设置好了。</p>
 <p>当你克隆时, Git 会为远程仓库中的每个分支在本地仓库中创建一个远程分支（比如 o/master）。然后再创建一个跟踪远程仓库中活动分支的本地分支，默认情况下这个本地分支会被命名为 master。</p>
 <p>克隆完成后，你会得到一个本地分支（如果没有这个本地分支的话，你的目录就是“空白”的），但是可以查看远程仓库中所有的分支（如果你好奇心很强的话）。这样做对于本地仓库和远程仓库来说，都是最佳选择。</p>
 <p>这也解释了为什么会在克隆的时候会看到下面的输出：</p>
-<p>local branch &ldquo;master&rdquo; set to track remote branch &ldquo;o/master&rdquo;</p>
-<h4 id="heading-21">我能自己指定这个属性吗？</h4>
+<p>local branch “master” set to track remote branch “o/master”</p>
+<h4 id="我能自己指定这个属性吗">我能自己指定这个属性吗？</h4>
 <p>当然可以啦！你可以让任意分支跟踪 o/master, 然后该分支会像 master 分支一样得到隐含的 push 目的地以及 merge 的目标。 这意味着你可以在分支 totallyNotMaster 上执行 git push，将工作推送到远程仓库的 master 分支上。</p>
 <p>有两种方法设置这个属性，第一种就是通过远程分支检出一个新的分支，执行:</p>
 <p>git checkout -b totallyNotMaster o/master</p>
@@ -726,7 +726,7 @@ push 操作时, 我们把工作从 master 推到远程仓库中的 master 分支
 <pre><code class="language-bash">git checkout -b foo o/master; git commit; git push
 </code></pre>
 <p>我们将一个并不叫 master 的分支上的工作推送到了远程仓库中的 master 分支上</p>
-<h4 id="heading-22">第二种方法</h4>
+<h4 id="第二种方法">第二种方法</h4>
 <p>另一种设置远程追踪分支的方法就是使用：git branch -u 命令，执行：</p>
 <p>git branch -u o/master foo</p>
 <p>这样 foo 就会跟踪 o/master 了。如果当前就在 foo 分支上, 还可以省略 foo：</p>
@@ -736,8 +736,8 @@ push 操作时, 我们把工作从 master 推到远程仓库中的 master 分支
 </code></pre>
 <p>跟之前一样, 但这个命令更明确！</p>
 <p>OK! 本节我们在不检出 master 分支的情况下将工作推送到的远程仓库中的 master 分支上。因为这是高级课程, 就不做过多的提示了! :P</p>
-<h3 id="4-git-push-">4: Git push 的参数</h3>
-<h4 id="git-push-">Git Push 的参数</h4>
+<h3 id="4-git-push-的参数">4: Git push 的参数</h3>
+<h4 id="git-push-的参数">Git Push 的参数</h4>
 <p>很好! 既然你知道了远程跟踪分支，我们可以开始揭开 git push、fetch 和 pull 的神秘面纱了。我们会逐个介绍这几个命令，它们在理念上是非常相似的。</p>
 <p>首先来看 git push。在远程跟踪课程中，你已经学到了 Git 是通过当前检出分支的属性来确定远程仓库以及要 push 的目的地的。这是未指定参数时的行为，我们可以为 push 指定参数，语法是：</p>
 <p>git push <code>&lt;remote&gt; &lt;place&gt;</code></p>
@@ -757,8 +757,8 @@ push 操作时, 我们把工作从 master 推到远程仓库中的 master 分支
 <p>命令失败了（正如你看到的，什么也没有发生）! 因为我们所检出的 HEAD 没有跟踪任何分支</p>
 <p>本关我们要更新远程仓库中的 foo 和 master, 但是 git checkout 被禁用了！</p>
 <p>注意：远程分支使用 o/ 开头是因为 origin/ 对于 UI 来说太长了。不用太在意这个，直接用 origin 作为远程仓库的名称就可以了。</p>
-<h3 id="5-git-push--2">5: Git push 参数 2</h3>
-<h4 id="place-"><code>&lt;place&gt;</code> 参数详解</h4>
+<h3 id="5-git-push-参数-2">5: Git push 参数 2</h3>
+<h4 id="place-参数详解"><code>&lt;place&gt;</code> 参数详解</h4>
 <p>还记得之前课程说的吧，当为 git push 指定 place 参数为 master 时，我们同时指定了提交记录的来源和去向。</p>
 <p>你可能想问 —— 如果来源和去向分支的名称不同呢？比如你想把本地的 foo 分支推送到远程仓库中的 bar 分支。</p>
 <p>哎，很遗憾 Git 做不到…… 开个玩笑，别当真！当然是可以的啦 :) Git 拥有超强的灵活性（有点过于灵活了）</p>
@@ -777,12 +777,12 @@ push 操作时, 我们把工作从 master 推到远程仓库中的 master 分支
 <p>很赞吧！它是不是很聪明？！ :D</p>
 <p>在这个关卡中，试着完成目标窗口展示的提交树，记住参数格式哟：</p>
 <p><code>&lt;source&gt;:&lt;destination&gt;</code></p>
-<h3 id="6-git-fetch-">6: Git fetch 的参数</h3>
-<h4 id="git-fetch--2">Git fetch 的参数</h4>
+<h3 id="6-git-fetch-的参数">6: Git fetch 的参数</h3>
+<h4 id="git-fetch-的参数">Git fetch 的参数</h4>
 <p>我们刚学习了 git push 的参数，很酷的 <code>&lt;place&gt;</code> 参数，还有用冒号分隔的 refspecs（<code>&lt;source&gt;:&lt;destination&gt;</code>）。 这些参数可以用于 git fetch 吗？</p>
 <p>你猜中了！git fetch 的参数和 git push 极其相似。他们的概念是相同的，只是方向相反罢了（因为现在你是下载，而非上传）</p>
 <p>让我们逐个讨论下这些概念……</p>
-<h4 id="place--1"><code>&lt;place&gt;</code> 参数</h4>
+<h4 id="place-参数"><code>&lt;place&gt;</code> 参数</h4>
 <p>如果你像如下命令这样为 git fetch 设置 <code>&lt;place&gt;</code> 的话：</p>
 <p>git fetch origin foo</p>
 <p>Git 会到远程仓库的 foo 分支上，然后获取所有本地不存在的提交，放到本地的 o/foo 上。</p>
@@ -812,8 +812,8 @@ push 操作时, 我们把工作从 master 推到远程仓库中的 master 分支
 <p>相当简单，但是仅需更新一次，值得你去做！</p>
 <p>好, 说得太多了！要完成本关，抓取目标窗口中指定的提交记录，使用这些魔幻的命令吧！</p>
 <p>使用 fetch 时, 你必须指定 source 和 destination。 注意一下目标窗口, 因为提交对象的 ID 可能会变哦!</p>
-<h3 id="7--source--source">7: 没有 source 的 source</h3>
-<h4 id="-source">古怪的 <source></h4>
+<h3 id="7-没有-source-的-source">7: 没有 source 的 source</h3>
+<h4 id="古怪的">古怪的 <source></h4>
 <p>Git 有两种关于 <code>&lt;source&gt;</code> 的用法是比较诡异的，即你可以在 git push 或 git fetch 时不指定任何 source，方法就是仅保留冒号和 destination 部分，source 部分留空。</p>
 <pre><code>git push origin :side
 git fetch origin :bugFix
@@ -828,8 +828,8 @@ git fetch origin :bugFix
 </code></pre>
 <p>很神奇吧！但无论怎么说, 这就是 Git！</p>
 <p>这个关卡很容易 —— 只要删除一个远程的分支, 再用 git fetch 在本地创建一个新分支就可以了！</p>
-<h3 id="8-git-pull-">8: Git pull 的参数</h3>
-<h4 id="git-pull-">Git pull 参数</h4>
+<h3 id="8-git-pull-的参数">8: Git pull 的参数</h3>
+<h4 id="git-pull-参数">Git pull 参数</h4>
 <p>既然你已经掌握关于 git fetch 和 git push 参数的方方面面了，关于 git pull 几乎没有什么可以讲的了 :)</p>
 <p>因为 git pull 到头来就是 fetch 后跟 merge 的缩写。你可以理解为用同样的参数执行 git fetch，然后再 merge 你所抓取到的提交记录。</p>
 <p>还可以和其它更复杂的参数一起使用, 来看一些例子:</p>
@@ -1050,6 +1050,6 @@ git fetch origin :bugFix
       document.body.appendChild(s);
     })();
     </script>
-<script>console.log("\n%c ✦ Gridea Pro v0.0.0-dev %c · Theme: gridea-pro-theme-typography v1.2.3 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: gridea-pro-theme-typography v1.2.3 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

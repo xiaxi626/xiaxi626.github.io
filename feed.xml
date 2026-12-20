@@ -6,8 +6,19 @@
     <description>Welcome to Gridea Pro</description>
     <language>zh-cn</language>
     <generator>Gridea Pro</generator>
-    <lastBuildDate>Sun, 06 Dec 2026 14:36:47 +0800</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 12:59:53 +0800</lastBuildDate>
     <atom:link href="https://xiaxi626.github.io/feed.xml" rel="self" type="application/rss+xml"></atom:link>
+    <item>
+      <title>引路俑</title>
+      <link>https://xiaxi626.github.io/post/yin-lu-yong/</link>
+      <guid isPermaLink="true">https://xiaxi626.github.io/post/yin-lu-yong/</guid>
+      <pubDate>Sun, 20 Dec 2026 20:51:39 +0800</pubDate>
+      <description><![CDATA[<p>小镇的夏天黏糊糊的，海风裹着咸腥味往人脸上贴，主街铺着碎石子，走两步就硌脚。她带着考古队来的时候，本地人蹲在屋檐底下打牌，瞟了一眼这群扛着铲子铁锹的外乡人，继续甩牌。</p>
+<p>那家面馆开在街尾巴上，门口支着两口大铁锅，一口煮面，一口熬骨汤。老板是个矮胖的中年人，胳膊上油点子溅得星星点点，嗓门大得能盖过海浪：“新来的？吃面里边坐！招杂工啊，一天五十，管两顿，谁来？”</p>
+<p>队里确实缺个搬东西的。她正翻着县志，&hellip;</p>
+]]></description>
+      <category>essay</category>
+    </item>
     <item>
       <title>知识产权相关事项交流研讨会议笔记</title>
       <link>https://xiaxi626.github.io/post/zhi-shi-chan-quan-xiang-guan-shi-xiang-jiao-liu-yan-tao-hui-yi-bi-ji/</link>
@@ -39,7 +50,7 @@
 </tr>
 </tbody>
 </table>
-<h2 id="heading">会议概览</h2>
+<h2 id="会议概览">会议概览</h2>
 <p>本次会议前半场由法务从合规角度讲技术秘密保护与反向工程边界，后半场由代理机构从实操角度讲创新&hellip;</p>
 ]]></description>
       <category>Study</category>
@@ -49,11 +60,11 @@
       <link>https://xiaxi626.github.io/post/luo-xuan-xian-qu-dian-yu-xuan-zhuan-jiao-ji-suan/</link>
       <guid isPermaLink="true">https://xiaxi626.github.io/post/luo-xuan-xian-qu-dian-yu-xuan-zhuan-jiao-ji-suan/</guid>
       <pubDate>Thu, 03 Dec 2026 15:29:14 +0800</pubDate>
-      <description><![CDATA[<h2 id="1-">1. 概述</h2>
-<p>本文档描述两条螺旋线在给定 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span> 轴坐标 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">t_1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7651em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 时的目标点位置与旋转角计算方法，并附上可直接使用的 Python 程序。</p>
+      <description><![CDATA[<h2 id="1-概述">1. 概述</h2>
+<p>本文档描述两条螺旋线在给定 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span> 轴坐标 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">t_1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7651em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 时的目标点位置与旋转角计算方法，并附上可直接使用的 Python 程序。</p>
 <p>两条曲线分别是：</p>
 <ul>
-<li><strong>V1 螺旋线</strong>：由直径、圈数参数和 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span> 轴总跨度 <code>height</code> 定义，参数从 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v=0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span> 累计到 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mtext>height</mtext></mrow><annotation encoding="application/x-tex">v=\text{height}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">height</span></span></span></span></span>；</li>
+<li><strong>V1 螺旋线</strong>：由直径、圈数参数和 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span> 轴总跨度 <code>height</code> 定义，参数从 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v=0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span> 累计到 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mtext>height</mtext></mrow><annotation encoding="application/x-tex">v=\text{height}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">height</span></span></span></span></span>；</li>
 <li><strong>新曲线螺旋线</strong>：由直径、圈数 <code>N</code>、起始坐标 `&hellip;</li>
 </ul>
 ]]></description>
@@ -117,7 +128,7 @@
       <pubDate>Sat, 19 Sep 2026 22:03:48 +0800</pubDate>
       <description><![CDATA[<p>好的，把这次成功的操作整理成一份 <strong>Windows 7 手动安装 HP HD Webcam [fixed] 摄像头驱动</strong> 的步骤清单。</p>
 <hr />
-<h2 id="heading">一、准备工作</h2>
+<h2 id="一准备工作">一、准备工作</h2>
 <ol>
 <li>
 <p>确认驱动文件夹位置：<br />
@@ -157,35 +168,16 @@
       <link>https://xiaxi626.github.io/post/rang-nei-rong-xing-skill-de-fa-bu-he-an-zhuang-bian-de-xiang-xie-markdown-yi-yang-jian-dan/</link>
       <guid isPermaLink="true">https://xiaxi626.github.io/post/rang-nei-rong-xing-skill-de-fa-bu-he-an-zhuang-bian-de-xiang-xie-markdown-yi-yang-jian-dan/</guid>
       <pubDate>Thu, 03 Sep 2026 06:58:17 +0800</pubDate>
-      <description><![CDATA[<h1 id="dsh-skills-nexus-dsh--skill-">dsh-skills-nexus：让 DSH 生态「零门槛」接入任意 Skill 仓库</h1>
+      <description><![CDATA[<h1 id="dsh-skills-nexus让-dsh-生态零门槛接入任意-skill-仓库">dsh-skills-nexus：让 DSH 生态「零门槛」接入任意 Skill 仓库</h1>
 <blockquote>
 <p>如果你厌倦了为每一个 DSH Skill 写 Cordis 插件包装层，这个工具可能是你一直在等的「万能适配器」。</p>
 </blockquote>
 <hr />
-<h2 id="heading">一、项目定位：它解决了一个什么痛点？</h2>
+<h2 id="一项目定位它解决了一个什么痛点">一、项目定位：它解决了一个什么痛点？</h2>
 <p>DSH（DeepSeek Harness）的 Skill 生态正在快速扩张，但官方 `dsh plugin ad&hellip;</p>
 ]]></description>
       <category>Technology</category>
       <category>AI</category>
-    </item>
-    <item>
-      <title>Git标准工作流程</title>
-      <link>https://xiaxi626.github.io/post/gitbiao-zhun-gong-zuo-liu-cheng/</link>
-      <guid isPermaLink="true">https://xiaxi626.github.io/post/gitbiao-zhun-gong-zuo-liu-cheng/</guid>
-      <pubDate>Sat, 15 Aug 2026 18:42:38 +0800</pubDate>
-      <description><![CDATA[<p>梳理一下标准流程：</p>
-<hr />
-<h2 id="heading">一、正常的工作流程（避免冲突）</h2>
-<h3 id="1-">1. 初次获取仓库（只需一次）</h3>
-<pre><code class="language-bash">git clone &lt;仓库地址&gt;
-cd &lt;仓库目录&gt;
-</code></pre>
-<p>之后就不需要再 clone 了，直接进入已有的本地仓库目录工作。</p>
-<h3 id="2-">2. 每次开始工作前，先同步远程最新代码</h3>
-<pre><code class="language-bash">git pull --rebase origi...
-</code></pre>
-]]></description>
-      <category>Git</category>
     </item>
   </channel>
 </rss>

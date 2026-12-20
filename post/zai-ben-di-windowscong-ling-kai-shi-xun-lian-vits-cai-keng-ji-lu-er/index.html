@@ -4,7 +4,7 @@
     <meta charset="utf-8">
 <meta name="X-UA-Compatible" content="IE=edge">
 <meta name="author" content="飞爱碧玉">
-<meta name="generator" content="Gridea Pro 0.0.0-dev">
+<meta name="generator" content="Gridea Pro 1.4.0">
 <title>vigourpine</title>
 
 
@@ -48,19 +48,19 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.10.0/katex.min.css">
 <meta name="description" content="前期准备 准备过程 Visit our demo for audio samples. We also provide the [pretrained models](https://drive.google.com/drive/folders/1ksarh-cJf3F5&amp;hellip;">
 <link rel="canonical" href="https://xiaxi626.github.io/post/zai-ben-di-windowscong-ling-kai-shi-xun-lian-vits-cai-keng-ji-lu-er/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"在本地（Windows）从零开始训练VITS踩坑记录（二）","url":"https://xiaxi626.github.io/post/zai-ben-di-windowscong-ling-kai-shi-xun-lian-vits-cai-keng-ji-lu-er/","description":"前期准备 准备过程 Visit our demo for audio samples. We also provide the [pretrained models](https://drive.google.com/drive/folders/1ksarh-cJf3F5\u0026hellip;","image":"/post-images/zai-ben-di-windowscong-ling-kai-shi-xun-lian-vits-cai-keng-ji-lu-er.png","datePublished":"2023-03-08T12:11:00+08:00","dateModified":"2026-05-15T22:34:46+08:00","author":{"@type":"Person","name":"vigourpine"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/media/images/avatar.jpg"},"name":"vigourpine"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"在本地（Windows）从零开始训练VITS踩坑记录（二）","url":"https://xiaxi626.github.io/post/zai-ben-di-windowscong-ling-kai-shi-xun-lian-vits-cai-keng-ji-lu-er/","description":"前期准备 准备过程 Visit our demo for audio samples. We also provide the [pretrained models](https://drive.google.com/drive/folders/1ksarh-cJf3F5\u0026hellip;","image":"https://xiaxi626.github.io/post-images/zai-ben-di-windowscong-ling-kai-shi-xun-lian-vits-cai-keng-ji-lu-er.png","datePublished":"2023-03-08T12:11:00+08:00","dateModified":"2026-05-15T22:34:46+08:00","author":{"@type":"Person","name":"飞爱碧玉","url":"https://xiaxi626.github.io/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://xiaxi626.github.io/media/images/avatar.jpg"},"name":"vigourpine"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://xiaxi626.github.io","name":"vigourpine","position":1},{"@type":"ListItem","item":"https://xiaxi626.github.io/post/zai-ben-di-windowscong-ling-kai-shi-xun-lian-vits-cai-keng-ji-lu-er/","name":"在本地（Windows）从零开始训练VITS踩坑记录（二）","position":2}]}</script>
 <meta property="og:title" content="在本地（Windows）从零开始训练VITS踩坑记录（二）">
 <meta property="og:description" content="前期准备 准备过程 Visit our demo for audio samples. We also provide the [pretrained models](https://drive.google.com/drive/folders/1ksarh-cJf3F5&amp;hellip;">
 <meta property="og:url" content="https://xiaxi626.github.io/post/zai-ben-di-windowscong-ling-kai-shi-xun-lian-vits-cai-keng-ji-lu-er/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="vigourpine">
-<meta property="og:image" content="/post-images/zai-ben-di-windowscong-ling-kai-shi-xun-lian-vits-cai-keng-ji-lu-er.png">
+<meta property="og:image" content="https://xiaxi626.github.io/post-images/zai-ben-di-windowscong-ling-kai-shi-xun-lian-vits-cai-keng-ji-lu-er.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://xiaxi626.github.io/post/zai-ben-di-windowscong-ling-kai-shi-xun-lian-vits-cai-keng-ji-lu-er/">
 <meta name="twitter:title" content="在本地（Windows）从零开始训练VITS踩坑记录（二）">
 <meta name="twitter:description" content="前期准备 准备过程 Visit our demo for audio samples. We also provide the [pretrained models](https://drive.google.com/drive/folders/1ksarh-cJf3F5&amp;hellip;">
-<meta name="twitter:image" content="/post-images/zai-ben-di-windowscong-ling-kai-shi-xun-lian-vits-cai-keng-ji-lu-er.png">
+<meta name="twitter:image" content="https://xiaxi626.github.io/post-images/zai-ben-di-windowscong-ling-kai-shi-xun-lian-vits-cai-keng-ji-lu-er.png">
 </head>
 <body>
     <div id="stage" class="container">
@@ -198,8 +198,8 @@
     </p>
     
     
-    <div class="post-content" v-pre><h1 id="heading">前期准备</h1>
-<h2 id="heading-1">准备过程</h2>
+    <div class="post-content" v-pre><h1 id="前期准备">前期准备</h1>
+<h2 id="准备过程">准备过程</h2>
 <blockquote>
 <p>Visit our <a href="https://jaywalnut310.github.io/vits-demo/index.html">demo</a> for audio samples.<br />
 We also provide the <a href="https://drive.google.com/drive/folders/1ksarh-cJf3F5eKJjLVWY0X1j1qsQqiS2?usp=sharing">pretrained models</a>.<br />
@@ -256,7 +256,7 @@ python setup.py build_ext --inplace
 # python preprocess.py --text_index 2 --filelists filelists/vctk_audio_sid_text_train_filelist.txt filelists/vctk_audio_sid_text_val_filelist.txt filelists/vctk_audio_sid_text_test_filelist.txt
 </code></pre>
 <p>翻回头我们看看数据集</p>
-<h3 id="ljspeech">LJspeech数据集</h3>
+<h3 id="ljspeech数据集">LJspeech数据集</h3>
 <p><strong>描述</strong>：<br />
 这是一个公共领域的语音数据集，由13,100个简短的音频剪辑组成，这些音频剪辑是单个说话者阅读7本非小说类书籍中的段落。为每个剪辑提供转录。短片的长度从1秒到10秒不等，总长度约为24小时。</p>
 <p>这些文本出版于1884年至1964年，属于公有领域。该音频于2016-17年由LibriVox项目录制，也属于公有领域。</p>
@@ -271,7 +271,7 @@ LJspeech数据集 1.1版<br />
 数据集：<a href="http://data.keithito.com/data/speech/LJSpeech-1.1.tar.bz2">http://data.keithito.com/data/speech/LJSpeech-1.1.tar.bz2</a> （用迅雷下载很快）<br />
 百度网盘地址：链接：<a href="https://pan.baidu.com/s/197LRZLNBb5gyREpYsMpkCg">https://pan.baidu.com/s/197LRZLNBb5gyREpYsMpkCg</a> 提取码：7o1a</p>
 <p>现在我没下载官方提供的预训练模型，</p>
-<h3 id="vctk">VCTK数据集</h3>
+<h3 id="vctk数据集">VCTK数据集</h3>
 <p><strong>描述</strong>：<br />
 CSTR VCTK语料库包括110名英语使用者使用不同口音发出的语音数据。每个演讲者朗读大约400个句子，这些句子选自一份报纸、rainbow文章和一段用于语音重音档案的启发段落。<br />
 文本是根据贪婪算法选择的，贪婪算法可以增加上下文和语音覆盖率。<br />
@@ -283,15 +283,15 @@ CSTR VCTK语料库包括110名英语使用者使用不同口音发出的语音�
 <a href="https://blog.csdn.net/weixin_45647721/article/details/125546132">关于VCTK数据集</a><br />
 <a href="https://datasets.activeloop.ai/docs/ml/datasets/vctk-dataset/">-MNIST dataset</a><br />
 <a href="https://tensorflow.google.cn/datasets/catalog/vctk">vctk</a></p>
-<h2 id="heading-2">训练示例</h2>
+<h2 id="训练示例">训练示例</h2>
 <pre><code class="language-bash"># LJ Speech
 python train.py -c configs/ljs_base.json -m ljs_base
 
 # VCTK
 python train_ms.py -c configs/vctk_base.json -m vctk_base
 </code></pre>
-<h1 id="heading-3">训练测试</h1>
-<h2 id="-ljspeech--vctk-">用 LJspeech 和 VCTK 数据集测试</h2>
+<h1 id="训练测试">训练测试</h1>
+<h2 id="用-ljspeech-和-vctk-数据集测试">用 LJspeech 和 VCTK 数据集测试</h2>
 <p>已下载 LJspeech 数据集并创建指向数据集文件夹的链接，没有下载预训练模型，直接运行</p>
 <pre><code class="language-bash"># LJ Speech
 python train.py -c configs/ljs_base.json -m ljs_base
@@ -537,7 +537,7 @@ error: Unable to find vcvarsall.bat
 </table>
 <blockquote>
 <p>上表摘自<a href="https://blog.csdn.net/wengduke/article/details/85331706">Cython出现错误：Unable to find vcvarsall.bat</a><br />
-<a href="https://blog.csdn.net/Draymond_666/article/details/85091235">无需安装VS，一行命令解决&quot;Unable to find vcvarsall.bat&quot;</a>提供了另一种解决方法</p>
+<a href="https://blog.csdn.net/Draymond_666/article/details/85091235">无需安装VS，一行命令解决“Unable to find vcvarsall.bat”</a>提供了另一种解决方法</p>
 </blockquote>
 <p>运行环境</p>
 <ul>
@@ -611,7 +611,7 @@ RuntimeError: espeak not installed on your system
 <strong>解决方法</strong>：<br />
 <a href="https://www.bilibili.com/read/cv19743844">RuntimeError: espeak not installed on your system【已解决】</a><br />
 <a href="https://github.com/bootphon/phonemizer/issues/44"> RuntimeError: espeak not installed on your system #44 </a></p>
-<h1 id="heading-4">未完待续</h1>
+<h1 id="未完待续">未完待续</h1>
 <p><a href="https://kgithub.com/jaywalnut310/vits">jaywalnut310/vits</a>坑就踩到这里，安装的依赖库严重影响Whisper正常使用。以后用Linux再试。<br />
 与<a href="https://kgithub.com/jaywalnut310/vits">jaywalnut310/vits</a>相关的「端到端语音合成模型VITS，日语数据训练」<a href="https://gitee.com/ikaros-521/vits-japanese">Ikaros/vits-japanese</a></p>
 <p><strong>下一篇开始学习</strong><br />
@@ -818,6 +818,6 @@ RuntimeError: espeak not installed on your system
       document.body.appendChild(s);
     })();
     </script>
-<script>console.log("\n%c ✦ Gridea Pro v0.0.0-dev %c · Theme: gridea-pro-theme-typography v1.2.3 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: gridea-pro-theme-typography v1.2.3 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

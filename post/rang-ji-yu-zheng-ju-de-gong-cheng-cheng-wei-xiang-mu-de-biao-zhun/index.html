@@ -4,7 +4,7 @@
     <meta charset="utf-8">
 <meta name="X-UA-Compatible" content="IE=edge">
 <meta name="author" content="飞爱碧玉">
-<meta name="generator" content="Gridea Pro 0.0.0-dev">
+<meta name="generator" content="Gridea Pro 1.4.0">
 <title>vigourpine</title>
 
 
@@ -48,19 +48,19 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.10.0/katex.min.css">
 <meta name="description" content="Make evidence-based engineering the standard for projects. 本文讨论的不是如何写代码，而是如何下判断。它来自一次完整工程实践，剥离了具体项目的提交号、文件名和数字，只留下原则、决策逻辑、验证步骤和真实踩过的坑。请先记住它的定位：这是默认工作法，不是审批关卡。它的唯一目的，是让“我认为”尽快变成“实测显示”，而不是增加流程负担。&amp;hellip;">
 <link rel="canonical" href="https://xiaxi626.github.io/post/rang-ji-yu-zheng-ju-de-gong-cheng-cheng-wei-xiang-mu-de-biao-zhun/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"让基于证据的工程成为项目的标准","url":"https://xiaxi626.github.io/post/rang-ji-yu-zheng-ju-de-gong-cheng-cheng-wei-xiang-mu-de-biao-zhun/","description":"Make evidence-based engineering the standard for projects. 本文讨论的不是如何写代码，而是如何下判断。它来自一次完整工程实践，剥离了具体项目的提交号、文件名和数字，只留下原则、决策逻辑、验证步骤和真实踩过的坑。请先记住它的定位：这是默认工作法，不是审批关卡。它的唯一目的，是让“我认为”尽快变成“实测显示”，而不是增加流程负担。\u0026hellip;","datePublished":"2026-09-08T07:14:41+08:00","dateModified":"2026-09-07T23:39:50+08:00","author":{"@type":"Person","name":"vigourpine"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/media/images/avatar.jpg"},"name":"vigourpine"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"让基于证据的工程成为项目的标准","url":"https://xiaxi626.github.io/post/rang-ji-yu-zheng-ju-de-gong-cheng-cheng-wei-xiang-mu-de-biao-zhun/","description":"Make evidence-based engineering the standard for projects. 本文讨论的不是如何写代码，而是如何下判断。它来自一次完整工程实践，剥离了具体项目的提交号、文件名和数字，只留下原则、决策逻辑、验证步骤和真实踩过的坑。请先记住它的定位：这是默认工作法，不是审批关卡。它的唯一目的，是让“我认为”尽快变成“实测显示”，而不是增加流程负担。\u0026hellip;","datePublished":"2026-09-08T07:14:41+08:00","dateModified":"2026-09-07T23:39:50+08:00","author":{"@type":"Person","name":"飞爱碧玉","url":"https://xiaxi626.github.io/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://xiaxi626.github.io/media/images/avatar.jpg"},"name":"vigourpine"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://xiaxi626.github.io","name":"vigourpine","position":1},{"@type":"ListItem","item":"https://xiaxi626.github.io/post/rang-ji-yu-zheng-ju-de-gong-cheng-cheng-wei-xiang-mu-de-biao-zhun/","name":"让基于证据的工程成为项目的标准","position":2}]}</script>
 <meta property="og:title" content="让基于证据的工程成为项目的标准">
 <meta property="og:description" content="Make evidence-based engineering the standard for projects. 本文讨论的不是如何写代码，而是如何下判断。它来自一次完整工程实践，剥离了具体项目的提交号、文件名和数字，只留下原则、决策逻辑、验证步骤和真实踩过的坑。请先记住它的定位：这是默认工作法，不是审批关卡。它的唯一目的，是让“我认为”尽快变成“实测显示”，而不是增加流程负担。&amp;hellip;">
 <meta property="og:url" content="https://xiaxi626.github.io/post/rang-ji-yu-zheng-ju-de-gong-cheng-cheng-wei-xiang-mu-de-biao-zhun/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="vigourpine">
-<meta property="og:image" content="/media/images/avatar.jpg">
+<meta property="og:image" content="https://xiaxi626.github.io/media/images/avatar.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://xiaxi626.github.io/post/rang-ji-yu-zheng-ju-de-gong-cheng-cheng-wei-xiang-mu-de-biao-zhun/">
 <meta name="twitter:title" content="让基于证据的工程成为项目的标准">
 <meta name="twitter:description" content="Make evidence-based engineering the standard for projects. 本文讨论的不是如何写代码，而是如何下判断。它来自一次完整工程实践，剥离了具体项目的提交号、文件名和数字，只留下原则、决策逻辑、验证步骤和真实踩过的坑。请先记住它的定位：这是默认工作法，不是审批关卡。它的唯一目的，是让“我认为”尽快变成“实测显示”，而不是增加流程负担。&amp;hellip;">
-<meta name="twitter:image" content="/media/images/avatar.jpg">
+<meta name="twitter:image" content="https://xiaxi626.github.io/media/images/avatar.jpg">
 </head>
 <body>
     <div id="stage" class="container">
@@ -200,7 +200,7 @@
     
     <div class="post-content" v-pre><p><strong>Make evidence-based engineering the standard for projects.</strong></p>
 <p>本文讨论的不是如何写代码，而是如何下判断。它来自一次完整工程实践，剥离了具体项目的提交号、文件名和数字，只留下原则、决策逻辑、验证步骤和真实踩过的坑。请先记住它的定位：这是默认工作法，不是审批关卡。它的唯一目的，是让“我认为”尽快变成“实测显示”，而不是增加流程负担。</p>
-<h2 id="heading">最贵的错误，是自信地错了</h2>
+<h2 id="最贵的错误是自信地错了">最贵的错误，是自信地错了</h2>
 <p>在 AI 帮你写代码已成常态的今天，真正让人付出代价的失败，往往不是「不会写」，而是下面这些：</p>
 <ul>
 <li>用「我逐条核对过了」来代替真正跑一遍；</li>
@@ -211,8 +211,8 @@
 </ul>
 <p>它们有一个共同点：<strong>代价高昂，却本可避免</strong>。更要命的是，这类错误往往集中在你<strong>最自信</strong>的地方——因为你从不会去复查那些你觉得「理所当然没问题」的结论。</p>
 <p>这套方法论想做的，就是把「下判断」这件事本身约束住。它把一次次教训固化成<strong>可执行的清单 + 判断的尺子 + 反模式对照表</strong>，并且用「规则分档」来防止它自己退化成新的教条。</p>
-<h2 id="heading-1">这套方法从哪来：起点不是生成，是核查</h2>
-<h3 id="heading-2">一份可靠的方案，开头就该交代它的来历</h3>
+<h2 id="这套方法从哪来起点不是生成是核查">这套方法从哪来：起点不是生成，是核查</h2>
+<h3 id="一份可靠的方案开头就该交代它的来历">一份可靠的方案，开头就该交代它的来历</h3>
 <p>一份真正靠谱的优化方案，通常在开头就声明自己是怎么来的，形如这样一句话：</p>
 <blockquote>
 <p>基于对某外部评估文档的核查，过滤掉不准确的假设（例如断言「缺少某份本应存在的文档」，而它其实已存在）和过早扩张的建议（例如超出当前阶段范围的平台/功能扩展），聚焦于真实存在的健壮性问题、体验改进和覆盖缺口。</p>
@@ -226,7 +226,7 @@
 </ol>
 <p>这里有个容易被忽略的要求：这条推导链应当是<strong>物理可核对</strong>的。源文档、核查产物（也就是方案）、以及由方案沉淀出的方法论，最好同处一地。方案里的每个任务，都应该能回溯到源文档的某条建议，以及核实那条建议时你究竟读了哪些材料。</p>
 <p>方案的自我约束也应该来自核实，而不是凭空设定。举个例子：当方案在开头写明了技术栈，并立下「不新增运行时依赖、不破坏既有安装/集成流程」这类硬约束之后，<strong>这些约束会贯穿全部任务</strong>，并在评审中成为否决某些建议的直接依据——比如据此否决「把某个自研解析器替换为第三方库」。</p>
-<h3 id="heading-3">三步过滤：把不该做的挡在门外</h3>
+<h3 id="三步过滤把不该做的挡在门外">三步过滤：把不该做的挡在门外</h3>
 <p>核实阶段被过滤掉的内容，通常落入三类。下面用通用示例说明：</p>
 <table>
 <thead>
@@ -261,7 +261,7 @@
 <li><strong>既有验证文档是否存在</strong>，会决定新任务的<strong>验收形式</strong>（例如「实施后配套产出一份验证记录」）；</li>
 <li><strong>构建/测试脚本的组织方式</strong>，会成为<strong>改动面评估的关键约束</strong>。比如「测试脚本是一份硬编码的全量列表，新增测试文件必须登记，而往已登记文件里加用例则不必」——这一条会显著改变两个看似等价方案的代价。</li>
 </ul>
-<h3 id="heading-4">同一把尺子，也要拿来量方案自己</h3>
+<h3 id="同一把尺子也要拿来量方案自己">同一把尺子，也要拿来量方案自己</h3>
 <p>这是整套流程里最关键的一步。方案定稿之后，评审并没有停止，而是把前面那套核查纪律<strong>反过来用在方案本身</strong>。一份初看合理的任务清单，逐任务核查之后，条目的最终去向往往分布在以下几种：</p>
 <table>
 <thead>
@@ -301,10 +301,10 @@
 </table>
 <p>这笔账本身就说明了很多问题：一份看起来合理的计划，逐任务核查后往往有<strong>相当比例</strong>需要修正——被移除、被收敛、被打补丁，甚至会新增评审中才发现的任务；而「原样未被触动」的条目，可能只占一半左右。</p>
 <p>这个数字（无论具体是多少）正是整套方法论的核心论据：<strong>核查不是对方案作者的不信任，而是方案应有的最后一道工序。</strong></p>
-<h3 id="heading-5">扩大观测面，问题自己会冒出来</h3>
+<h3 id="扩大观测面问题自己会冒出来">扩大观测面，问题自己会冒出来</h3>
 <p>「扩大观测面」这件事本身，会立刻暴露此前不可见的问题。一个典型的链条是这样的：某个任务把 CI 从单一平台扩展到多平台矩阵，并补上了跨平台集成测试；<strong>紧接着的下一个提交</strong>，往往就是修复一个<strong>只在新平台 + 特定运行时版本上</strong>才会出现的断言失败。</p>
 <p>这样的失败，在旧的观测面下<strong>完全不可见</strong>。这不是谁写错了，而是<strong>观测面不够</strong>。所以，扩大观测面本身就是一项有回报的投资——它把「潜伏的平台差异」提前变成「可见的红灯」。</p>
-<h2 id="heading-6">先给规则分档：别让方法论自己变成教条</h2>
+<h2 id="先给规则分档别让方法论自己变成教条">先给规则分档：别让方法论自己变成教条</h2>
 <p>在展开具体原则之前，必须先说清楚一件事：本文里所有规则都分三档，执行强度并不相同。</p>
 <ul>
 <li><code>[护栏]</code>：不做就会导致数据损坏、错误结论或不可逆后果——<strong>默认强制</strong>。</li>
@@ -330,8 +330,8 @@
 <li>你正在为<strong>没观测到的问题</strong>做预防性大动作 → 回到 YAGNI，先问这个问题是否真实存在。</li>
 <li>规则的<strong>满足本身变成了目标</strong>、而你已说不清它服务于什么 → 停下来，回到目的。</li>
 </ol>
-<h2 id="heading-7">第一层·事实：怎么知道一件事是真的</h2>
-<h3 id="heading-8">能跑的，就必须跑</h3>
+<h2 id="第一层事实怎么知道一件事是真的">第一层·事实：怎么知道一件事是真的</h2>
+<h3 id="能跑的就必须跑">能跑的，就必须跑</h3>
 <p><strong>这条是护栏。</strong> 任何关于代码行为的断言，只要能跑，就必须跑一遍。「零回归」「经核验」「应该不会有问题」这类表述，在写进文档之前，必须升级成<strong>带计数的实测结论</strong>。</p>
 <p>为什么这么较真？因为推断的错误率从来不为零，而且<strong>错误往往集中在自信的地方</strong>；因为实测的成本，通常远低于推断出错之后的返工成本；更因为——实测结果可以写进文档成为<strong>证据</strong>，而推断只能写进文档成为<strong>主张</strong>。</p>
 <p>「推断会说」和「实测显示」之间的落差，往往大得惊人：</p>
@@ -379,7 +379,7 @@
 <li><strong>把改变项逐条归类</strong>为「本次意图内的修复」或「意外变更」。意外变更必须处理，或者显式记录为残留并说明不做的理由；</li>
 <li>把计数写回文档，替换掉那些形容词。</li>
 </ol>
-<h3 id="heading-9">用真代码验证，别拿你的抄本比你的推断</h3>
+<h3 id="用真代码验证别拿你的抄本比你的推断">用真代码验证，别拿你的抄本比你的推断</h3>
 <p>验证一个函数的行为时，要<strong>import 真实实现</strong>，不要在探针脚本里把它的逻辑复制一遍。验证一份文档里的代码时，要<strong>从文档里逐字抽取</strong>，不要照着手抄。</p>
 <p>道理很简单：复制出来的那个「等价实现」，会在你最需要它的时候变得不等价——而你根本察觉不到，因为你比较的，是你自己的抄本和你自己的推断。</p>
 <p>几个具体的做法：</p>
@@ -395,7 +395,7 @@
 <li>文档改完之后重跑一次抽取——文档和代码会各自漂移，只有重跑能证明它们仍然一致；</li>
 <li>需要理解跨模块行为时，把<strong>调用链上的每一个环节</strong>都读一遍（某个标志「有多严重」，往往只有读到它在下游被怎样消费，才能确定）。</li>
 </ol>
-<h3 id="heading-10">先问「问题真的存在吗」，再问「该怎么修」</h3>
+<h3 id="先问问题真的存在吗再问该怎么修">先问「问题真的存在吗」，再问「该怎么修」</h3>
 <p>评审一个任务时，先问「这个问题真的存在吗、有人观测到过吗」，再问「该怎么修」。<strong>这个顺序不能颠倒。</strong></p>
 <p>因为一旦开始讨论实现方案，你的注意力就会转移到「怎么做」上，从而不知不觉默认了「该做」。把「存在性」这个问题单独拎出来，是唯一能阻止这个滑坡的办法。</p>
 <p>实践中有一句<strong>固定的三问</strong>，专门用来把事实、价值判断、实施方案强行分开：</p>
@@ -415,8 +415,8 @@
 <li>审美性收益不是不能做，但必须与改动面成比例——用「一次提交触达多少文件」来量化代价；</li>
 <li><strong>核查可能反转结论</strong>：有的原实现，比它要修的那个问题还危险。这种情况必须记录下来，否则下一个人会重新提出同一个方案。</li>
 </ol>
-<h2 id="heading-11">第二层·判断：怎么决定做不做</h2>
-<h3 id="heading-12">「只要几行」是最危险的论证</h3>
+<h2 id="第二层判断怎么决定做不做">第二层·判断：怎么决定做不做</h2>
+<h3 id="只要几行是最危险的论证">「只要几行」是最危险的论证</h3>
 <p>一个缺陷该不该修，取决于<strong>修好它是否改变用户可见的结果</strong>，而不是取决于修它有多便宜。</p>
 <p>「只要几行」之所以危险，是因为它把成本当成了理由。便宜的事情如果不产生收益，做了也只是白白增加改动面和验证负担。</p>
 <p>看一个<strong>便宜但决定不修</strong>的例子：某处正文污染缺陷，修法已知、只需几行，但<strong>决定不修</strong>，决定性理由是严重性——</p>
@@ -434,7 +434,7 @@
 <li>判断「用户可见」时，要追到<strong>数据的生命周期</strong>：被改的文件，是用户资产，还是一次性托管产物？后者会自愈；</li>
 <li>决定不做时，<strong>必须写下重新立项条件</strong>。</li>
 </ol>
-<h3 id="heading-13">大改之前，先写个探针止损</h3>
+<h3 id="大改之前先写个探针止损">大改之前，先写个探针止损</h3>
 <p>实施一个较大改动之前，先写一个最省事的版本跑一遍。它的作用不是交付，而是<strong>暴露你没想到的失败模式</strong>。</p>
 <p>举个真实的收敛过程：某次要收敛一处文本改写逻辑。</p>
 <ul>
@@ -451,7 +451,7 @@
 <li>用「这次改动触达几个文件 / 几条调用链」来量化风险面；</li>
 <li>共享的基础设施（被多条链路使用的解析器、工具函数），<strong>默认不动</strong>。</li>
 </ol>
-<h3 id="heading-14">别给走不到的路径写测试</h3>
+<h3 id="别给走不到的路径写测试">别给走不到的路径写测试</h3>
 <p>可达性判定的依据，必须是<strong>可追踪的代码不变量</strong>，而不是「至今没触发过」。</p>
 <p>给不可达的路径写测试，等于把投机行为固化成规格。将来有人读到这条测试，会以为这个输入是个合法场景。</p>
 <p>一个<strong>确实不可达</strong>的例子：判断某注入路径是否可达时，结论是<strong>不可达</strong>，但理由必须精确——目标函数只在某个分支被调用，传入的值恒为上游某个「净化函数」的输出，而该净化函数会把非白名单字符整体替换掉，<strong>输出的字符集不可能含目标字符</strong>。因此<strong>不为它写测试</strong>，并写明「若将来净化函数被放宽，应在其<strong>所在模块</strong>补不变量测试」。同时还砍掉了另外两类没有信息量的用例：与其他用例重复覆盖的情形，以及任何「修正验收」式的断言（那是<strong>修复</strong>的验收标准，写进特征测试会立刻变红）。</p>
@@ -464,8 +464,8 @@
 <li>一个入口标志可能由多种输入形态产生（解析后的值 vs 原始文本），<strong>逐一核实每一种</strong>；</li>
 <li>不变量被放宽时，测试应该加在<strong>不变量所在的模块</strong>，而不是加在下游消费者那里。</li>
 </ol>
-<h2 id="heading-15">第三层·自我校正：错了怎么办</h2>
-<h3 id="heading-16">自己提的方案，要更狠地怀疑</h3>
+<h2 id="第三层自我校正错了怎么办">第三层·自我校正：错了怎么办</h2>
+<h3 id="自己提的方案要更狠地怀疑">自己提的方案，要更狠地怀疑</h3>
 <p>当一项工作是你自己提议的，你的论证义务更重，而不是更轻。</p>
 <p>比如，在完成一处收敛后，你主动提出一个开放项（例如「给某个此前零覆盖的函数补一组特征测试」）。合理的回应不是马上动手写测试，而是要求先论证：</p>
 <blockquote>
@@ -483,7 +483,7 @@
 <li>主动列出<strong>砍掉了什么</strong>——裁剪记录比范围声明更能证明你想清楚了；</li>
 <li>纯增量任务（只加测试、只加文档）的验收标准，要与修复任务<strong>不同</strong>，不要机械套用红/绿两阶段。</li>
 </ol>
-<h3 id="heading-17">被实测推翻时，先告诉依赖你的人</h3>
+<h3 id="被实测推翻时先告诉依赖你的人">被实测推翻时，先告诉依赖你的人</h3>
 <p>当证据推翻了你先前给出的判断，你的<strong>第一动作是告知那些依赖该判断做决定的人</strong>，第二动作才是修正。</p>
 <p>以一处「不可达」判定被实测推翻为例，正确的动作顺序是：</p>
 <ol>
@@ -500,7 +500,7 @@
 <li>一个<strong>由错误理由支撑的正确结论</strong>也是问题——理由错了，下次场景一变，结论就会跟着错；</li>
 <li>错误如果已经写进长期记忆 / 文档 / 注释，<strong>必须一并检索并更正</strong>，否则它会继续误导。</li>
 </ol>
-<h3 id="heading-18">让文档编辑「可以失败」：计数式自校验</h3>
+<h3 id="让文档编辑可以失败计数式自校验">让文档编辑「可以失败」：计数式自校验</h3>
 <p>批量编辑文档时，写脚本来执行，并在<strong>写盘之前</strong>跑一组计数断言。一旦失败就退出，原文件毫发无损。</p>
 <p>比如对方案文档做多轮批量替换，每一轮的脚本里都含着数十项断言：</p>
 <ul>
@@ -556,8 +556,8 @@
 <li>行级差分用版本控制工具，别用自己写的算法；</li>
 <li>临时脚本用完即删，结束时确认版本控制状态干净。</li>
 </ol>
-<h2 id="heading-19">第四层·闭环：让每个决定都有下落</h2>
-<h3 id="heading-20">「可选延伸」不是终态</h3>
+<h2 id="第四层闭环让每个决定都有下落">第四层·闭环：让每个决定都有下落</h2>
+<h3 id="可选延伸不是终态">「可选延伸」不是终态</h3>
 <p>讨论产生的每一个选项，最终都必须变成「做」或「不做」并写进文档。<strong>「可选延伸（需另行决定）」不是一个终态。</strong></p>
 <p>当某缺陷的处理方式经决策者拍板之后，方案里应该做这样几处编辑：</p>
 <ul>
@@ -578,7 +578,7 @@
 <li>多处提及同一结论时<strong>全部同步</strong>，否则文档内部自相矛盾；</li>
 <li>每轮结束给出一句明确的<strong>可实施判断</strong>，不要让状态停在「讨论过了」。</li>
 </ol>
-<h3 id="heading-21">「不做」也要登记在案</h3>
+<h3 id="不做也要登记在案">「不做」也要登记在案</h3>
 <p>被否决的方案不要删除，而是放进「不做的事项」表，并附上理由。</p>
 <p>道理很实在：一个被否决的方案，如果没有留下理由，那么下一个人（或者下一次会话里的你自己）会重新提出它，然后重新走一遍否决流程。</p>
 <p>一张「不做的事项」表，通常汇集了来自几个源头的条目：</p>
@@ -596,7 +596,7 @@
 <li>如果否决是基于当前认知，注明失效条件；</li>
 <li>这张表的长度，是评审质量的一个指标——<strong>一份只增不减的方案，说明没人真的在质疑它</strong>。</li>
 </ol>
-<h3 id="heading-22">钉住缺陷的测试，必须自己说清楚</h3>
+<h3 id="钉住缺陷的测试必须自己说清楚">钉住缺陷的测试，必须自己说清楚</h3>
 <p>特征测试里，凡是锁定<strong>已知缺陷行为</strong>的用例，测试名必须以 <code>KNOWN DEFECT (编号):</code> 开头，并在测试体内注明「本条钉住的是当前缺陷行为、不是期望行为，将来修复时应<strong>反转</strong>断言，而非删除」。</p>
 <p>因为一条常绿的测试，会被后来者读成对该行为的设计背书。不标注，就等于把「我们决定暂时不修」悄悄变成了「这是正确行为」。</p>
 <p>具体来说，一组特征测试里若有钉住已知缺陷的用例，它的命名与注释应做到：</p>
@@ -610,8 +610,8 @@
 <li>注释里要写清<strong>修复时该怎么做</strong>（反转断言），而不只是「这是 bug」；</li>
 <li>纯测试任务的验收标准是：所有用例首跑即全绿；<strong>若首跑出现红，说明期望值抄错了，应回到实测输出核对，而不是改源码让它变绿</strong>。</li>
 </ol>
-<h2 id="heading-23">第五层·工程纪律：把约束变成可执行的检查</h2>
-<h3 id="heading-24">说好的边界，每一轮都要验</h3>
+<h2 id="第五层工程纪律把约束变成可执行的检查">第五层·工程纪律：把约束变成可执行的检查</h2>
+<h3 id="说好的边界每一轮都要验">说好的边界，每一轮都要验</h3>
 <p>当你和别人约定「先别动当前项目」时，全程就只改约定范围内的文件；而且<strong>每一轮操作结束，都要验证边界没有被突破</strong>。</p>
 <p>比如，整个评审阶段（可能跨多轮会话）要做到项目源码<strong>零修改</strong>：</p>
 <ul>
@@ -626,7 +626,7 @@
 <li>每轮结束跑一次，而不是最后才跑一次；</li>
 <li>临时文件用统一前缀，便于一键计数与清理。</li>
 </ol>
-<h3 id="heading-25">提交按逻辑拆，不按行数拆</h3>
+<h3 id="提交按逻辑拆不按行数拆">提交按逻辑拆，不按行数拆</h3>
 <p>提交要按<strong>逻辑原子性</strong>来拆分，而不是按文件数或代码行数。判据是：把这个提交单独 checkout 出来时，代码库是否处于一个<strong>说得通的状态</strong>。</p>
 <table>
 <thead>
@@ -686,7 +686,7 @@
 <li>类型选择看主要意图：主体是新功能就选 <code>feat</code>，顺带修的 bug 在 body 里说明；</li>
 <li>「顺带能做」不等于「应该顺带做」；每一个顺带项，都要单独过一遍前面的「问题存在性」和「严重性 &gt; 成本」。</li>
 </ol>
-<h3 id="heading-26">工具报错，先分清是「我用错了」还是「它不靠谱」</h3>
+<h3 id="工具报错先分清是我用错了还是它不靠谱">工具报错，先分清是「我用错了」还是「它不靠谱」</h3>
 <p>工具报错时，先判断是「我的用法错了」，还是「这个工具在这个环境里不可靠」，然后<strong>切换工具</strong>，而不是反复重试。</p>
 <p>下面这些坑，以 Windows + PowerShell 5.1 为例，但很有普遍性：</p>
 <table>
@@ -742,7 +742,7 @@
 <li>需要解析工具输出时，让工具<strong>写文件</strong>，而不是走管道；</li>
 <li>把踩到的坑记进长期记忆——这类条目会在后续会话里，多次替你省下重复排查。</li>
 </ol>
-<h2 id="heading-27">落到手上：四张操作清单</h2>
+<h2 id="落到手上四张操作清单">落到手上：四张操作清单</h2>
 <p>前面讲的都是「为什么」。这一节把它们压成「怎么做」，可以直接照着走。</p>
 <p><strong>① 评审一个候选任务时，按顺序回答这六问：</strong></p>
 <ol>
@@ -782,7 +782,7 @@
 <li>Conventional Commits + scope；body 写变更 / 影响范围 / <strong>实测验证结果</strong>；</li>
 <li>等待明确指示再提交；默认不推送。</li>
 </ol>
-<h2 id="heading-28">这些坑，我们真的踩过：反模式对照表</h2>
+<h2 id="这些坑我们真的踩过反模式对照表">这些坑，我们真的踩过：反模式对照表</h2>
 <p>下面每一条，都是实际发生过、或被明确避开的。左看反模式，中看它长什么样，右看它会带来什么后果：</p>
 <table>
 <thead>
@@ -860,7 +860,7 @@
 </tr>
 </tbody>
 </table>
-<h2 id="-a">附录 A：一个项目该留下哪些账目</h2>
+<h2 id="附录-a一个项目该留下哪些账目">附录 A：一个项目该留下哪些账目</h2>
 <p>方法论落地之后，建议为每个项目维护一份「最终账目」，用可核对的事实替代形容词。它通常包含三张表：</p>
 <p><strong>① 方案文档演进</strong>：记录每轮编辑后的规模与编辑处数，以及一致性保证。</p>
 <table>
@@ -897,7 +897,7 @@
 <blockquote>
 <p>说明：本附录在通用版中<strong>不填具体数字与提交号</strong>——它们属于单个项目的一次性事实，应记录在该项目自己的方案文档里，并可回溯核对。</p>
 </blockquote>
-<h2 id="-b">附录 B：如果只记得一句话</h2>
+<h2 id="附录-b如果只记得一句话">附录 B：如果只记得一句话</h2>
 <blockquote>
 <p><strong>能跑的就必须跑，跑出来的就照实说，说错了就当场改、并且告诉依赖它的人，决定不做就写下理由和重开条件，改完就验证边界没被突破。</strong></p>
 </blockquote>
@@ -1101,6 +1101,6 @@
       document.body.appendChild(s);
     })();
     </script>
-<script>console.log("\n%c ✦ Gridea Pro v0.0.0-dev %c · Theme: gridea-pro-theme-typography v1.2.3 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: gridea-pro-theme-typography v1.2.3 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>
