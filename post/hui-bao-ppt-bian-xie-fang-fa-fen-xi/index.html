@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+<meta name="X-UA-Compatible" content="IE=edge">
+<meta name="author" content="飞爱碧玉">
+<meta name="generator" content="Gridea Pro 1.4.0">
+<title>vigourpine</title>
+
+
+
+<meta name="description" content="Welcome to Gridea Pro">
+
+
+
+<meta name="keywords" content="Study">
+
+
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" name="viewport">
+<meta content="yes" name="apple-mobile-web-app-capable">
+<meta content="black" name="apple-mobile-web-app-status-bar-style">
+<meta content="telephone=no" name="format-detection">
+<meta name="renderer" content="webkit">
+
+<link rel="shortcut icon" href="/media/images/favicon.png" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:100,300,400,600&display=swap">
+<link rel="stylesheet" href="/styles/bootstrap.min.css">
+<link rel="stylesheet" href="/styles/font-awesome.min.css">
+
+
+<link rel="stylesheet" href="/styles/style.css">
+
+
+<link rel="alternate" type="application/atom+xml" title="ATOM 1.0" href="/feed.xml">
+
+
+
+
+
+    <title>汇报PPT编写方法分析 · vigourpine</title>
+    <meta name="description" content="">
+    <meta name="og:description" content="">
+    <meta name="twitter:site" content="vigourpine">
+    <meta name="twitter:title" content="汇报PPT编写方法分析">
+    <meta name="twitter:card" content="summary">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.10.0/katex.min.css">
+<meta name="description" content="先说结论 这份 33 页样稿的核心，是说服评审专家认可：兆瓦级发射机要做满功率、长时间运行和整机验收，就需要专用射频负载与去离子水冷却系统；现有设备难以满足，项目提出的设计参数有工程依据。 对我们要写的兆瓦级功率合成器评审汇报，最有用的启发是：**把技术材料转成一条评审能判断的论证链——项目要达到什么目标、为什么需要采购、技术难点在哪里、设计如何应对、现有证据能说明什么、&amp;hellip;">
+<link rel="canonical" href="https://xiaxi626.github.io/post/hui-bao-ppt-bian-xie-fang-fa-fen-xi/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"汇报PPT编写方法分析","url":"https://xiaxi626.github.io/post/hui-bao-ppt-bian-xie-fang-fa-fen-xi/","description":"先说结论 这份 33 页样稿的核心，是说服评审专家认可：兆瓦级发射机要做满功率、长时间运行和整机验收，就需要专用射频负载与去离子水冷却系统；现有设备难以满足，项目提出的设计参数有工程依据。 对我们要写的兆瓦级功率合成器评审汇报，最有用的启发是：**把技术材料转成一条评审能判断的论证链——项目要达到什么目标、为什么需要采购、技术难点在哪里、设计如何应对、现有证据能说明什么、\u0026hellip;","datePublished":"2026-12-20T16:20:19Z","dateModified":"2026-12-20T16:20:19Z","author":{"@type":"Person","name":"飞爱碧玉","url":"https://xiaxi626.github.io/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://xiaxi626.github.io/media/images/avatar.jpg"},"name":"vigourpine"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://xiaxi626.github.io","name":"vigourpine","position":1},{"@type":"ListItem","item":"https://xiaxi626.github.io/post/hui-bao-ppt-bian-xie-fang-fa-fen-xi/","name":"汇报PPT编写方法分析","position":2}]}</script>
+<meta property="og:title" content="汇报PPT编写方法分析">
+<meta property="og:description" content="先说结论 这份 33 页样稿的核心，是说服评审专家认可：兆瓦级发射机要做满功率、长时间运行和整机验收，就需要专用射频负载与去离子水冷却系统；现有设备难以满足，项目提出的设计参数有工程依据。 对我们要写的兆瓦级功率合成器评审汇报，最有用的启发是：**把技术材料转成一条评审能判断的论证链——项目要达到什么目标、为什么需要采购、技术难点在哪里、设计如何应对、现有证据能说明什么、&amp;hellip;">
+<meta property="og:url" content="https://xiaxi626.github.io/post/hui-bao-ppt-bian-xie-fang-fa-fen-xi/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="vigourpine">
+<meta property="og:image" content="https://xiaxi626.github.io/media/images/avatar.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://xiaxi626.github.io/post/hui-bao-ppt-bian-xie-fang-fa-fen-xi/">
+<meta name="twitter:title" content="汇报PPT编写方法分析">
+<meta name="twitter:description" content="先说结论 这份 33 页样稿的核心，是说服评审专家认可：兆瓦级发射机要做满功率、长时间运行和整机验收，就需要专用射频负载与去离子水冷却系统；现有设备难以满足，项目提出的设计参数有工程依据。 对我们要写的兆瓦级功率合成器评审汇报，最有用的启发是：**把技术材料转成一条评审能判断的论证链——项目要达到什么目标、为什么需要采购、技术难点在哪里、设计如何应对、现有证据能说明什么、&amp;hellip;">
+<meta name="twitter:image" content="https://xiaxi626.github.io/media/images/avatar.jpg">
+</head>
+<body>
+    <div id="stage" class="container">
+        <div class="row">
+            <div id="side-bar" class="col-sm-3 col-xs-12 side-container invisible">
+    <div class="vertical-text site-title">
+        <h3 class="site-title-small" tabindex="-1">
+            <a class="a-title" href="/">
+                
+                    Typography
+                
+            </a>
+        </h3>
+        <h1 class="site-title-large" tabindex="-1">
+            <a class="a-title" href="/">
+                
+                    活版印字
+                
+            </a>
+        </h1>
+    </div>
+    <br class="visible-lg visible-md visible-sm">
+    <div id="site-nav" class="site-title-links">
+    <ul>
+        
+        
+        <li>
+            
+            <a href="/">首页</a>
+            
+        </li>
+        
+        <li>
+            
+            <a href="/post">博客</a>
+            
+        </li>
+        
+        <li>
+            
+            <a href="/memos">闪念</a>
+            
+        </li>
+        
+        <li>
+            
+            <a href="/archives">归档</a>
+            
+        </li>
+        
+        <li>
+            
+            <a href="/tags">标签</a>
+            
+        </li>
+        
+        <li>
+            
+            <a href="/links">友链</a>
+            
+        </li>
+        
+        <li>
+            
+            <a href="/post/about">关于</a>
+            
+        </li>
+        
+        
+
+        <li class="soc">
+            
+            <a href="https://github.com/github.com/xiaxi626" target="_blank" rel="noopener noreferrer" aria-label="Github">
+                <i class="fa fa-github"></i>&nbsp;
+            </a>
+            
+            
+            
+            
+            
+            <a href="/feed.xml" target="_blank" rel="noopener noreferrer" aria-label="RSS">
+                <i class="fa fa-rss"></i>&nbsp;
+            </a>
+            
+        </li>
+    </ul>
+    <div class="visible-lg visible-md visible-sm site-nav-footer">
+        <br class="site-nav-footer-br">
+        <footer>
+    
+    <p>&copy;&nbsp;2026&nbsp;<a target="_blank" href="https://xiaxi626.github.io" rel="noopener noreferrer">vigourpine</a></p>
+    <p>Theme&nbsp;<a target="_blank" href="https://github.com/SumiMakito/hexo-theme-typography" rel="noopener noreferrer">Typography</a>&nbsp;by&nbsp;<a target="_blank" href="https://www.keep.moe" rel="noopener noreferrer">Makito</a></p>
+    <p>Proudly published with&nbsp;<a target="_blank" href="https://gridea.pro" rel="noopener noreferrer">Gridea Pro</a></p>
+</footer>
+
+    </div>
+</div>
+
+</div>
+
+            <div id="main-container" class="col-sm-9 col-xs-12 main-container invisible">
+                <div class="autopagerize_page_element">
+                    <div class="content">
+                        <div class="post-page">
+                            
+                            <div class="post-container">
+    <p class="post-title">
+        
+        <a>汇报PPT编写方法分析</a>
+        
+    </p>
+    <p class="post-meta">
+        <span class="date meta-item">Posted at&nbsp;2026-12-20</span>
+        
+        
+        <span class="meta-item">
+            <i class="fa fa-comment-o"></i>
+            <span>&nbsp;</span>
+            <a href="/post/hui-bao-ppt-bian-xie-fang-fa-fen-xi/#comments">Comments</a>
+        </span>
+        
+        
+        
+        
+        
+        <span class="meta-item">
+            <i class="fa fa-tag"></i>
+            <span>&nbsp;</span>
+            
+            <a class="a-tag" href="/tag/study/" title="Study">Study</a>
+            <span>&nbsp;</span>
+            
+        </span>
+        
+    </p>
+    
+    
+    <div class="post-content" v-pre><h2 id="先说结论"><strong>先说结论</strong></h2>
+<p>这份 33 页样稿的核心，是说服评审专家认可：<strong>兆瓦级发射机要做满功率、长时间运行和整机验收，就需要专用射频负载与去离子水冷却系统；现有设备难以满足，项目提出的设计参数有工程依据。</strong></p>
+<p>对我们要写的兆瓦级功率合成器评审汇报，最有用的启发是：<strong>把技术材料转成一条评审能判断的论证链——项目要达到什么目标、为什么需要采购、技术难点在哪里、设计如何应对、现有证据能说明什么、还要通过什么评审或验收验证。</strong> 仿真图和参数表是证据，不是汇报主线。</p>
+<h2 id="样稿在讲什么"><strong>样稿在讲什么</strong></h2>
+<p>样稿目录是“项目背景、采购必要性、参数指标选择、总结”四段，大体按下面的逻辑推进：</p>
+<ol>
+<li><strong>先交代工程目标和缺口。</strong> 第 4–5 页说明兆瓦级发射机的项目背景、技术短板和研发任务；第 7 页进一步指出，满功率、长脉冲运行会带来散热和设备验证问题。</li>
+<li><strong>说明为什么要采购。</strong> 第 7–8 页把设备需求连到满功率测试、热稳定性、测试平台和科研支撑上，也解释现有设备为什么不够用。</li>
+<li><strong>用系统和参数证明方案考虑过。</strong> 第 10–27 页展示组件、指标、原理图、结构设计、控制和监测方案；其中第 28 页把技术突破归纳成宽频大功率、低反射和绝缘安全等重点。</li>
+<li><strong>收束到项目判断。</strong> 第 31 页将指标匹配、散热保障和方案适用性汇总；第 29、32 页分别补充不共享理由和运维安排。</li>
+</ol>
+<p>这是典型的“需求—缺口—方案—证据—价值”叙事。技术内容不少，但作者试图把它们连到一个实际问题上：<strong>这套系统要解决发射机什么瓶颈，为什么普通设备替代不了。</strong></p>
+<h2 id="我们的两份材料各自能回答什么"><strong>我们的两份材料各自能回答什么</strong></h2>
+<ul>
+<li><strong>仿真报告</strong>适合回答“设计为什么这么做、计算和模型显示什么现象、哪些工况最难”。它是设计依据和风险识别材料。报告里的 CST 结果属于<strong>仿真</strong>，不能写成样机测试或已通过验收。</li>
+<li><strong>技术评审申请</strong>适合回答“为什么需要采购、任务指标是什么、采购范围和验收打算怎么规定”。它包含预算、市场调研和验收条款等管理信息，但当前文本存在空项、指标矛盾和措辞未经验证之处，不能把申请中的每句话都直接改写成汇报结论。</li>
+<li><strong>汇报 PPT</strong>则要把两者交叉起来：用申请报告明确“评审要决定什么”，再用仿真报告解释“技术难点和方案依据是什么”，最后清楚标出“目前证据到哪一步、后续如何验证”。</li>
+</ul>
+<h2 id="给评审专家讲技术难度和创新"><strong>给评审专家讲技术难度和创新</strong></h2>
+<p>“创新”不必先讲一个新名词，而要讲清楚<strong>困难来自哪里、设计上做了什么取舍、证据说明了什么、还需要什么验证</strong>。跨专业专家往往能理解这种因果链，即使不熟悉 CST 或射频细节。</p>
+<p>合成器材料里有几种可转成这样的故事：</p>
+<ul>
+<li><strong>结构优化：</strong> 仿真报告比较了原 15 级内导体和简化后的 11 级结构，显示部分 S 参数曲线接近。这能作为“尝试降低结构复杂度，同时保持目标频段性能”的设计思路。报告同时显示，简化模型在 100 MHz 的输出反射系数约为 −19.77 dB，距离申请文件的 −20 dB 指标还差约 0.23 dB。因此应讲“已探索简化方案、仍需优化验证”，不宜讲“简化后已全频段达标”。</li>
+<li><strong>相位配合：</strong> 在仿真给定的四路各 300 kW 条件下，四路同相的输出读数为 1182.1 kW；特定端口偏相 60° 后，输出读数降到 1035.3 kW 或 986.6 kW。这个例子能直观说明：兆瓦级功率合成不仅是把四路功率相加，还要控制各路相位和功率分配。60°是仿真设定的扰动，不能直接当成系统允许的误差或验收阈值。</li>
+<li><strong>故障工况：</strong> 仿真报告中，一路无功率输入时，该端口在特定仿真假设下读取到 198.3 kW，输出端读数为 675.0 kW。这提示“停机支路仍可能受到其他支路耦合能量影响”，适合引出反向功率、支路保护和联锁设计。它不能单独证明实物设备的故障行为；还需要结合真实功放停机时的阻抗、保护方式和试验条件验证。</li>
+</ul>
+<p>这些例子比只展示复杂模型或公式更有说服力：专家能看到<strong>为什么难、设计在应对什么、仿真证据的边界在哪里</strong>。</p>
+<h2 id="拿到仿真报告和评审申请后怎样做成好汇报"><strong>拿到仿真报告和评审申请后，怎样做成好汇报</strong></h2>
+<p>建议先完成材料梳理，再写页标题和结论。</p>
+<ol>
+<li><strong>先确定评审要作出的判断。</strong> 对这份申请，汇报中心应围绕“是否同意启动这项采购，以及技术条件和验收路径是否具备评审基础”。注意：技术评审申请不等于采购批复、供应商选定或设备验收。</li>
+<li><strong>建立一张主张与证据表。</strong> 每个拟放进 PPT 的重要结论，标记它来自申请书、仿真、实测、任务书还是待补资料。特别标明数字的单位、频点、端口、输入条件和“仿真/测试”性质。</li>
+<li><strong>先从申请报告提取“为什么”和“要评什么”。</strong> 归纳项目目标、现有缺口、采购对象、预算、关键指标、采购进度约束和拟议验收方式；把待填写内容、供应商空项和相互矛盾的技术条款列成待核实清单。</li>
+<li><strong>再从仿真报告挑少数能解释难点的案例。</strong> 不必把所有曲线、结构尺寸和参数表搬进主汇报。优先挑能直接说明宽带匹配、功率合成、相位失配、故障耦合、绝缘或冷却约束的结果；复杂模型和详细曲线可留作备份答疑。</li>
+<li><strong>把每页标题写成结论或问题。</strong> 例如，标题可表达“多路相位偏差会降低合成输出”或“结构简化后带边匹配仍需优化”，而不是只写“相位仿真”“结构参数”。页面内容用一张简化图、一组对照数据和一句解释支撑标题。</li>
+<li><strong>把结论、风险和下一步连起来。</strong> 让专家看清哪些问题已有设计或仿真支撑，哪些仍要通过加工、冷态测试、高功率试验或验收确认。需要评审决策的事项和待确认问题应直接提出，不要用“总体可行”掩盖未闭环项。</li>
+<li><strong>把细节放到合适位置。</strong> 主汇报讲工程意义和关键证据；仿真设置、端口定义、计算过程、完整曲线、结构尺寸、采购条款等放在附页或答疑备份。参数如果进入主汇报，应解释它为什么影响评审判断。</li>
+</ol>
+<p><span style="color: #0f1115; font-size: 14px">整体上，适合本项目的写法是：</span><strong>从采购要解决的系统瓶颈讲起，用少数有代表性的仿真案例解释技术难度和方案逻辑，再以明确的测试与验收路径收束，并把尚未统一的指标作为评审需确认的问题。</strong><span style="color: #0f1115; font-size: 14px">这能让专家看懂创新的底层逻辑，也能避免把仿真结果讲成已经实现的性能。</span></p>
+</div>
+    
+</div>
+
+                            
+                            <div class="share">
+    <span>share</span>
+    &nbsp;
+    <span class="soc">
+        <a class="fa fa-bookmark" href="#" rel="nofollow noopener noreferrer" aria-label="分享到 Evernote" onclick="window.open('https://www.evernote.com/clip.action?url=' + encodeURIComponent(window.location.href) + '&title=' + encodeURIComponent(document.title), '_blank', 'noopener,noreferrer,width=900,height=700'); return false;"></a>
+    </span>
+    <span class="soc">
+        <a class="fa fa-weibo" href="javascript:void((function(s,d,e){try{}catch(e){}var f='http://service.weibo.com/share/share.php?',u=d.location.href,p=['url=',e(u),'&title=',e(d.title),'&appkey=2924220432'].join('');function a(){if(!window.open([f,p].join(''),'mb',['toolbar=0,status=0,resizable=1,width=620,height=450,left=',(s.width-620)/2,',top=',(s.height-450)/2].join('')))u.href=[f,p].join('');};if(/Firefox/.test(navigator.userAgent)){setTimeout(a,0)}else{a()}})(screen,document,encodeURIComponent));" aria-label="分享到微博"></a>
+    </span>
+    <span class="soc">
+        <a class="fa fa-twitter" href="#" rel="nofollow noopener noreferrer" aria-label="分享到 Twitter" onclick="window.open('https://twitter.com/intent/tweet?url=' + encodeURIComponent(window.location.href) + '&text=' + encodeURIComponent(document.title), '_blank', 'noopener,noreferrer,width=600,height=450'); return false;"></a>
+    </span>
+    <span class="soc">
+        <a class="fa fa-star" href="#" rel="nofollow noopener noreferrer" aria-label="分享到 QQ 空间" title="分享到 QQ 空间" onclick="var d=document.querySelector('meta[name=&quot;description&quot;]'); var summary=d ? d.getAttribute('content') : document.title; window.open('https://sns.qzone.qq.com/cgi-bin/qzshare/cgi_qzshare_onekey?url=' + encodeURIComponent(window.location.href) + '&sharesource=qzone&title=' + encodeURIComponent(document.title) + '&summary=' + encodeURIComponent(summary), '_blank', 'noopener,noreferrer,width=700,height=600'); return false;"></a>
+    </span>
+    <span class="soc">
+        <a class="fa fa-qq" href="#" rel="nofollow noopener noreferrer" aria-label="分享给 QQ 好友" title="分享给 QQ 好友" onclick="var d=document.querySelector('meta[name=&quot;description&quot;]'); var summary=d ? d.getAttribute('content') : document.title; window.open('https://connect.qq.com/widget/shareqq/index.html?url=' + encodeURIComponent(window.location.href) + '&sharesource=qzone&title=' + encodeURIComponent(document.title) + '&summary=' + encodeURIComponent(summary) + '&desc=' + encodeURIComponent(document.title), '_blank', 'noopener,noreferrer,width=700,height=600'); return false;"></a>
+    </span>
+</div>
+
+                            
+                            
+<div class="pagination">
+    <p class="clearfix"></p>
+    <p><span>&nbsp;</span>
+        <span class="next pagbuttons">
+            <a role="navigation" href="/post/yin-lu-yong/" title="引路俑">
+                Next post: 引路俑
+                &nbsp;
+                <i class="fa fa-angle-double-right"></i>
+            </a>
+        </span></p>
+    <p></p>
+</div>
+
+
+                            
+                            
+                            
+                            
+                            
+                            
+
+
+
+<section id="comments" class="comments">
+    
+        
+            <div id="giscus-container" data-comment-config="giscus" data-repo="xiaxi626/blog-comment" data-repo-id="R_kgDOT3IXhw" data-category="Blog Comments" data-category-id="DIC_kwDOT3IXh84DDRu-" data-page-id="tvf8TX" data-theme="light"></div>
+<script>
+(function() {
+    var container = document.getElementById('giscus-container');
+    var theme = container.getAttribute('data-theme');
+    if (theme.charAt(0) === '/') { theme = new URL(theme, window.location.origin).href; }
+    var fail = function(message) { container.textContent = message; container.className = 'comment-message'; };
+    var keys = ['repo', 'repo-id', 'category', 'category-id', 'page-id'];
+    if (keys.some(function(key) { return !container.getAttribute('data-' + key); })) { fail('Giscus 评论配置不完整。'); return; }
+    var script = document.createElement('script');
+    script.src = 'https://giscus.app/client.js';
+    script.async = true;
+    script.crossOrigin = 'anonymous';
+    script.onerror = function() { fail('Giscus 评论资源加载失败，请稍后重试。'); };
+    script.setAttribute('data-repo', container.getAttribute('data-repo'));
+    script.setAttribute('data-repo-id', container.getAttribute('data-repo-id'));
+    script.setAttribute('data-category', container.getAttribute('data-category'));
+    script.setAttribute('data-category-id', container.getAttribute('data-category-id'));
+    script.setAttribute('data-mapping', 'specific');
+    script.setAttribute('data-term', container.getAttribute('data-page-id'));
+    script.setAttribute('data-strict', '1');
+    script.setAttribute('data-reactions-enabled', '1');
+    script.setAttribute('data-emit-metadata', '0');
+    script.setAttribute('data-input-position', 'top');
+    script.setAttribute('data-theme', theme);
+    script.setAttribute('data-lang', 'zh-CN');
+    script.setAttribute('data-loading', 'lazy');
+    container.appendChild(script);
+})();
+</script>
+
+        
+    
+    
+</section>
+
+
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="visible-xs site-bottom-footer">
+                    <footer>
+    
+    <p>&copy;&nbsp;2026&nbsp;<a target="_blank" href="https://xiaxi626.github.io" rel="noopener noreferrer">vigourpine</a></p>
+    <p>Theme&nbsp;<a target="_blank" href="https://github.com/SumiMakito/hexo-theme-typography" rel="noopener noreferrer">Typography</a>&nbsp;by&nbsp;<a target="_blank" href="https://www.keep.moe" rel="noopener noreferrer">Makito</a></p>
+    <p>Proudly published with&nbsp;<a target="_blank" href="https://gridea.pro" rel="noopener noreferrer">Gridea Pro</a></p>
+</footer>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/scripts/jquery-3.1.0.min.js"></script>
+    <script src="/scripts/bootstrap.min.js"></script>
+    <script src="/scripts/typography.js"></script>
+    
+    <script>
+    (function(){
+      var mermaidCodes = document.querySelectorAll('code.language-mermaid');
+      if (mermaidCodes.length === 0) return;
+
+      var MERMAID_CODE_CLASS = 'language-mermaid';
+
+      function findMermaidBlocks() {
+        var codeBlocks = document.querySelectorAll('code.' + MERMAID_CODE_CLASS);
+        var blocks = [];
+        codeBlocks.forEach(function(code) {
+          var pre = code.parentElement;
+          if (pre && pre.tagName === 'PRE') {
+            blocks.push({ pre: pre, code: code });
+          }
+        });
+        return blocks;
+      }
+
+      function prepareBlocks() {
+        var blocks = findMermaidBlocks();
+        blocks.forEach(function(block) {
+          var source = block.code.textContent || block.code.innerText || '';
+          if (!source.trim()) return;
+
+          var container = document.createElement('div');
+          container.className = 'mermaid';
+          container.textContent = source;
+          container.setAttribute('data-original-code', source);
+
+          block.pre.parentNode.replaceChild(container, block.pre);
+        });
+      }
+
+      function detectCurrentTheme() {
+        var saved = localStorage.getItem('user-color-scheme');
+        if (saved && saved !== 'auto') return saved;
+        var def = document.documentElement.getAttribute('data-theme');
+        if (def && def !== 'auto') return def;
+        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+
+      prepareBlocks();
+
+      var currentTheme = detectCurrentTheme();
+
+      var s = document.createElement('script');
+      s.type = 'module';
+      s.textContent = [
+        'import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";',
+        '',
+        'var mermaidTheme = "' + currentTheme + '";',
+        '',
+        'async function renderMermaid(theme) {',
+        '  var t = (theme === "dark") ? "dark" : "default";',
+        '  mermaid.initialize({ startOnLoad: false, theme: t, securityLevel: "loose" });',
+        '  var nodes = document.querySelectorAll(".mermaid");',
+        '  if (nodes.length > 0) {',
+        '    await mermaid.run({ nodes: nodes });',
+        '  }',
+        '}',
+        '',
+        'async function resetAndRender(theme) {',
+        '  var nodes = document.querySelectorAll(".mermaid");',
+        '  nodes.forEach(function(node) {',
+        '    var original = node.getAttribute("data-original-code");',
+        '    if (original !== null) {',
+        '      node.removeAttribute("data-processed");',
+        '      node.innerHTML = "";',
+        '      node.textContent = original;',
+        '    }',
+        '  });',
+        '  await renderMermaid(theme);',
+        '}',
+        '',
+        'await renderMermaid(mermaidTheme);',
+        '',
+        'document.body.addEventListener("dark-theme-set", function() { resetAndRender("dark"); });',
+        'document.body.addEventListener("light-theme-set", function() { resetAndRender("default"); });',
+      ].join('\n');
+      document.body.appendChild(s);
+    })();
+    </script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: gridea-pro-theme-typography v1.2.3 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+</body>
+</html>

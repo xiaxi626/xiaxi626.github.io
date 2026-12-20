@@ -6,8 +6,19 @@
     <description>Welcome to Gridea Pro</description>
     <language>zh-cn</language>
     <generator>Gridea Pro</generator>
-    <lastBuildDate>Sun, 20 Dec 2026 12:59:53 +0800</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 16:20:19 +0000</lastBuildDate>
     <atom:link href="https://xiaxi626.github.io/feed.xml" rel="self" type="application/rss+xml"></atom:link>
+    <item>
+      <title>汇报PPT编写方法分析</title>
+      <link>https://xiaxi626.github.io/post/hui-bao-ppt-bian-xie-fang-fa-fen-xi/</link>
+      <guid isPermaLink="true">https://xiaxi626.github.io/post/hui-bao-ppt-bian-xie-fang-fa-fen-xi/</guid>
+      <pubDate>Sun, 20 Dec 2026 16:20:19 +0000</pubDate>
+      <description><![CDATA[<h2 id="先说结论"><strong>先说结论</strong></h2>
+<p>这份 33 页样稿的核心，是说服评审专家认可：<strong>兆瓦级发射机要做满功率、长时间运行和整机验收，就需要专用射频负载与去离子水冷却系统；现有设备难以满足，项目提出的设计参数有工程依据。</strong></p>
+<p>对我们要写的兆瓦级功率合成器评审汇报，最有用的启发是：**把技术材料转成一条评审能判断的论证链——项目要达到什么目标、为什么需要采购、技术难点在哪里、设计如何应对、现有证据能说明什么、&hellip;</p>
+]]></description>
+      <category>Study</category>
+    </item>
     <item>
       <title>引路俑</title>
       <link>https://xiaxi626.github.io/post/yin-lu-yong/</link>
@@ -162,22 +173,6 @@
 <p>本文讨论的不是如何写代码，而是如何下判断。它来自一次完整工程实践，剥离了具体项目的提交号、文件名和数字，只留下原则、决策逻辑、验证步骤和真实踩过的坑。请先记住它的定位：这是默认工作法，不是审批关卡。它的唯一目的，是让“我认为”尽快变成“实测显示”，而不是增加流程负担。&hellip;</p>
 ]]></description>
       <category>Technology</category>
-    </item>
-    <item>
-      <title>让内容型 Skill 的发布和安装变得像写 Markdown 一样简单</title>
-      <link>https://xiaxi626.github.io/post/rang-nei-rong-xing-skill-de-fa-bu-he-an-zhuang-bian-de-xiang-xie-markdown-yi-yang-jian-dan/</link>
-      <guid isPermaLink="true">https://xiaxi626.github.io/post/rang-nei-rong-xing-skill-de-fa-bu-he-an-zhuang-bian-de-xiang-xie-markdown-yi-yang-jian-dan/</guid>
-      <pubDate>Thu, 03 Sep 2026 06:58:17 +0800</pubDate>
-      <description><![CDATA[<h1 id="dsh-skills-nexus让-dsh-生态零门槛接入任意-skill-仓库">dsh-skills-nexus：让 DSH 生态「零门槛」接入任意 Skill 仓库</h1>
-<blockquote>
-<p>如果你厌倦了为每一个 DSH Skill 写 Cordis 插件包装层，这个工具可能是你一直在等的「万能适配器」。</p>
-</blockquote>
-<hr />
-<h2 id="一项目定位它解决了一个什么痛点">一、项目定位：它解决了一个什么痛点？</h2>
-<p>DSH（DeepSeek Harness）的 Skill 生态正在快速扩张，但官方 `dsh plugin ad&hellip;</p>
-]]></description>
-      <category>Technology</category>
-      <category>AI</category>
     </item>
   </channel>
 </rss>

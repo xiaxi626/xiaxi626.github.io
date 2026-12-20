@@ -160,6 +160,79 @@
                         
                         <div class="post-container">
                             <p class="post-title">
+                                <a href="/post/hui-bao-ppt-bian-xie-fang-fa-fen-xi/">汇报PPT编写方法分析</a>
+                            </p>
+                            <p class="post-meta">
+                                <span class="date meta-item">Posted at&nbsp;2026-12-20</span>
+                                
+                                
+                                <span class="meta-item">
+                                    <i class="fa fa-comment-o"></i>
+                                    <span>&nbsp;</span>
+                                    <a href="/post/hui-bao-ppt-bian-xie-fang-fa-fen-xi/#comments">Comments</a>
+                                </span>
+                                
+                                
+                                
+                                
+                                
+                                <span class="meta-item">
+                                    <i class="fa fa-tag"></i>
+                                    <span>&nbsp;</span>
+                                    
+                                    <a class="a-tag" href="/tag/study/" title="Study">Study</a>
+                                    <span>&nbsp;</span>
+                                    
+                                </span>
+                                
+                            </p>
+                            
+                            
+
+                            <div class="post-abstract" v-pre><span class="post-summary-fallback" data-truncate="160" style="visibility: hidden;" v-pre><h2 id="先说结论"><strong>先说结论</strong></h2>
+<p>这份 33 页样稿的核心，是说服评审专家认可：<strong>兆瓦级发射机要做满功率、长时间运行和整机验收，就需要专用射频负载与去离子水冷却系统；现有设备难以满足，项目提出的设计参数有工程依据。</strong></p>
+<p>对我们要写的兆瓦级功率合成器评审汇报，最有用的启发是：<strong>把技术材料转成一条评审能判断的论证链——项目要达到什么目标、为什么需要采购、技术难点在哪里、设计如何应对、现有证据能说明什么、还要通过什么评审或验收验证。</strong> 仿真图和参数表是证据，不是汇报主线。</p>
+<h2 id="样稿在讲什么"><strong>样稿在讲什么</strong></h2>
+<p>样稿目录是“项目背景、采购必要性、参数指标选择、总结”四段，大体按下面的逻辑推进：</p>
+<ol>
+<li><strong>先交代工程目标和缺口。</strong> 第 4–5 页说明兆瓦级发射机的项目背景、技术短板和研发任务；第 7 页进一步指出，满功率、长脉冲运行会带来散热和设备验证问题。</li>
+<li><strong>说明为什么要采购。</strong> 第 7–8 页把设备需求连到满功率测试、热稳定性、测试平台和科研支撑上，也解释现有设备为什么不够用。</li>
+<li><strong>用系统和参数证明方案考虑过。</strong> 第 10–27 页展示组件、指标、原理图、结构设计、控制和监测方案；其中第 28 页把技术突破归纳成宽频大功率、低反射和绝缘安全等重点。</li>
+<li><strong>收束到项目判断。</strong> 第 31 页将指标匹配、散热保障和方案适用性汇总；第 29、32 页分别补充不共享理由和运维安排。</li>
+</ol>
+<p>这是典型的“需求—缺口—方案—证据—价值”叙事。技术内容不少，但作者试图把它们连到一个实际问题上：<strong>这套系统要解决发射机什么瓶颈，为什么普通设备替代不了。</strong></p>
+<h2 id="我们的两份材料各自能回答什么"><strong>我们的两份材料各自能回答什么</strong></h2>
+<ul>
+<li><strong>仿真报告</strong>适合回答“设计为什么这么做、计算和模型显示什么现象、哪些工况最难”。它是设计依据和风险识别材料。报告里的 CST 结果属于<strong>仿真</strong>，不能写成样机测试或已通过验收。</li>
+<li><strong>技术评审申请</strong>适合回答“为什么需要采购、任务指标是什么、采购范围和验收打算怎么规定”。它包含预算、市场调研和验收条款等管理信息，但当前文本存在空项、指标矛盾和措辞未经验证之处，不能把申请中的每句话都直接改写成汇报结论。</li>
+<li><strong>汇报 PPT</strong>则要把两者交叉起来：用申请报告明确“评审要决定什么”，再用仿真报告解释“技术难点和方案依据是什么”，最后清楚标出“目前证据到哪一步、后续如何验证”。</li>
+</ul>
+<h2 id="给评审专家讲技术难度和创新"><strong>给评审专家讲技术难度和创新</strong></h2>
+<p>“创新”不必先讲一个新名词，而要讲清楚<strong>困难来自哪里、设计上做了什么取舍、证据说明了什么、还需要什么验证</strong>。跨专业专家往往能理解这种因果链，即使不熟悉 CST 或射频细节。</p>
+<p>合成器材料里有几种可转成这样的故事：</p>
+<ul>
+<li><strong>结构优化：</strong> 仿真报告比较了原 15 级内导体和简化后的 11 级结构，显示部分 S 参数曲线接近。这能作为“尝试降低结构复杂度，同时保持目标频段性能”的设计思路。报告同时显示，简化模型在 100 MHz 的输出反射系数约为 −19.77 dB，距离申请文件的 −20 dB 指标还差约 0.23 dB。因此应讲“已探索简化方案、仍需优化验证”，不宜讲“简化后已全频段达标”。</li>
+<li><strong>相位配合：</strong> 在仿真给定的四路各 300 kW 条件下，四路同相的输出读数为 1182.1 kW；特定端口偏相 60° 后，输出读数降到 1035.3 kW 或 986.6 kW。这个例子能直观说明：兆瓦级功率合成不仅是把四路功率相加，还要控制各路相位和功率分配。60°是仿真设定的扰动，不能直接当成系统允许的误差或验收阈值。</li>
+<li><strong>故障工况：</strong> 仿真报告中，一路无功率输入时，该端口在特定仿真假设下读取到 198.3 kW，输出端读数为 675.0 kW。这提示“停机支路仍可能受到其他支路耦合能量影响”，适合引出反向功率、支路保护和联锁设计。它不能单独证明实物设备的故障行为；还需要结合真实功放停机时的阻抗、保护方式和试验条件验证。</li>
+</ul>
+<p>这些例子比只展示复杂模型或公式更有说服力：专家能看到<strong>为什么难、设计在应对什么、仿真证据的边界在哪里</strong>。</p>
+<h2 id="拿到仿真报告和评审申请后怎样做成好汇报"><strong>拿到仿真报告和评审申请后，怎样做成好汇报</strong></h2>
+<p>建议先完成材料梳理，再写页标题和结论。</p>
+<ol>
+<li><strong>先确定评审要作出的判断。</strong> 对这份申请，汇报中心应围绕“是否同意启动这项采购，以及技术条件和验收路径是否具备评审基础”。注意：技术评审申请不等于采购批复、供应商选定或设备验收。</li>
+<li><strong>建立一张主张与证据表。</strong> 每个拟放进 PPT 的重要结论，标记它来自申请书、仿真、实测、任务书还是待补资料。特别标明数字的单位、频点、端口、输入条件和“仿真/测试”性质。</li>
+<li><strong>先从申请报告提取“为什么”和“要评什么”。</strong> 归纳项目目标、现有缺口、采购对象、预算、关键指标、采购进度约束和拟议验收方式；把待填写内容、供应商空项和相互矛盾的技术条款列成待核实清单。</li>
+<li><strong>再从仿真报告挑少数能解释难点的案例。</strong> 不必把所有曲线、结构尺寸和参数表搬进主汇报。优先挑能直接说明宽带匹配、功率合成、相位失配、故障耦合、绝缘或冷却约束的结果；复杂模型和详细曲线可留作备份答疑。</li>
+<li><strong>把每页标题写成结论或问题。</strong> 例如，标题可表达“多路相位偏差会降低合成输出”或“结构简化后带边匹配仍需优化”，而不是只写“相位仿真”“结构参数”。页面内容用一张简化图、一组对照数据和一句解释支撑标题。</li>
+<li><strong>把结论、风险和下一步连起来。</strong> 让专家看清哪些问题已有设计或仿真支撑，哪些仍要通过加工、冷态测试、高功率试验或验收确认。需要评审决策的事项和待确认问题应直接提出，不要用“总体可行”掩盖未闭环项。</li>
+<li><strong>把细节放到合适位置。</strong> 主汇报讲工程意义和关键证据；仿真设置、端口定义、计算过程、完整曲线、结构尺寸、采购条款等放在附页或答疑备份。参数如果进入主汇报，应解释它为什么影响评审判断。</li>
+</ol>
+<p><span style="color: #0f1115; font-size: 14px">整体上，适合本项目的写法是：</span><strong>从采购要解决的系统瓶颈讲起，用少数有代表性的仿真案例解释技术难度和方案逻辑，再以明确的测试与验收路径收束，并把尚未统一的指标作为评审需确认的问题。</strong><span style="color: #0f1115; font-size: 14px">这能让专家看懂创新的底层逻辑，也能避免把仿真结果讲成已经实现的性能。</span></p>
+</span></div>
+                        </div>
+                        
+                        <div class="post-container">
+                            <p class="post-title">
                                 <a href="/post/yin-lu-yong/">引路俑</a>
                             </p>
                             <p class="post-meta">
@@ -2569,219 +2642,6 @@ git worktree remove --force .release-v0.4.0
 <h2 id="附录-b如果只记得一句话">附录 B：如果只记得一句话</h2>
 <blockquote>
 <p><strong>能跑的就必须跑，跑出来的就照实说，说错了就当场改、并且告诉依赖它的人，决定不做就写下理由和重开条件，改完就验证边界没被突破。</strong></p>
-</blockquote>
-</span></div>
-                        </div>
-                        
-                        <div class="post-container">
-                            <p class="post-title">
-                                <a href="/post/rang-nei-rong-xing-skill-de-fa-bu-he-an-zhuang-bian-de-xiang-xie-markdown-yi-yang-jian-dan/">让内容型 Skill 的发布和安装变得像写 Markdown 一样简单</a>
-                            </p>
-                            <p class="post-meta">
-                                <span class="date meta-item">Posted at&nbsp;2026-09-03</span>
-                                
-                                
-                                <span class="meta-item">
-                                    <i class="fa fa-comment-o"></i>
-                                    <span>&nbsp;</span>
-                                    <a href="/post/rang-nei-rong-xing-skill-de-fa-bu-he-an-zhuang-bian-de-xiang-xie-markdown-yi-yang-jian-dan/#comments">Comments</a>
-                                </span>
-                                
-                                
-                                
-                                
-                                
-                                <span class="meta-item">
-                                    <i class="fa fa-tag"></i>
-                                    <span>&nbsp;</span>
-                                    
-                                    <a class="a-tag" href="/tag/technology/" title="Technology">Technology</a>
-                                    <span>&nbsp;</span>
-                                    
-                                    <a class="a-tag" href="/tag/ai/" title="AI">AI</a>
-                                    <span>&nbsp;</span>
-                                    
-                                </span>
-                                
-                            </p>
-                            
-                            
-
-                            <div class="post-abstract" v-pre><span class="post-summary-fallback" data-truncate="160" style="visibility: hidden;" v-pre><h1 id="dsh-skills-nexus让-dsh-生态零门槛接入任意-skill-仓库">dsh-skills-nexus：让 DSH 生态「零门槛」接入任意 Skill 仓库</h1>
-<blockquote>
-<p>如果你厌倦了为每一个 DSH Skill 写 Cordis 插件包装层，这个工具可能是你一直在等的「万能适配器」。</p>
-</blockquote>
-<hr />
-<h2 id="一项目定位它解决了一个什么痛点">一、项目定位：它解决了一个什么痛点？</h2>
-<p>DSH（DeepSeek Harness）的 Skill 生态正在快速扩张，但官方 <code>dsh plugin add</code> 命令有一个隐形门槛：<strong>只有包含 <code>dsh.bundle.patch</code> 的 Cordis 插件包才能被注册为 profile 层</strong>。这意味着，一个纯内容仓库——里面只有 <code>SKILL.md</code> 和一些参考文件——根本无法通过官方渠道接入 DSH。</p>
-<p><code>dsh-skills-nexus</code> 正是为了填平这个鸿沟而生。它的设计哲学非常简洁：</p>
-<blockquote>
-<p><strong>Skill 仓库保持纯粹，适配工作由 Nexus 一次搞定。</strong></p>
-</blockquote>
-<p>思路是：与其让每个 Skill 作者都去学习 Cordis 插件开发、维护 <code>package.json</code> 和 <code>cordis.patch.yml</code>，不如做一个「通用适配层」——安装一次 Nexus，之后任何含 <code>SKILL.md</code> 的 GitHub 仓库都能一键注册为 DSH Skill。</p>
-<hr />
-<h2 id="二核心机制symlink-桥接而非重新发明轮子">二、核心机制：Symlink 桥接，而非重新发明轮子</h2>
-<p>Nexus 的实现方式相当优雅，没有搞复杂的运行时注入或自定义 Provider：</p>
-<pre><code>GitHub 仓库 ──clone──► ~/.dsh/skills-nexus/repos/&lt;name&gt;/
-                              │
-                              │ symlink
-                              ▼
-                    ~/.dsh/skills/&lt;name&gt;  ←── DSH 官方文件系统 Provider 自动发现
-</code></pre>
-<p>也就是说，Nexus 本身只负责<strong>克隆</strong>和<strong>创建符号链接</strong>，真正的 Skill 发现、热重载、文件监控全部交给 DSH 原生的文件系统 Provider。这种设计有几个显著好处：</p>
-<ul>
-<li><strong>零运行时开销</strong>：Nexus 不参与 Skill 的加载和解析，DSH 直接通过 symlink 读取原始文件。</li>
-<li><strong>与官方机制完全兼容</strong>：不需要自定义 Provider，也不会破坏 DSH 的更新链路。</li>
-<li><strong>卸载干净</strong>：<code>remove</code> 命令同时删除克隆目录和 symlink，不留残余。</li>
-</ul>
-<hr />
-<h2 id="三功能逐项评测">三、功能逐项评测</h2>
-<h3 id="31-安装与注册一条命令极简体验">3.1 安装与注册：一条命令，极简体验</h3>
-<pre><code class="language-bash"># 安装 Nexus（只需一次）
-dsh plugin --profile web add &quot;github:xiaxi626/dsh-skills-nexus&quot;
-
-# 注册任意 Skill 仓库
-dsh-skills-nexus add github:owner/repo
-dsh-skills-nexus add github:owner/repo#dev      # 指定分支
-dsh-skills-nexus add owner/repo --subdir skills/foo  # 子目录安装
-</code></pre>
-<p>支持的 URL 格式非常全面，从 <code>github:owner/repo</code> 到完整 HTTPS URL、SSH、甚至 bare <code>owner/repo</code> 简写都兼容。对「集合仓库」（如 <code>trae-community/trae-skills</code> 这种多个 Skill 嵌套在子目录下的结构）也有 <code>--subdir</code> 参数支持，每个子目录独立克隆、独立管理，互不影响。</p>
-<h3 id="32-智能仓库检测不会误操作">3.2 智能仓库检测：不会误操作</h3>
-<p>Nexus 在 <code>add</code> 时会自动检测仓库类型，并给出明确反馈：</p>
-<table>
-<thead>
-<tr>
-<th>仓库类型</th>
-<th>Nexus 行为</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>纯 SKILL.md 内容仓库</td>
-<td>直接注册</td>
-</tr>
-<tr>
-<td>SKILL.md + DSH 插件包装层</td>
-<td>询问是否忽略包装层，或建议用 <code>dsh plugin add</code></td>
-</tr>
-<tr>
-<td>纯 DSH 插件（无 SKILL.md）</td>
-<td>拒绝注册，提示使用官方安装方式</td>
-</tr>
-<tr>
-<td>无 SKILL.md 也无插件标记</td>
-<td>报错退出</td>
-</tr>
-<tr>
-<td>集合仓库（未指定 <code>--subdir</code>）</td>
-<td>拒绝并提示使用 <code>--subdir</code></td>
-</tr>
-</tbody>
-</table>
-<p>检测逻辑很贴心，尤其是「混合仓库」的交互设计——既给了用户选择权，又防止了误用。超过 20 个 Skill 的集合仓库还会触发确认提示，避免误装整个巨型仓库。</p>
-<h3 id="33-版本锁定轻量级但可靠">3.3 版本锁定：轻量级但可靠</h3>
-<p>Nexus 在注册时会记录解析后的精确 commit SHA，作为轻量锁：</p>
-<pre><code class="language-bash">dsh-skills-nexus list
-# 输出包含 commit、subdir、启用状态
-</code></pre>
-<ul>
-<li><strong>分支锁定</strong>：<code>update</code> 会执行 <code>git pull</code> fast-forward</li>
-<li><strong>标签/提交锁定</strong>：<code>update</code> 只验证 checkout 是否匹配，不自动漂移</li>
-</ul>
-<p>没有引入复杂的 lockfile 格式，仅靠 manifest 里的 <code>commit</code> 字段就能实现「可复现安装」。对于追求稳定的用户，可以用 <code>#tag</code> 或 <code>#commit-sha</code> 固定版本；想要跟随上游更新的，用 <code>#branch</code> 即可。</p>
-<h3 id="34-生命周期管理enable-disable-remove">3.4 生命周期管理：enable / disable / remove</h3>
-<pre><code class="language-bash">dsh-skills-nexus enable &lt;name&gt;    # 创建 symlink（默认已启用）
-dsh-skills-nexus disable &lt;name&gt;   # 移除 symlink，保留克隆
-dsh-skills-nexus remove &lt;name&gt;    # 彻底删除
-</code></pre>
-<p><code>disable</code> 的存在很实用——临时下线某个 Skill 测试效果，不需要重新克隆。<code>remove</code> 会清理克隆目录 + symlink + 注册记录，卸载路径很干净。</p>
-<h3 id="35-名称规范化防御性设计">3.5 名称规范化：防御性设计</h3>
-<p>DSH 要求 Skill 名称为小写 kebab-case（<code>[a-z0-9]+</code> 段，单横线分隔）。Nexus 在 <code>add</code> 时会自动将不规范的 frontmatter 名称转换为 kebab-case，并给出 <code>⚠</code> 警告。</p>
-<p>这种「自动修正 + 警告」的策略比直接报错更友好，减少了用户因命名规范问题而卡住的概率。</p>
-<hr />
-<h2 id="四与官方方案的对比什么时候用-nexus什么时候用-dsh-plugin-add">四、与官方方案的对比：什么时候用 Nexus，什么时候用 <code>dsh plugin add</code>？</h2>
-<table>
-<thead>
-<tr>
-<th>维度</th>
-<th><code>dsh-skills-nexus</code></th>
-<th><code>dsh plugin add</code></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>适用仓库</strong></td>
-<td>纯内容仓库（SKILL.md + 参考文件）</td>
-<td>纯 Cordis 插件（含 <code>dsh.bundle.patch</code>）</td>
-</tr>
-<tr>
-<td><strong>仓库要求</strong></td>
-<td>无需 package.json、无需 Cordis 代码</td>
-<td>需要完整的 Cordis 插件结构</td>
-</tr>
-<tr>
-<td><strong>安装命令</strong></td>
-<td><code>dsh-skills-nexus add github:owner/repo</code></td>
-<td><code>dsh plugin add github:owner/repo</code></td>
-</tr>
-<tr>
-<td><strong>版本管理</strong></td>
-<td>内置 commit 锁定 + update</td>
-<td>依赖 pnpm 版本解析</td>
-</tr>
-<tr>
-<td><strong>构建脚本</strong></td>
-<td>绕过 pnpm <code>allowBuilds</code> 拦截</td>
-<td>受 pnpm 构建策略约束</td>
-</tr>
-<tr>
-<td><strong>运行时</strong></td>
-<td>无额外开销（纯 symlink）</td>
-<td>Cordis 插件层加载</td>
-</tr>
-</tbody>
-</table>
-<p>两者是互补关系，不是替代关系。如果仓库有 <code>SKILL.md</code> → 用 Nexus；如果仓库是纯插件代码 → 用 <code>dsh plugin add</code>；两者兼具 → 任选。</p>
-<hr />
-<h2 id="五适用场景与推荐人群">五、适用场景与推荐人群</h2>
-<h3 id="强烈推荐使用-nexus-的场景">强烈推荐使用 Nexus 的场景：</h3>
-<ol>
-<li><strong>Skill 作者</strong>：你写了一个 Prompt 技巧或工作流指南，只想用 <code>SKILL.md</code> 描述它，不想为了发布而学习 Cordis 插件开发。</li>
-<li><strong>企业内部 Skill 库</strong>：公司内网 Git 仓库里有一堆业务相关的 Skill 文档，用 Nexus 可以统一管理，无需逐个包装。</li>
-<li><strong>社区 Skill 聚合</strong>：维护一个「awesome-dsh-skills」集合仓库，社区成员用 <code>--subdir</code> 按需安装其中单个 Skill。</li>
-<li><strong>快速试用</strong>：看到 GitHub 上某个 Skill 仓库想立刻体验，Nexus 是最快的路径。</li>
-</ol>
-<h3 id="不太适合的场景">不太适合的场景：</h3>
-<ul>
-<li>仓库本身已经是 Cordis 插件（Nexus 会建议你走官方渠道）。</li>
-<li>需要复杂的运行时注入或自定义 Provider（Nexus 的定位是内容适配，不是插件框架）。</li>
-</ul>
-<hr />
-<h2 id="六优缺点总结">六、优缺点总结</h2>
-<h3 id="优点">✅ 优点</h3>
-<ul>
-<li><strong>零门槛接入</strong>：Skill 作者完全不需要懂 Cordis 或 Node.js，一个 Markdown 文件就能发布。</li>
-<li><strong>设计优雅</strong>：利用 symlink + 官方文件系统 Provider，不重复造轮子。</li>
-<li><strong>版本可控</strong>：轻量 commit 锁定，分支可更新、标签可固定。</li>
-<li><strong>跨平台友好</strong>：Windows 自动用 junction（无需管理员权限），其他平台用标准 symlink。</li>
-<li><strong>防御性强</strong>：仓库类型自动检测、名称规范化、集合仓库安全提示。</li>
-<li><strong>卸载干净</strong>：remove 不留残余，不会污染 DSH 环境。</li>
-</ul>
-<h3 id="️-需要注意的点">⚠️ 需要注意的点</h3>
-<ul>
-<li><strong>需要重启 DSH 才能识别新 Skill</strong>：添加后必须重启 profile（或等待文件系统 Provider 重扫），不能热插拔。这是 DSH 文件系统 Provider 的固有限制，不是 Nexus 本身的问题。</li>
-<li><strong>集合仓库每个子目录独立克隆</strong>：P1 设计选择（独立克隆）意味着如果集合仓库有 10 个 Skill，会克隆 10 份完整仓库。虽然保证了隔离性，但对磁盘空间敏感的用户需要注意。</li>
-<li><strong>无 <code>SKILL.md</code> 的仓库无法注册</strong>：这是设计上的边界，不是缺陷，但需要用户理解 Nexus 的定位。</li>
-</ul>
-<hr />
-<p><code>dsh-skills-nexus</code> 是 DSH 生态中一个「小而美」的基础设施工具。它没有试图做太多事，而是精准地解决了一个真实痛点：<strong>让内容型 Skill 的发布和安装变得像写 Markdown 一样简单</strong>。对于 Skill 作者来说，这意味着发布成本从「学习 Cordis 插件开发」降到了「写一份 README」；对于用户来说，这意味着可以一键接入社区中大量纯文档型的 Skill 仓库。</p>
-<p>如果你正在使用 DSH，并且希望探索社区中那些只有 <code>SKILL.md</code> 的宝藏仓库，安装 Nexus 几乎是必选项。它不会替代官方的插件系统，但它极大地扩展了 DSH 的可用 Skill 边界——而这正是生态繁荣所需要的。</p>
-<hr />
-<blockquote>
-<p><strong>安装命令</strong></p>
-<pre><code class="language-bash">dsh plugin --profile web add &quot;github:xiaxi626/dsh-skills-nexus&quot;
-</code></pre>
-<p>重启 profile 后，即可用 <code>dsh-skills-nexus add</code> 探索任意 Skill 仓库。</p>
 </blockquote>
 </span></div>
                         </div>
